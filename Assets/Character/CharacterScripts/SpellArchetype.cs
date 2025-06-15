@@ -12,6 +12,10 @@ public class SpellArchetype : ScriptableObject
     public SpellType Type { get { return type; } }
 
     [SerializeField]
+    private bool unlockedOnGameStart;
+    public bool UnlockedOnGameStart { get {  return unlockedOnGameStart; } }
+
+    [SerializeField]
     [Range(0, 500)]
     private int effectValue;
     public int EffectValue { get {  return effectValue; } }

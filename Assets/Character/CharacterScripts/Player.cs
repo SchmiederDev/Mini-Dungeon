@@ -1,0 +1,137 @@
+using System;
+using UnityEngine;
+using UnityEngine.AI;
+using UnityEngine.EventSystems;
+
+[RequireComponent(typeof(PlayerInput))]
+[RequireComponent(typeof(CharacterValues))]
+public class Player : MonoBehaviour
+{
+    [SerializeField]
+    private bool mouseMoveActive = true;
+
+    [SerializeField]
+    private PlayerAgent playerAgent;
+
+    [SerializeField]
+    private CharacterValues characterValues;
+
+    [SerializeField]
+    private CharacterAnimationHandler characterAnimationHandler;
+
+    [SerializeField]
+    private LayerMask groundLayer;
+
+    private Camera cam;
+
+    private PlayerInput input;
+
+    [SerializeField]
+    private float walkingDistance = 0.5f;
+
+    public Action<CharacterState> characterStateChanged;
+    private CharacterState _currentState;
+    public CharacterState CurrentState
+    {
+        private set
+        {
+            _currentState = value;
+            characterStateChanged?.Invoke(_currentState);
+        }
+
+        get
+        {
+            return _currentState;
+        }
+    }
+    
+    void Awake()
+    {
+        input = GetComponent<PlayerInput>();
+        cam = Camera.main;
+        if (playerAgent ==  null)
+        {
+            playerAgent = GetComponent<PlayerAgent>();
+        }
+
+        if (characterValues == null) 
+        {
+            characterValues = GetComponent<CharacterValues>();
+        }
+
+        if (characterAnimationHandler == null)
+        {
+            characterAnimationHandler = GetComponent<CharacterAnimationHandler>();
+        }
+
+        CurrentState = CharacterState.Idle;
+        characterStateChanged += characterAnimationHandler.SetAnimationState;
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (mouseMoveActive)
+        {
+            MouseMove();   
+        }
+
+        else
+        {
+            KeyboardMove();
+        }
+
+        if (!playerAgent.IsMoving)
+        {
+            CurrentState = CharacterState.Idle;
+        }
+        
+    }
+
+    private void MouseMove()
+    {
+        if (EventSystem.current.IsPointerOverGameObject())
+        {
+            return;
+        }
+
+        if (input.LeftMouseButtonClicked)
+        {
+            Ray ray = cam.ScreenPointToRay(input.MousePosition);
+            RaycastHit hit;
+
+            if (Physics.Raycast(ray, out hit, 100f, groundLayer))
+            {
+                DetermineMovementSpeed(hit.point);
+                playerAgent.MoveToTarget(hit.point);                
+            }
+        }
+    }
+
+    private void DetermineMovementSpeed(Vector3 target)
+    {
+        float distance = Vector3.Distance(target, transform.position);
+
+        if (distance < walkingDistance) 
+        {
+            playerAgent.SetMovementSpeed(characterValues.WalkingSpeed, characterValues.WalkingAcceleration, characterValues.WalkingAngularSpeed, distance);
+            CurrentState = CharacterState.Walk;
+        }
+
+        else
+        {
+            playerAgent.SetMovementSpeed(characterValues.RunningSpeed, characterValues.RunningAcceleration, characterValues.RunningAngularSpeed, distance);
+            CurrentState = CharacterState.Run;
+        }
+    }
+
+    private void KeyboardMove()
+    {
+        Vector2 movementVector = input.MoveInput;
+
+        Vector3 targetPosition = transform.position;
+        targetPosition.x += movementVector.x;
+        targetPosition.z += movementVector.y;
+        playerAgent.MoveToTarget(targetPosition);
+    }
+}

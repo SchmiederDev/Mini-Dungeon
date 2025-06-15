@@ -12,6 +12,14 @@ public class SpellArchetype : ScriptableObject
     public SpellType Type { get { return type; } }
 
     [SerializeField]
+    private Sprite icon;
+    public Sprite Icon { get { return icon; } }
+
+    [SerializeField]
+    private GameObject spellPrefab;
+    public GameObject SpellPrefab { get {  return spellPrefab; } }
+
+    [SerializeField]
     private bool unlockedOnGameStart;
     public bool UnlockedOnGameStart { get {  return unlockedOnGameStart; } }
 

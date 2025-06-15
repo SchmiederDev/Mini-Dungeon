@@ -18,17 +18,22 @@ public class SpellDB : MonoBehaviour
         Spells = new List<Spell>();
         for (int i = 0; i < archetypes.Length; i++)
         {
-            Spell spell = new Spell(archetypes[i].SpellName, archetypes[i].Type, archetypes[i].EffectValue, archetypes[i].SourceCost, archetypes[i].Duration);
+            Spell spell = new Spell(archetypes[i]);
             if (archetypes[i].UnlockedOnGameStart)
             {
                 spell.UnlockSpell();
             }
             Spells.Add(spell);
         }
+
+        foreach (Spell spell in Spells)
+        {
+            Debug.Log(spell.Archetype.SpellName);
+        }
     }
 
     public Spell FindSpell(string name, SpellType type)
     {
-        return Spells.Find(spellElement => spellElement.SpellName == name && spellElement.Type == type);
+        return Spells.Find(spellElement => spellElement.Archetype.SpellName == name && spellElement.Archetype.Type == type);
     }
 }

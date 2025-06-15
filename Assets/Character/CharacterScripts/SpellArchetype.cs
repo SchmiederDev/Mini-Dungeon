@@ -26,6 +26,17 @@ public class SpellArchetype : ScriptableObject
     public int SourceCost { get { return sourceCost; } }
 
     [SerializeField]
+    [Range(-1f, 500f)]
     private float duration;
     public float Duration { get { return duration; } }
+
+    [SerializeField]
+    [Range(0f, 500f)]
+    private float castInterval;
+    public float CastInterval { get { return castInterval; } }
+
+    [SerializeField]
+    [Range(0f, 500f)]
+    private float areaOfEffect;
+    public float AreaOfEffect { get { return areaOfEffect; } }
 }

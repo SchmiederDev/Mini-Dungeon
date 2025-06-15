@@ -22,6 +22,9 @@ public class Player : MonoBehaviour
     [SerializeField]
     private LayerMask groundLayer;
 
+    [SerializeField]
+    private LayerMask spellTargetLayer;
+
     private Camera cam;
 
     private PlayerInput input;
@@ -81,6 +84,11 @@ public class Player : MonoBehaviour
             KeyboardMove();
         }
 
+        if (input.InteractButtonPressed) 
+        {
+            Debug.Log("Interact was pressed");
+        }
+
         if (!playerAgent.IsMoving)
         {
             CurrentState = CharacterState.Idle;
@@ -104,6 +112,11 @@ public class Player : MonoBehaviour
             {
                 DetermineMovementSpeed(hit.point);
                 playerAgent.MoveToTarget(hit.point);                
+            }
+
+            if (Physics.Raycast(ray, out hit, 100f, spellTargetLayer))
+            {
+                Debug.Log("Hit Spell Target");
             }
         }
     }

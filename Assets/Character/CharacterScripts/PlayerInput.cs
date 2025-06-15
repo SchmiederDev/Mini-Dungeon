@@ -19,9 +19,13 @@ public class PlayerInput : MonoBehaviour
     [SerializeField]
     private string mouseInteractionActionName;
 
-    public InputAction moveAction;
-    public InputAction mousePositionAction;
-    public InputAction mouseInteractionAction;
+    [SerializeField]
+    private string interactActionName;
+
+    InputAction moveAction;
+    InputAction mousePositionAction;
+    InputAction mouseInteractionAction;
+    InputAction interactAction;
 
     public Vector2 MousePosition {  get; private set; }
     public Vector2 MoveInput { get; private set; }
@@ -34,12 +38,18 @@ public class PlayerInput : MonoBehaviour
         } 
     }
 
+    public bool InteractButtonPressed
+    {
+        get { return interactAction.WasPressedThisFrame(); }
+    }
+
     private void Awake()
     {
         InputActionMap inputActions = playerActionAsset.FindActionMap(playerActionMapName);
         moveAction = inputActions.FindAction(moveActionName);
         mousePositionAction = inputActions.FindAction(mousePositionActionName);
-        mouseInteractionAction = inputActions.FindAction(mouseInteractionActionName);        
+        mouseInteractionAction = inputActions.FindAction(mouseInteractionActionName);       
+        interactAction = inputActions.FindAction(interactActionName); 
 
         RegisterActions();
     }
@@ -49,6 +59,7 @@ public class PlayerInput : MonoBehaviour
         moveAction.Enable();
         mousePositionAction.Enable();
         mouseInteractionAction.Enable();
+        interactAction.Enable();
     }
 
     private void OnDisable()
@@ -56,6 +67,7 @@ public class PlayerInput : MonoBehaviour
         moveAction.Disable();
         mousePositionAction.Disable();
         mouseInteractionAction.Disable();        
+        interactAction.Disable();
     }
 
     private void RegisterActions()

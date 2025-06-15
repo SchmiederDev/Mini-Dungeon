@@ -29,6 +29,7 @@ public class CharacterAnimationHandler : MonoBehaviour
             case CharacterState.Walk:
                 animator.Play(WalkAnimationName);
                 break;
+
             case CharacterState.Run:
                 animator.Play(RunAnimationName);
                 break;

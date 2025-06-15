@@ -105,20 +105,29 @@ public class Player : MonoBehaviour
 
         if (input.LeftMouseButtonClicked)
         {
-            Ray ray = cam.ScreenPointToRay(input.MousePosition);
-            RaycastHit hit;
-
-            if (Physics.Raycast(ray, out hit, 100f, groundLayer))
-            {
-                DetermineMovementSpeed(hit.point);
-                playerAgent.MoveToTarget(hit.point);                
-            }
-
-            if (Physics.Raycast(ray, out hit, 100f, spellTargetLayer))
-            {
-                Debug.Log("Hit Spell Target");
-            }
+            CheckForMouseClickTargets();
         }
+    }
+
+    private void CheckForMouseClickTargets()
+    {
+        Ray ray = cam.ScreenPointToRay(input.MousePosition);
+        RaycastHit hit;
+
+        if (Physics.Raycast(ray, out hit, 100f, spellTargetLayer))
+        {
+            CurrentState = CharacterState.Cast;
+            return;
+        }
+
+        if (Physics.Raycast(ray, out hit, 100f, groundLayer))
+        {
+            DetermineMovementSpeed(hit.point);
+            playerAgent.MoveToTarget(hit.point);
+            return;
+        }
+
+        
     }
 
     private void DetermineMovementSpeed(Vector3 target)

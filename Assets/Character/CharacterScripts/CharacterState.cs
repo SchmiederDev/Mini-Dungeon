@@ -4,5 +4,6 @@ public enum CharacterState
 {
     Idle,
     Walk,
-    Run
+    Run,
+    Cast
 }

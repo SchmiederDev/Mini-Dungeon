@@ -25,4 +25,26 @@ public class CharacterValues : MonoBehaviour
     [SerializeField]
     private float runningAngularSpeed;
     public float RunningAngularSpeed => runningAngularSpeed;
+
+    [SerializeField]
+    private int maximumSourcePoints;
+    public int MaximumSourcePoints => maximumSourcePoints;
+
+    private int currentSourcePoints;
+
+    private void Awake()
+    {
+        currentSourcePoints = maximumSourcePoints;
+    }
+
+    public bool SpendSourcePoints(int sourcePoints)
+    {
+        int newSourceAmount = currentSourcePoints - sourcePoints;
+        if (newSourceAmount >= 0)
+        {
+            currentSourcePoints = newSourceAmount;
+            return true;
+        }
+        return false;
+    }
 }

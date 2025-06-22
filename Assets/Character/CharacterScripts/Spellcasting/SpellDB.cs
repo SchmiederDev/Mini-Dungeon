@@ -7,6 +7,7 @@ public class SpellDB : MonoBehaviour
     private SpellArchetype[] archetypes;
 
     public List<Spell> Spells;
+    public List<GameObject> SpellPrefabs;
 
     private void Awake()
     {
@@ -25,15 +26,15 @@ public class SpellDB : MonoBehaviour
             }
             Spells.Add(spell);
         }
-
-        foreach (Spell spell in Spells)
-        {
-            Debug.Log(spell.Archetype.SpellName);
-        }
     }
 
     public Spell FindSpell(string name, SpellType type)
     {
         return Spells.Find(spellElement => spellElement.Archetype.SpellName == name && spellElement.Archetype.Type == type);
+    }
+
+    public GameObject FindPrefab(string name)
+    {
+        return SpellPrefabs.Find(prefabElement => prefabElement.name == name);
     }
 }

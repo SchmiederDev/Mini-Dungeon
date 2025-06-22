@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-using UnityEngine.AI;
 using UnityEngine.EventSystems;
 
 [RequireComponent(typeof(PlayerInput))]
@@ -15,6 +14,9 @@ public class Player : MonoBehaviour
 
     [SerializeField]
     private CharacterValues characterValues;
+
+    [SerializeField]
+    private SpellCastHandler spellHandler;
 
     [SerializeField]
     private CharacterAnimationHandler characterAnimationHandler;
@@ -60,6 +62,11 @@ public class Player : MonoBehaviour
         if (characterValues == null) 
         {
             characterValues = GetComponent<CharacterValues>();
+        }
+
+        if (spellHandler == null)
+        {
+            spellHandler = GetComponent<SpellCastHandler>();
         }
 
         if (characterAnimationHandler == null)
@@ -117,6 +124,7 @@ public class Player : MonoBehaviour
         if (Physics.Raycast(ray, out hit, 100f, spellTargetLayer))
         {
             CurrentState = CharacterState.Cast;
+            spellHandler.CastSpell(hit.collider.gameObject);
             return;
         }
 

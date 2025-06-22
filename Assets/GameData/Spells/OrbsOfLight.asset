@@ -14,9 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   spellName: Orbs of Light
   type: 2
+  icon: {fileID: 0}
+  spellPrefab: {fileID: 0}
   unlockedOnGameStart: 1
   effectValue: 5
   sourceCost: 1
   duration: 300
-  castInterval: 0
+  castInterval: 3
   areaOfEffect: 10

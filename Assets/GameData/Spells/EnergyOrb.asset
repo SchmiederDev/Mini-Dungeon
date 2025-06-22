@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: EnergyOrb
   m_EditorClassIdentifier: 
   spellName: Energy Orb
-  type: 0
+  type: 1
+  icon: {fileID: 0}
   unlockedOnGameStart: 1
   effectValue: 5
   sourceCost: 3

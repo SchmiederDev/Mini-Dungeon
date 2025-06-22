@@ -126,6 +126,8 @@ public class Player : MonoBehaviour
         if (Physics.Raycast(ray, out hit, 100f, spellTargetLayer))
         {
             CurrentState = CharacterState.Cast;
+            // refine rotation later
+            transform.LookAt(hit.point);
             spellHandler.CastSpell(hit.collider.gameObject);
             return;
         }

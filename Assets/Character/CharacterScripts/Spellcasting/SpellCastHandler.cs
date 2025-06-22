@@ -8,7 +8,7 @@ public class SpellCastHandler : MonoBehaviour
     private CharacterValues characterValues;
 
     [SerializeField]
-    private SpellDB spellDB;
+    private SpellDataBase spellDB;
 
     [SerializeField]
     private SpellArchetype testSpell;

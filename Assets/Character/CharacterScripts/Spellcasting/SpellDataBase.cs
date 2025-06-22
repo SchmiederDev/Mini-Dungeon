@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class SpellDB : MonoBehaviour
+public class SpellDataBase : MonoBehaviour
 {
     [SerializeField]
     private SpellArchetype[] archetypes;

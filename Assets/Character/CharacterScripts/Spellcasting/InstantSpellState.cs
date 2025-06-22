@@ -4,14 +4,12 @@ using System.Collections;
 public class InstantSpellState : SpellBaseState
 {
     [SerializeField]
-    private SpellDB spellDB;
+    private SpellDataBase spellDB;
 
     private GameObject projectilePrefab;
 
     [SerializeField]
     private Transform sourcePoint;
-
-    float delay = 0;
 
     public override void Enter(SpellArchetype archetype)
     {
@@ -21,7 +19,7 @@ public class InstantSpellState : SpellBaseState
 
         if (spellDB == null) 
         {
-            spellDB = GetComponentInChildren<SpellDB>();
+            spellDB = GetComponentInChildren<SpellDataBase>();
         }
 
         projectilePrefab = spellDB.FindPrefab(Spell.SpellName);

@@ -3078,9 +3078,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   animator: {fileID: 944199809}
+  spellHandler: {fileID: 0}
   IdleAnimationName: Idle
   WalkAnimationName: Walk
   RunAnimationName: Run
+  instantSpellAnimationName: Instant
+  raySpellAnimationName: RayStart
+  healingSpellAnimationName: HealStart
+  areaOfEffectAnimationName: AoEStart
+  shieldSpellAnimationName: DefendStart
 --- !u!1001 &1642850793
 PrefabInstance:
   m_ObjectHideFlags: 0

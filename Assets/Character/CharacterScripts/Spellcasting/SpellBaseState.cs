@@ -10,14 +10,20 @@ public class SpellBaseState : MonoBehaviour, ISpellState
         SpellTarget = spellTarget;
     }
 
-    public void Enter(SpellArchetype archetype)
+    public virtual void Enter(SpellArchetype archetype)
     {
         Spell = archetype;
+        Debug.Log("Entered spell: " + Spell.SpellName);
     }
 
     public virtual void Cast()
     {
         Debug.Log("Casting spell: " +  Spell.SpellName);
+    }
+
+    public virtual void Exit() 
+    {
+        StopAllCoroutines();
     }
     
 }

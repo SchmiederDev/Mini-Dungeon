@@ -75,7 +75,9 @@ public class Player : MonoBehaviour
         }
 
         CurrentState = CharacterState.Idle;
+        spellHandler.OnSpellEnded += ReturnToIdle;
         characterStateChanged += characterAnimationHandler.SetAnimationState;
+
     }
 
     // Update is called once per frame
@@ -96,7 +98,7 @@ public class Player : MonoBehaviour
             Debug.Log("Interact was pressed");
         }
 
-        if (!playerAgent.IsMoving)
+        if (!playerAgent.IsMoving && CurrentState != CharacterState.Cast)
         {
             CurrentState = CharacterState.Idle;
         }
@@ -128,7 +130,7 @@ public class Player : MonoBehaviour
             return;
         }
 
-        if (Physics.Raycast(ray, out hit, 100f, groundLayer))
+        if (Physics.Raycast(ray, out hit, 100f, groundLayer) && CurrentState != CharacterState.Cast)
         {
             DetermineMovementSpeed(hit.point);
             playerAgent.MoveToTarget(hit.point);
@@ -163,5 +165,10 @@ public class Player : MonoBehaviour
         targetPosition.x += movementVector.x;
         targetPosition.z += movementVector.y;
         playerAgent.MoveToTarget(targetPosition);
+    }
+
+    private void ReturnToIdle()
+    {
+        CurrentState = CharacterState.Idle;
     }
 }

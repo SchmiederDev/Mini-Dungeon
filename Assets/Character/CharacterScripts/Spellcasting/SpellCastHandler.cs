@@ -13,6 +13,9 @@ public class SpellCastHandler : MonoBehaviour
     [SerializeField]
     private SpellArchetype testSpell;
 
+    public delegate void OnSpellCast(SpellType type);
+    public OnSpellCast onSpellCast;
+
     private Spell _currentSpell;
     public Spell CurrentSpell 
     {
@@ -20,6 +23,7 @@ public class SpellCastHandler : MonoBehaviour
         {
             if (value != null)
             {
+                currentSpellState.Exit();
                 _currentSpell = value;
                 EnterState();
             }
@@ -34,6 +38,8 @@ public class SpellCastHandler : MonoBehaviour
     public bool IsCasting { get; private set; } = false;
 
     private float timer = 0;
+
+    public Action OnSpellEnded;
 
     private void Awake()
     {
@@ -56,7 +62,7 @@ public class SpellCastHandler : MonoBehaviour
         {
             timer = 0;
             canCast = true;
-            Debug.Log("Reset");
+            OnSpellEnded?.Invoke();
         }
     }
 
@@ -66,11 +72,6 @@ public class SpellCastHandler : MonoBehaviour
         {
             case SpellType.Instant:
                 currentSpellState = GetComponent<InstantSpellState>();
-                GameObject prefab = spellDB.FindPrefab(CurrentSpell.Archetype.SpellName);
-                if (prefab != null)
-                {
-                    (currentSpellState as InstantSpellState).InitSpellPrefab(prefab);
-                }
                 break;
             case SpellType.Ray:
                 currentSpellState = GetComponent<RaySpellState>();
@@ -104,6 +105,7 @@ public class SpellCastHandler : MonoBehaviour
         if (canCast && characterValues.SpendSourcePoints(CurrentSpell.Archetype.SourceCost))
         {
             canCast = false;
+            onSpellCast.Invoke(CurrentSpell.Archetype.Type);
             currentSpellState.SetTarget(target);
             currentSpellState.Cast();
         }

@@ -1,14 +1,7 @@
 using UnityEngine;
 
 public class HealingSpellState : SpellBaseState
-{
-    private void Awake()
-    {
-        if (characterValues == null) 
-        {
-            characterValues = GetComponentInParent<CharacterValues>();
-        }
-    }
+{   
 
     public override bool Cast()
     {

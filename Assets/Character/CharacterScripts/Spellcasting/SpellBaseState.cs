@@ -7,6 +7,14 @@ public class SpellBaseState : MonoBehaviour, ISpellState
     [SerializeField]
     protected CharacterValues characterValues;
 
+    private void Awake()
+    {
+        if (characterValues == null)
+        {
+            characterValues = GetComponentInParent<CharacterValues>();
+        }
+    }
+
     public void SetTarget(GameObject spellTarget)
     {
         SpellTarget = spellTarget;

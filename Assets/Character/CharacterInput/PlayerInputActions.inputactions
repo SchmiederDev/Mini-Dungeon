@@ -24,6 +24,15 @@
                     "initialStateCheck": false
                 },
                 {
+                    "name": "RightMouseInteraction",
+                    "type": "Button",
+                    "id": "ba1cf0e8-c61d-4394-80fe-b0e078fb4ca7",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "Move",
                     "type": "Value",
                     "id": "efb0ad63-c853-4e37-8597-edd2fcce8f22",
@@ -128,6 +137,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "Interact",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "68fdb399-d97d-4b11-aaae-c1b37b6f5f04",
+                    "path": "<Mouse>/rightButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "RightMouseInteraction",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

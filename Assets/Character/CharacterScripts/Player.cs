@@ -92,7 +92,7 @@ public class Player : MonoBehaviour
         else
         {
             KeyboardMove();
-        }
+        }        
 
         if (input.InteractButtonPressed) 
         {
@@ -126,6 +126,16 @@ public class Player : MonoBehaviour
                 spellHandler.OnSpellEnded?.Invoke();
                 CurrentState = CharacterState.Idle;
             }
+        }
+
+        if (input.RightMouseButtonPressed)
+        {
+            Debug.Log("RMB pressed");
+        }
+
+        if (input.RightMouseButtonReleased)
+        {
+            Debug.Log("RMB released");
         }
     }
 

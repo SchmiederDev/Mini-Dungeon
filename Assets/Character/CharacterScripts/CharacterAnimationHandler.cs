@@ -38,7 +38,10 @@ public class CharacterAnimationHandler : MonoBehaviour
     private string areaOfEffectAnimationName;
 
     [SerializeField]
-    private string shieldSpellAnimationName;
+    private string shieldStartAnimationName;
+
+    [SerializeField]
+    private string shieldMaintainAnimationName;
 
     private bool isCasting = false;
 
@@ -116,7 +119,11 @@ public class CharacterAnimationHandler : MonoBehaviour
                 break;
 
             case SpellType.Shield:
-                animator.Play(shieldSpellAnimationName);
+                if (!isCasting && !IsCurrentAnimation(shieldStartAnimationName))
+                {
+                    animator.Play(shieldStartAnimationName);
+                    StartCoroutine(WaitForAnimationFinish(shieldMaintainAnimationName));
+                }
                 break;
 
             case SpellType.None:

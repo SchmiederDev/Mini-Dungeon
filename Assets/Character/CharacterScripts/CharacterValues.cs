@@ -42,12 +42,38 @@ public class CharacterValues : MonoBehaviour
     private int currentSourcePoints;
     public int CurrentSourcePoints => currentSourcePoints;
 
+    private bool _isShieldActive = false;
+
+    public bool IsShieldActive
+    {  
+        get 
+        { 
+            return _isShieldActive; 
+        }
+
+        set 
+        {
+            _isShieldActive = value;
+            if (_isShieldActive)
+            {
+                OnShieldActivated?.Invoke();
+            }
+            else
+            {
+                OnShieldDeactivated?.Invoke();
+            }
+        }
+    }
+
+    [SerializeField]
+    private float deathTimeout = 2.0f;
+
     public Action OnSourceChanged;
     public Action OnHealthChanged;    
     public Action OnCharacterDeath;
 
-    [SerializeField]
-    private float deathTimeout = 2.0f;
+    public Action OnShieldActivated;
+    public Action OnShieldDeactivated;
 
     private void Awake()
     {

@@ -7,7 +7,7 @@ public class SpellBaseState : MonoBehaviour, ISpellState
     [SerializeField]
     protected CharacterValues characterValues;
 
-    private void Awake()
+    protected virtual void Awake()
     {
         if (characterValues == null)
         {

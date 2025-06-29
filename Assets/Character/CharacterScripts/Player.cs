@@ -154,11 +154,23 @@ public class Player : MonoBehaviour
     {
         if (input.RightMouseButtonPressed) 
         {
-            if (spellHandler.CurrentSpell.Archetype.IsPassiveEffect && characterValues.CurrentSourcePoints > 0)
+            if (spellHandler.CurrentSpell.Archetype.IsPassiveEffect)
             {
-                CurrentState = CharacterState.Cast;
-                spellHandler.CastSpell(gameObject);
+                if (characterValues.CurrentSourcePoints > 0) 
+                {
+                    CurrentState = CharacterState.Cast;
+                    spellHandler.CastSpell(gameObject);
+                }
+
+                else
+                {
+                    spellHandler.OnSpellEnded.Invoke();
+                }
+
+                
             }
+
+
         }
     }
 
@@ -166,7 +178,6 @@ public class Player : MonoBehaviour
     {
         if (input.RightMouseButtonReleased)
         {
-            Debug.Log("RMB released");
             if (CurrentState == CharacterState.Cast)
             {
                 spellHandler.OnSpellEnded?.Invoke();

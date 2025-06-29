@@ -1,3 +1,5 @@
+using System;
+using System.Collections;
 using UnityEngine;
 
 public class CharacterValues : MonoBehaviour
@@ -27,14 +29,28 @@ public class CharacterValues : MonoBehaviour
     public float RunningAngularSpeed => runningAngularSpeed;
 
     [SerializeField]
+    private int maximumHealthPoints;
+    public int MaximumHealthPoints => maximumHealthPoints;
+
+    private int currentHealthPoints;
+    public int CurrentHealthPoints => currentHealthPoints;
+
+    [SerializeField]
     private int maximumSourcePoints;
     public int MaximumSourcePoints => maximumSourcePoints;
 
     private int currentSourcePoints;
     public int CurrentSourcePoints => currentSourcePoints;
 
+    public Action OnHealthChanged;
+    public Action OnCharacterDeath;
+
+    [SerializeField]
+    private float deathTimeout = 2.0f;
+
     private void Awake()
     {
+        currentHealthPoints = maximumHealthPoints;
         currentSourcePoints = maximumSourcePoints;
     }
 
@@ -48,5 +64,37 @@ public class CharacterValues : MonoBehaviour
             return true;
         }
         return false;
+    }
+
+    public void TakeDamage(int damageAmount)
+    {
+        int newHealthAmount = currentHealthPoints - Mathf.Abs(damageAmount);
+        if (newHealthAmount > 0) 
+        {
+            currentHealthPoints = newHealthAmount;
+            OnHealthChanged?.Invoke();  
+        }
+
+        else
+        {
+            currentHealthPoints = 0;
+            StartCoroutine(WaitDeathTimeout());
+        }
+    }
+
+    public void Heal(int hpAmount) 
+    {
+        int newHealthStatus = currentHealthPoints + Mathf.Abs(hpAmount);
+        if (newHealthStatus > maximumHealthPoints)
+        {
+            newHealthStatus = maximumHealthPoints;
+        }
+        currentHealthPoints = newHealthStatus;
+    }
+
+    private IEnumerator WaitDeathTimeout()
+    {
+        yield return new WaitForSecondsRealtime(deathTimeout);
+        OnCharacterDeath?.Invoke();
     }
 }

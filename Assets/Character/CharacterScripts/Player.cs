@@ -77,6 +77,8 @@ public class Player : MonoBehaviour
         CurrentState = CharacterState.Idle;        
         characterStateChanged += characterAnimationHandler.SetAnimationState;
         spellHandler.OnSpellEnded += ReturnToIdle;
+        characterValues.OnHealthChanged += ShowHealth;
+        characterValues.OnCharacterDeath += OnCharacterDeath;
     }
 
     // Update is called once per frame
@@ -95,6 +97,7 @@ public class Player : MonoBehaviour
         if (input.InteractButtonPressed) 
         {
             Debug.Log("Interact was pressed");
+            characterValues.TakeDamage(1);
         }
 
         if (!playerAgent.IsMoving && CurrentState != CharacterState.Cast)
@@ -182,5 +185,15 @@ public class Player : MonoBehaviour
     private void ReturnToIdle()
     {
         CurrentState = CharacterState.Idle;
+    }
+
+    private void ShowHealth()
+    {
+        Debug.Log("Character Health: " + characterValues.CurrentHealthPoints);
+    }
+
+    private void OnCharacterDeath()
+    {
+        Debug.Log("Chracter died");
     }
 }

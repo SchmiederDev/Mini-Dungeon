@@ -16,6 +16,10 @@ public class SpellArchetype : ScriptableObject
     public Sprite Icon { get { return icon; } }
 
     [SerializeField]
+    private Material associatedMaterial;
+    public Material AssociatedMaterial { get { return associatedMaterial; } }
+
+    [SerializeField]
     private bool unlockedOnGameStart;
     public bool UnlockedOnGameStart { get {  return unlockedOnGameStart; } }
 

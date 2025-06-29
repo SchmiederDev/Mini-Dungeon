@@ -13,12 +13,11 @@ public class SpellBaseState : MonoBehaviour, ISpellState
     public virtual void Enter(SpellArchetype archetype)
     {
         Spell = archetype;
-        Debug.Log("Entered spell: " + Spell.SpellName);
     }
 
     public virtual void Cast()
     {
-        Debug.Log("Casting spell: " +  Spell.SpellName);
+        //Debug.Log("Casting spell: " +  Spell.SpellName);
     }
 
     public virtual void Exit() 

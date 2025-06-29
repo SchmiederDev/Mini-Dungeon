@@ -1,4 +1,6 @@
+using System.Collections;
 using UnityEngine;
+using UnityEngine.InputSystem.XR.Haptics;
 
 public class CharacterAnimationHandler : MonoBehaviour
 {
@@ -21,7 +23,10 @@ public class CharacterAnimationHandler : MonoBehaviour
     private string instantSpellAnimationName;
 
     [SerializeField]
-    private string raySpellAnimationName;
+    private string rayStartAnimationName;
+
+    [SerializeField]
+    private string rayMaintainAnimationName;
 
     [SerializeField]
     private string healingSpellAnimationName;
@@ -31,7 +36,8 @@ public class CharacterAnimationHandler : MonoBehaviour
 
     [SerializeField]
     private string shieldSpellAnimationName;
-        
+
+    private bool isCasting = false;
 
     private void Awake()
     {
@@ -65,13 +71,21 @@ public class CharacterAnimationHandler : MonoBehaviour
 
             case CharacterState.Idle:
             default:
-                animator.Play(IdleAnimationName);
+                if (!isCasting)
+                {
+                    animator.Play(IdleAnimationName);
+                }
+                else
+                {
+                    StartCoroutine(WaitForAnimationFinish(IdleAnimationName));
+                    isCasting = false;
+                }
                 break;
         }
     }
 
 
-    private void PlaySpellAnimation(SpellType type)
+    private void PlaySpellAnimation(SpellType type, bool canCast)
     {        
         switch (type)
         {
@@ -79,7 +93,11 @@ public class CharacterAnimationHandler : MonoBehaviour
                 animator.Play(instantSpellAnimationName);
                 break;
             case SpellType.Ray:
-                animator.Play(raySpellAnimationName);
+                if (!isCasting && !IsCurrentAnimation(rayStartAnimationName))
+                {
+                    animator.Play(rayStartAnimationName);
+                    StartCoroutine(WaitForAnimationFinish(rayMaintainAnimationName));
+                }
                 break;
 
             case SpellType.Healing:
@@ -100,8 +118,32 @@ public class CharacterAnimationHandler : MonoBehaviour
             default:
                 break;
         }
+        isCasting = true;
     }
 
+    IEnumerator WaitForAnimationFinish(string nextAnimationName)
+    {
+        yield return new WaitForEndOfFrame();
+        AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
+        if (isCasting && stateInfo.normalizedTime >= 1.0f)
+        {
+            animator.Play(nextAnimationName);
+        }
 
+        else
+        {
+            StartCoroutine(WaitForAnimationFinish(nextAnimationName));
+        }
+    }
+
+    private bool IsCurrentAnimation(string animationName) 
+    {
+        AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
+        if (stateInfo.IsName(animationName))
+        {
+            return true;
+        }
+        return false;
+    }
 
 }

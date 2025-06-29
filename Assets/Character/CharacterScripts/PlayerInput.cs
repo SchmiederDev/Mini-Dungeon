@@ -30,12 +30,20 @@ public class PlayerInput : MonoBehaviour
     public Vector2 MousePosition {  get; private set; }
     public Vector2 MoveInput { get; private set; }
 
-    public bool LeftMouseButtonClicked 
+    public bool LeftMouseButtonPressed 
     { 
         get
         {
             return mouseInteractionAction.IsPressed();
         } 
+    }
+
+    public bool LeftMouseButtonReleased
+    {
+        get 
+        {
+            return mouseInteractionAction.WasReleasedThisFrame();
+        }
     }
 
     public bool InteractButtonPressed

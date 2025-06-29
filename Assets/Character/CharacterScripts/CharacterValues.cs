@@ -31,6 +31,7 @@ public class CharacterValues : MonoBehaviour
     public int MaximumSourcePoints => maximumSourcePoints;
 
     private int currentSourcePoints;
+    public int CurrentSourcePoints => currentSourcePoints;
 
     private void Awake()
     {
@@ -38,11 +39,12 @@ public class CharacterValues : MonoBehaviour
     }
 
     public bool SpendSourcePoints(int sourcePoints)
-    {
+    {        
         int newSourceAmount = currentSourcePoints - sourcePoints;
         if (newSourceAmount >= 0)
         {
             currentSourcePoints = newSourceAmount;
+            Debug.Log("Source points: " + currentSourcePoints);
             return true;
         }
         return false;

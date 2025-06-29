@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: Regenerate
   m_EditorClassIdentifier: 
   spellName: Regenerate
-  type: 3
+  type: 4
+  icon: {fileID: 0}
+  associatedMaterial: {fileID: 0}
   unlockedOnGameStart: 1
   effectValue: 1
   sourceCost: 1

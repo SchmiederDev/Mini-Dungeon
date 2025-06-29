@@ -29,7 +29,10 @@ public class CharacterAnimationHandler : MonoBehaviour
     private string rayMaintainAnimationName;
 
     [SerializeField]
-    private string healingSpellAnimationName;
+    private string healStartAnimationName;
+
+    [SerializeField]
+    private string healMaintainAnimationName;
 
     [SerializeField]
     private string areaOfEffectAnimationName;
@@ -85,7 +88,7 @@ public class CharacterAnimationHandler : MonoBehaviour
     }
 
 
-    private void PlaySpellAnimation(SpellType type, bool canCast)
+    private void PlaySpellAnimation(SpellType type)
     {        
         switch (type)
         {
@@ -101,7 +104,11 @@ public class CharacterAnimationHandler : MonoBehaviour
                 break;
 
             case SpellType.Healing:
-                animator.Play(healingSpellAnimationName);
+                if (!isCasting && !IsCurrentAnimation(healStartAnimationName))
+                {
+                    animator.Play(healStartAnimationName);
+                    StartCoroutine(WaitForAnimationFinish(healMaintainAnimationName));
+                }
                 break;
 
             case SpellType.AreaOfEffect:

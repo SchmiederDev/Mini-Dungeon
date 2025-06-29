@@ -1691,7 +1691,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   characterValues: {fileID: 1565550983}
   spellDB: {fileID: 608295518}
-  testSpell: {fileID: 11400000, guid: fd7978bc3867f0641a62be1d7698f0e1, type: 2}
+  testSpell: {fileID: 11400000, guid: 829fa77e069f5b74c9e7afce5a78bf69, type: 2}
 --- !u!114 &938768245
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1704,6 +1704,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55f6af3993f6bc34793d76cd92eac40e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  characterValues: {fileID: 1565550983}
 --- !u!114 &938768246
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1716,6 +1717,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b8c7ab613b29a14b8f93de9b986c22b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  characterValues: {fileID: 1565550983}
 --- !u!114 &938768247
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1728,7 +1730,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e47707e0c5382040bde6c4bebe0dcb6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  characterValues: {fileID: 0}
+  characterValues: {fileID: 1565550983}
 --- !u!114 &938768248
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1741,7 +1743,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f188744b63484694da34e78123936f85, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  spellHandler: {fileID: 0}
+  characterValues: {fileID: 1565550983}
+  spellHandler: {fileID: 938768244}
   sourcePoint: {fileID: 346031137}
   lineRenderer: {fileID: 938768251}
 --- !u!114 &938768249
@@ -1756,6 +1759,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5cd856a9b9328ae438332b6c1ff5e4fb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  characterValues: {fileID: 1565550983}
   spellDB: {fileID: 608295518}
   sourcePoint: {fileID: 346031137}
 --- !u!114 &938768250
@@ -1770,6 +1774,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0de27d5c50b92e84593fbccc0ecf979d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  characterValues: {fileID: 1565550983}
 --- !u!120 &938768251
 LineRenderer:
   serializedVersion: 2
@@ -3174,7 +3179,8 @@ MonoBehaviour:
   instantSpellAnimationName: Instant
   rayStartAnimationName: RayStart
   rayMaintainAnimationName: RayMaintain
-  healingSpellAnimationName: Heal
+  healStartAnimationName: HealStart
+  healMaintainAnimationName: HealMaintain
   areaOfEffectAnimationName: AoE
   shieldSpellAnimationName: Defend
 --- !u!1001 &1642850793

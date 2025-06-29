@@ -1691,7 +1691,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   characterValues: {fileID: 1565550983}
   spellDB: {fileID: 608295518}
-  testSpell: {fileID: 11400000, guid: 829fa77e069f5b74c9e7afce5a78bf69, type: 2}
+  testSpell: {fileID: 11400000, guid: fd7978bc3867f0641a62be1d7698f0e1, type: 2}
 --- !u!114 &938768245
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3102,7 +3102,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44f9ada400b64304fb277f466982d1ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  mouseMoveActive: 1
+  input: {fileID: 1565550982}
   playerAgent: {fileID: 1565550980}
   characterValues: {fileID: 1565550983}
   spellHandler: {fileID: 938768244}
@@ -3131,6 +3131,7 @@ MonoBehaviour:
   moveActionName: Move
   mousePositionActionName: MousePosition
   mouseInteractionActionName: MouseInteraction
+  rightMouseInteractionActionName: RightMouseInteraction
   interactActionName: Interact
 --- !u!114 &1565550983
 MonoBehaviour:

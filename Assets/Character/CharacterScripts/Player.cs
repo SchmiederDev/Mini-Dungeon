@@ -6,8 +6,11 @@ using UnityEngine.EventSystems;
 [RequireComponent(typeof(CharacterValues))]
 public class Player : MonoBehaviour
 {
+    private Camera cam;
+
+    [Header("Player Components")]
     [SerializeField]
-    private bool mouseMoveActive = true;
+    private PlayerInput input;
 
     [SerializeField]
     private PlayerAgent playerAgent;
@@ -21,16 +24,14 @@ public class Player : MonoBehaviour
     [SerializeField]
     private CharacterAnimationHandler characterAnimationHandler;
 
+    [Header("Action Layer Masks")]
     [SerializeField]
     private LayerMask groundLayer;
 
     [SerializeField]
     private LayerMask spellTargetLayer;
 
-    private Camera cam;
-
-    private PlayerInput input;
-
+    [Header("Character Settings")]
     [SerializeField]
     private float walkingDistance = 0.5f;
 
@@ -51,15 +52,26 @@ public class Player : MonoBehaviour
     }
     
     void Awake()
+    {        
+        cam = Camera.main;        
+        AscertainRequiredComponents();
+        InitCharacterState();
+        RegisterPlayerEvents();
+    }
+
+    private void AscertainRequiredComponents()
     {
-        input = GetComponent<PlayerInput>();
-        cam = Camera.main;
-        if (playerAgent ==  null)
+        if (input == null)
+        {
+            input = GetComponent<PlayerInput>();
+        }
+
+        if (playerAgent == null)
         {
             playerAgent = GetComponent<PlayerAgent>();
         }
 
-        if (characterValues == null) 
+        if (characterValues == null)
         {
             characterValues = GetComponent<CharacterValues>();
         }
@@ -73,8 +85,15 @@ public class Player : MonoBehaviour
         {
             characterAnimationHandler = GetComponent<CharacterAnimationHandler>();
         }
+    }
 
+    private void InitCharacterState()
+    {
         CurrentState = CharacterState.Idle;        
+    }
+
+    private void RegisterPlayerEvents()
+    {
         characterStateChanged += characterAnimationHandler.SetAnimationState;
         spellHandler.OnSpellEnded += ReturnToIdle;
         characterValues.OnHealthChanged += ShowHealth;
@@ -84,41 +103,43 @@ public class Player : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (mouseMoveActive)
-        {
-            MouseMove();   
-        }
-
-        else
-        {
-            KeyboardMove();
-        }        
-
-        if (input.InteractButtonPressed) 
-        {
-            Debug.Log("Interact was pressed");
-            characterValues.TakeDamage(1);
-        }
-
-        if (!playerAgent.IsMoving && CurrentState != CharacterState.Cast)
-        {
-            CurrentState = CharacterState.Idle;
-        }
-        
+        DetectMouseActions();
+        DetectButtonInteraction();
+        CheckIdleReturn();
     }
 
-    private void MouseMove()
+    private void CheckIdleReturn()
+    {
+        if (!playerAgent.IsMoving && CurrentState != CharacterState.Cast)
+        {
+            ReturnToIdle();
+        }
+    }
+
+    private void DetectMouseActions()
     {
         if (EventSystem.current.IsPointerOverGameObject())
         {
             return;
         }
 
+        OnLMBPressed();
+        OnLMBReleased();
+        OnRMBPressed();
+        OnRMBReleased();
+    }
+
+    private void OnLMBPressed()
+    {
+
         if (input.LeftMouseButtonPressed)
         {
             CheckForMouseClickTargets();
         }
+    }
 
+    private void OnLMBReleased()
+    {
         if (input.LeftMouseButtonReleased)
         {
             if (CurrentState == CharacterState.Cast)
@@ -127,12 +148,18 @@ public class Player : MonoBehaviour
                 CurrentState = CharacterState.Idle;
             }
         }
+    }
 
-        if (input.RightMouseButtonPressed)
+    private void OnRMBPressed()
+    {
+        if (input.RightMouseButtonPressed) 
         {
             Debug.Log("RMB pressed");
         }
+    }
 
+    private void OnRMBReleased()
+    {
         if (input.RightMouseButtonReleased)
         {
             Debug.Log("RMB released");
@@ -146,23 +173,35 @@ public class Player : MonoBehaviour
 
         if (Physics.Raycast(ray, out hit, 100f, spellTargetLayer))
         {
-            // refine rotation later
-            transform.LookAt(hit.point);
-
-            if (characterValues.CurrentSourcePoints > 0)
-            {
-                CurrentState = CharacterState.Cast;                
-                spellHandler.CastSpell(hit.collider.gameObject);
-            }
+            OnHitSpellTarget(hit);
         }
 
-        if (Physics.Raycast(ray, out hit, 100f, groundLayer) && CurrentState != CharacterState.Cast)
+        if (Physics.Raycast(ray, out hit, 100f, groundLayer))
         {
-            DetermineMovementSpeed(hit.point);
-            playerAgent.MoveToTarget(hit.point);
+            OnMouseMoveHit(hit);
         }
-
         
+    }
+
+    private void OnHitSpellTarget(RaycastHit hitTarget)
+    {
+        // refine rotation later
+        transform.LookAt(hitTarget.point);
+
+        if (characterValues.CurrentSourcePoints > 0)
+        {
+            CurrentState = CharacterState.Cast;
+            spellHandler.CastSpell(hitTarget.collider.gameObject);
+        }
+    }
+
+    private void OnMouseMoveHit(RaycastHit hitTarget)
+    {
+        if (CurrentState != CharacterState.Cast) 
+        {
+            DetermineMovementSpeed(hitTarget.point);
+            playerAgent.MoveToTarget(hitTarget.point);
+        }
     }
 
     private void DetermineMovementSpeed(Vector3 target)
@@ -182,6 +221,12 @@ public class Player : MonoBehaviour
         }
     }
 
+    private void DetectButtonInteraction()
+    {
+        //KeyboardMove();
+        OnInteractButtonPressed();
+    }
+
     private void KeyboardMove()
     {
         Vector2 movementVector = input.MoveInput;
@@ -190,6 +235,15 @@ public class Player : MonoBehaviour
         targetPosition.x += movementVector.x;
         targetPosition.z += movementVector.y;
         playerAgent.MoveToTarget(targetPosition);
+    }
+
+    private void OnInteractButtonPressed()
+    {
+        if (input.InteractButtonPressed)
+        {
+            Debug.Log("Interact was pressed");
+            characterValues.TakeDamage(1);
+        }
     }
 
     private void ReturnToIdle()

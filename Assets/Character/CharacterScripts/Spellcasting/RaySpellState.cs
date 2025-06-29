@@ -30,12 +30,17 @@ public class RaySpellState : SpellBaseState
         }
     }
 
-    public override void Cast()
+    public override bool Cast()
     {
-        base.Cast();
-        lineRenderer.positionCount = 2;
-        lineRenderer.SetPosition(0, sourcePoint.position);
-        lineRenderer.SetPosition(1, SpellTarget.transform.position);
+        if (base.Cast()) 
+        {
+            lineRenderer.positionCount = 2;
+            lineRenderer.SetPosition(0, sourcePoint.position);
+            lineRenderer.SetPosition(1, SpellTarget.transform.position);
+            return true;
+        }
+
+        return false;
     }
 
     private void ResetLineRenderer()

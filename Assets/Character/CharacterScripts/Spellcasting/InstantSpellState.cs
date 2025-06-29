@@ -25,10 +25,14 @@ public class InstantSpellState : SpellBaseState
         projectilePrefab = spellDB.FindPrefab(Spell.SpellName);
     }
 
-    public override void Cast()
+    public override bool Cast()
     {
-        base.Cast();
-        StartCoroutine(CastDelay());
+        if (base.Cast()) 
+        {
+            StartCoroutine(CastDelay());
+            return true;
+        }
+        return false;
     }
 
     IEnumerator CastDelay()

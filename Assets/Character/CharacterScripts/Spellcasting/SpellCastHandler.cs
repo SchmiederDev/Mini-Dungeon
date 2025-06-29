@@ -13,7 +13,7 @@ public class SpellCastHandler : MonoBehaviour
     [SerializeField]
     private SpellArchetype testSpell;
 
-    public delegate void OnSpellCast(SpellType type, bool canCast);
+    public delegate void OnSpellCast(SpellType type);
     public OnSpellCast onSpellCast;
 
     private Spell _currentSpell;
@@ -100,12 +100,14 @@ public class SpellCastHandler : MonoBehaviour
 
     public void CastSpell(GameObject target)
     { 
-        if (canCast && characterValues.SpendSourcePoints(CurrentSpell.Archetype.SourceCost))
-        {
-            canCast = false;
-            onSpellCast.Invoke(CurrentSpell.Archetype.Type, canCast);
+        if (canCast)
+        {                        
             currentSpellState.SetTarget(target);
-            currentSpellState.Cast();
+            if (currentSpellState.Cast())
+            {
+                canCast = false;
+                onSpellCast.Invoke(CurrentSpell.Archetype.Type);
+            }
         }
     }
 }

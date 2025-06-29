@@ -2,9 +2,6 @@ using UnityEngine;
 
 public class HealingSpellState : SpellBaseState
 {
-    [SerializeField]
-    private CharacterValues characterValues;
-
     private void Awake()
     {
         if (characterValues == null) 
@@ -13,12 +10,22 @@ public class HealingSpellState : SpellBaseState
         }
     }
 
-    public override void Cast()
+    public override bool Cast()
     {
-        base.Cast();
-        if (characterValues.CurrentHealthPoints < characterValues.MaximumHealthPoints) 
-        {
-            characterValues.Heal(Spell.EffectValue);
+        if (base.Cast()) 
+        {   
+            if (characterValues.CurrentHealthPoints < characterValues.MaximumHealthPoints)
+            {
+                characterValues.Heal(Spell.EffectValue);
+                return true;
+            }
+            else
+            {
+                characterValues.AddSourcePoints(Spell.SourceCost);
+                return false;
+            }
         }
+        return false;
+        
     }
 }

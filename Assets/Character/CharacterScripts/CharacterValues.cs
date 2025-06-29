@@ -42,7 +42,8 @@ public class CharacterValues : MonoBehaviour
     private int currentSourcePoints;
     public int CurrentSourcePoints => currentSourcePoints;
 
-    public Action OnHealthChanged;
+    public Action OnSourceChanged;
+    public Action OnHealthChanged;    
     public Action OnCharacterDeath;
 
     [SerializeField]
@@ -54,13 +55,27 @@ public class CharacterValues : MonoBehaviour
         currentSourcePoints = maximumSourcePoints;
     }
 
+    public void AddSourcePoints(int sourcePoints)
+    {
+        int newSourceAmount = currentSourcePoints + sourcePoints;
+        if (newSourceAmount <= MaximumSourcePoints)
+        {
+            currentSourcePoints = newSourceAmount;
+        }
+        else
+        {
+            currentSourcePoints = maximumSourcePoints;
+        }
+        OnSourceChanged?.Invoke();
+    }
+
     public bool SpendSourcePoints(int sourcePoints)
     {        
         int newSourceAmount = currentSourcePoints - sourcePoints;
         if (newSourceAmount >= 0)
         {
             currentSourcePoints = newSourceAmount;
-            Debug.Log("Source points: " + currentSourcePoints);
+            OnSourceChanged?.Invoke();
             return true;
         }
         return false;

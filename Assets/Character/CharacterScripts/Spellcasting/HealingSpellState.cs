@@ -16,6 +16,9 @@ public class HealingSpellState : SpellBaseState
     public override void Cast()
     {
         base.Cast();
-        characterValues.Heal(Spell.EffectValue);
+        if (characterValues.CurrentHealthPoints < characterValues.MaximumHealthPoints) 
+        {
+            characterValues.Heal(Spell.EffectValue);
+        }
     }
 }

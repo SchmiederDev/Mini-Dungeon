@@ -90,6 +90,7 @@ public class CharacterValues : MonoBehaviour
             newHealthStatus = maximumHealthPoints;
         }
         currentHealthPoints = newHealthStatus;
+        OnHealthChanged?.Invoke();
     }
 
     private IEnumerator WaitDeathTimeout()

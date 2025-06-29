@@ -154,7 +154,11 @@ public class Player : MonoBehaviour
     {
         if (input.RightMouseButtonPressed) 
         {
-            Debug.Log("RMB pressed");
+            if (spellHandler.CurrentSpell.Archetype.IsPassiveEffect && characterValues.CurrentSourcePoints > 0)
+            {
+                CurrentState = CharacterState.Cast;
+                spellHandler.CastSpell(gameObject);
+            }
         }
     }
 
@@ -163,6 +167,11 @@ public class Player : MonoBehaviour
         if (input.RightMouseButtonReleased)
         {
             Debug.Log("RMB released");
+            if (CurrentState == CharacterState.Cast)
+            {
+                spellHandler.OnSpellEnded?.Invoke();
+                CurrentState = CharacterState.Idle;
+            }
         }
     }
 

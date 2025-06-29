@@ -14,11 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   spellName: Orbs of Light
   type: 3
-  icon: {fileID: 0}
-  associatedMaterial: {fileID: 2100000, guid: 0e713ef0a51bdc94aaf7a125db2c4fc2, type: 2}
+  isPassiveEffect: 1
   unlockedOnGameStart: 1
   effectValue: 5
   sourceCost: 1
   duration: 300
   castInterval: 3
   areaOfEffect: 10
+  icon: {fileID: 0}
+  associatedMaterial: {fileID: 2100000, guid: 0e713ef0a51bdc94aaf7a125db2c4fc2, type: 2}

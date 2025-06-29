@@ -12,12 +12,8 @@ public class SpellArchetype : ScriptableObject
     public SpellType Type { get { return type; } }
 
     [SerializeField]
-    private Sprite icon;
-    public Sprite Icon { get { return icon; } }
-
-    [SerializeField]
-    private Material associatedMaterial;
-    public Material AssociatedMaterial { get { return associatedMaterial; } }
+    private bool isPassiveEffect = false;
+    public bool IsPassiveEffect { get { return isPassiveEffect; } }
 
     [SerializeField]
     private bool unlockedOnGameStart;
@@ -47,4 +43,12 @@ public class SpellArchetype : ScriptableObject
     [Range(0f, 500f)]
     private float areaOfEffect;
     public float AreaOfEffect { get { return areaOfEffect; } }
+
+    [SerializeField]
+    private Sprite icon;
+    public Sprite Icon { get { return icon; } }
+
+    [SerializeField]
+    private Material associatedMaterial;
+    public Material AssociatedMaterial { get { return associatedMaterial; } }
 }

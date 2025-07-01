@@ -1,0 +1,41 @@
+using UnityEngine;
+
+[RequireComponent(typeof(SphereCollider))]
+public class Interactable : MonoBehaviour
+{
+    [SerializeField]
+    private float debugInteractRadius = 1;
+
+    [SerializeField]
+    private Color debugColor = Color.cyan;
+
+    private void Start()
+    {
+        SphereCollider collider = GetComponent<SphereCollider>();
+        collider.radius = debugInteractRadius;
+        collider.isTrigger = true;
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.CompareTag("Player") == false)
+        {
+            return;
+        }
+
+        Interact();
+    }
+
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = debugColor;
+        Gizmos.DrawWireSphere(transform.position, debugInteractRadius);
+    }
+
+    private void OnValidate()
+    {
+        GetComponent<SphereCollider>().radius = debugInteractRadius;
+    }
+
+    protected virtual void Interact() { }
+}

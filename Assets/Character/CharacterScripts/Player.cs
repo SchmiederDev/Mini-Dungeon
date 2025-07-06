@@ -50,6 +50,8 @@ public class Player : MonoBehaviour
             return _currentState;
         }
     }
+
+    public static Action OnInteractionActionPerformed;
     
     void Awake()
     {        
@@ -261,8 +263,7 @@ public class Player : MonoBehaviour
     {
         if (input.InteractButtonPressed)
         {
-            Debug.Log("Interact was pressed");
-            characterValues.TakeDamage(1);
+            OnInteractionActionPerformed?.Invoke();
         }
     }
 

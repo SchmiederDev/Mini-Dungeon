@@ -14,11 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   spellName: Ray of Frost
   type: 2
-  icon: {fileID: 0}
-  associatedMaterial: {fileID: 2100000, guid: 383f772026e28774dbc8ac956ff54c80, type: 2}
+  isPassiveEffect: 0
   unlockedOnGameStart: 1
   effectValue: 5
   sourceCost: 1
-  duration: 1
+  duration: 2
   castInterval: 0.1
   areaOfEffect: 0
+  icon: {fileID: 0}
+  associatedMaterial: {fileID: 2100000, guid: 383f772026e28774dbc8ac956ff54c80, type: 2}

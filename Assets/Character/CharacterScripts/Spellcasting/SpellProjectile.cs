@@ -12,10 +12,13 @@ public class SpellProjectile : MonoBehaviour
 
     private bool wasInitialized = false;
 
-    public void InitProjectile(Transform target, Transform source)
+    private int damage;
+
+    public void InitProjectile(Transform target, Transform source, int damage)
     {
         this.source = source;
         this.target = target;
+        this.damage = damage;
         transform.position = source.position;
         projectileCollider = GetComponent<Collider>();
         if (!projectileCollider.isTrigger) 
@@ -39,6 +42,11 @@ public class SpellProjectile : MonoBehaviour
     {
         if (!other.gameObject.CompareTag("Player"))
         {
+            if (other.gameObject.CompareTag("Enemy"))
+            {
+                EnemyStats enemyStats = other.gameObject.GetComponent<EnemyStats>();
+                enemyStats.TakeDamage(damage);
+            }
             Destroy(gameObject);
         }
     }

@@ -44,7 +44,7 @@ public class SpellBaseState : MonoBehaviour, ISpellState
 
     private void ShowSourcePoints()
     {
-        Debug.Log("Source Points: " + characterValues.CurrentSourcePoints);
+        //Debug.Log("Source Points: " + characterValues.CurrentSourcePoints);
     }
     
 }

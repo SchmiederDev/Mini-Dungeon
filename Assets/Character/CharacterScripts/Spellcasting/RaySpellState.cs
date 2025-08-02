@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class RaySpellState : SpellBaseState
@@ -11,7 +12,7 @@ public class RaySpellState : SpellBaseState
     [SerializeField]
     private LineRenderer lineRenderer;
 
-    
+    private bool targetCanTakeDamage = true;
 
     public override void Enter(SpellArchetype archetype)
     {
@@ -34,13 +35,34 @@ public class RaySpellState : SpellBaseState
     {
         if (base.Cast()) 
         {
-            lineRenderer.positionCount = 2;
-            lineRenderer.SetPosition(0, sourcePoint.position);
-            lineRenderer.SetPosition(1, SpellTarget.transform.position);
+            DrawRay();
+            if (SpellTarget.CompareTag("Enemy"))
+            {
+                EnemyStats enemyStats = SpellTarget.GetComponent<EnemyStats>();
+                if (targetCanTakeDamage) 
+                {
+                    enemyStats.TakeDamage(Spell.EffectValue);
+                    targetCanTakeDamage = false;
+                    StartCoroutine(WaitDamageDelay());
+                }
+            }
             return true;
         }
 
         return false;
+    }
+
+    private IEnumerator WaitDamageDelay()
+    {
+        yield return new WaitForSecondsRealtime(Spell.Duration);
+        targetCanTakeDamage = true;
+    }
+
+    private void DrawRay()
+    {
+        lineRenderer.positionCount = 2;
+        lineRenderer.SetPosition(0, sourcePoint.position);
+        lineRenderer.SetPosition(1, SpellTarget.transform.position);
     }
 
     private void ResetLineRenderer()

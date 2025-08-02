@@ -40,6 +40,6 @@ public class InstantSpellState : SpellBaseState
         yield return new WaitForSeconds(Spell.Duration);
         GameObject projectileGO = Instantiate(projectilePrefab, transform);
         SpellProjectile projectile = projectileGO.GetComponent<SpellProjectile>();
-        projectile.InitProjectile(SpellTarget.transform, sourcePoint);
+        projectile.InitProjectile(SpellTarget.transform, sourcePoint, Spell.EffectValue);
     }
 }

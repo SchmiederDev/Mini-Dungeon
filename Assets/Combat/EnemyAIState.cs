@@ -1,7 +1,8 @@
 public enum EnemyAIState
 {
-    Idle = 0,
-    Patrol = 10,
-    Chase = 20,
-    Attack = 30
+    None = 0,
+    Idle = 10,
+    Patrol = 20,
+    Chase = 30,
+    Attack = 40
 }

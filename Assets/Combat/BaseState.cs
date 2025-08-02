@@ -7,13 +7,18 @@ public class BaseState : MonoBehaviour
     protected NavMeshAgent agent;
 
     [SerializeField]
-    protected Animator animator;
+    protected EnemyStats stats;
 
     [SerializeField]
-    protected float speed;
+    protected Animator animator;
 
     protected virtual void Awake()
     {
+        if (stats == null)
+        {
+            stats = GetComponent<EnemyStats>();
+        }
+
         if (agent == null)
         {
             agent = GetComponent<NavMeshAgent>();

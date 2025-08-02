@@ -1,0 +1,130 @@
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+
+public class PatrolState : BaseState, IState
+{
+    [SerializeField]
+    private List<Waypoint> localWaypoints = new List<Waypoint>();
+    private List<Vector3> waypoints = new List<Vector3>();
+
+    [SerializeField]
+    private bool shouldWait;
+
+    [SerializeField]
+    private float maxWaitingTime;
+
+    [SerializeField]
+    private float switchDirectionProbability;
+
+    private int currentWaypointIndex;
+    private bool moveForward = true;
+    private bool isPatrolling;
+    private bool isWaiting;
+    private float currentWaitingTime;
+
+    protected override void Awake()
+    {
+        base.Awake();
+        TryLocalWaypoints();
+        ConvertLocalWaypointsToWorldSpace();
+    }
+
+    private void TryLocalWaypoints()
+    {
+
+        if (localWaypoints != null && localWaypoints.Count > 1)
+        {
+            currentWaypointIndex = 0;
+        }
+        else
+        {
+            Debug.LogError($"No waypoints on {gameObject.name}. Enemy will be destroyed");
+            Destroy(gameObject);
+        }
+    }
+
+    private void ConvertLocalWaypointsToWorldSpace()
+    {
+        List<Waypoint> localWayPoints = GetComponentsInChildren<Waypoint>().ToList();
+        foreach (var localWayPoint in localWayPoints)
+        {
+            Vector3 worldPoint = localWayPoint.transform.TransformDirection(localWayPoint.transform.position);
+            waypoints.Add(worldPoint);
+        }
+    }
+
+    public void Enter()
+    {
+        Debug.Log("Enemy is patrolling");
+        agent.speed = stats.PatrolSpeed;
+        SetDestination();
+    }
+
+    public void UpdateState()
+    {
+        if (isPatrolling && agent.remainingDistance < 0.1f)
+        {
+            isPatrolling = false;
+
+            if (shouldWait)
+            {
+                isWaiting = true;
+                currentWaitingTime = 0;
+            }
+            else
+            {
+                NextWaypoint();
+                SetDestination();
+            }
+        }
+
+        if (isWaiting)
+        {
+            currentWaitingTime += Time.deltaTime;
+            if (currentWaitingTime >= maxWaitingTime)
+            {
+                isWaiting = false;
+                NextWaypoint();
+                SetDestination();
+            }
+            //animator.SetFloat("Speed", 0);
+        }
+        else
+        {
+            //animator.SetFloat("Speed", stats.PatrolSpeed);
+        }
+    }
+
+    private void NextWaypoint()
+    {
+        if (Random.Range(0.0f, 1.0f) <= switchDirectionProbability)
+        {
+            moveForward = !moveForward;
+        }
+
+        if (moveForward)
+        {
+            currentWaypointIndex++;
+            if (currentWaypointIndex >= waypoints.Count)
+            {
+                currentWaypointIndex = 0;
+            }
+        }
+        else
+        {
+            currentWaypointIndex--;
+            if (currentWaypointIndex < 0)
+            {
+                currentWaypointIndex = waypoints.Count - 1;
+            }
+        }
+    }
+
+    private void SetDestination()
+    {
+        Vector3 target = waypoints[currentWaypointIndex];
+        agent.destination = target;
+        isPatrolling = true;
+    }
+}

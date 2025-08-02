@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class EnemyAI : MonoBehaviour
@@ -8,11 +9,21 @@ public class EnemyAI : MonoBehaviour
     [SerializeField]
     private EnemyStats stats;
 
+    [SerializeField]
+    private EnemyAIState initAIState;
+
+    [SerializeField]
+    private LayerMask playerLayer;
+
+    private EnemyAIState currentAIState;
+
+    private IState currentState;
+
     void Awake()
     {
         if (player == null) 
         {
-            player = GameObject.FindGameObjectWithTag("Player").GetComponent<Player>();
+            player = GameObject.FindWithTag("Player").GetComponent<Player>();
         }
 
         if (stats == null)
@@ -21,9 +32,75 @@ public class EnemyAI : MonoBehaviour
         }
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Start()
     {
-        
+        currentAIState = initAIState;
+        EnterState();
+    }
+    
+
+    private void Update()
+    {
+        EvaluateState();
+        currentState.UpdateState();
+    }
+
+    private void EnterState()
+    {
+        switch (currentAIState)
+        {
+            case EnemyAIState.Patrol:
+                currentState = GetComponent<PatrolState>();
+                break;
+            case EnemyAIState.Chase:
+                currentState = GetComponent<ChaseState>();
+                break;
+            case EnemyAIState.Attack:
+                currentState = GetComponent<AttackState>();
+                break;
+            case EnemyAIState.None:
+            default:
+                Debug.LogError($"Current AI State {currentAIState} not handled yet!");
+                break;
+        }
+
+        currentState.Enter();
+    }
+
+    private void EvaluateState()
+    {
+        float distanceToPlayer = Vector3.Distance(transform.position, player.transform.position);
+        if (distanceToPlayer > stats.ChasingRange)
+        {
+            if (currentAIState != EnemyAIState.Patrol)
+            {
+                currentAIState = EnemyAIState.Patrol;
+                EnterState();
+            }
+        }
+
+        else if (distanceToPlayer <= stats.ChasingRange && distanceToPlayer > stats.AttackRange)
+        {
+            if (currentAIState != EnemyAIState.Chase)
+            {
+                currentAIState = EnemyAIState.Chase;
+                EnterState();
+            }
+        }
+
+        else if (distanceToPlayer <= stats.AttackRange)
+        {
+            if (currentAIState != EnemyAIState.Attack)
+            {
+                currentAIState = EnemyAIState.Attack;
+                EnterState();
+            }
+        }
+
+        else 
+        {
+            currentAIState = EnemyAIState.Patrol;
+            EnterState();
+        }
     }
 }

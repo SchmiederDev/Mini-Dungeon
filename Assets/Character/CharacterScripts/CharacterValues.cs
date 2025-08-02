@@ -35,6 +35,9 @@ public class CharacterValues : MonoBehaviour
     private int currentHealthPoints;
     public int CurrentHealthPoints => currentHealthPoints;
 
+    private bool playerIsAlive = true;
+    public bool PlayerIsAlive => playerIsAlive;
+
     [SerializeField]
     private int maximumSourcePoints;
     public int MaximumSourcePoints => maximumSourcePoints;
@@ -114,11 +117,14 @@ public class CharacterValues : MonoBehaviour
         {
             currentHealthPoints = newHealthAmount;
             OnHealthChanged?.Invoke();  
+            Debug.Log("Player Health: " + currentHealthPoints);
         }
 
         else
         {
+            Debug.Log("Character dying");
             currentHealthPoints = 0;
+            playerIsAlive = false;
             StartCoroutine(WaitDeathTimeout());
         }
     }
@@ -137,6 +143,7 @@ public class CharacterValues : MonoBehaviour
     private IEnumerator WaitDeathTimeout()
     {
         yield return new WaitForSecondsRealtime(deathTimeout);
+        Debug.Log("Character died.");
         OnCharacterDeath?.Invoke();
     }
 }

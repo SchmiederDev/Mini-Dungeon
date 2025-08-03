@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   spellName: Basic Shield
   type: 5
+  spellLevel: 0
+  school: 0
   isPassiveEffect: 1
   unlockedOnGameStart: 0
   effectValue: 5

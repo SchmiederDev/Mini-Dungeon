@@ -12,6 +12,15 @@ public class SpellArchetype : ScriptableObject
     public SpellType Type { get { return type; } }
 
     [SerializeField]
+    [Range(0, 3)]
+    private int spellLevel;
+    public int SpellLevel { get { return spellLevel; } }
+
+    [SerializeField]
+    private MagicSchool school;
+    public MagicSchool School { get { return school; } }
+
+    [SerializeField]
     private bool isPassiveEffect = false;
     public bool IsPassiveEffect { get { return isPassiveEffect; } }
 

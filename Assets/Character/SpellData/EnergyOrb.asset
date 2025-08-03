@@ -14,11 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   spellName: Energy Orb
   type: 1
-  icon: {fileID: 0}
-  associatedMaterial: {fileID: 0}
+  spellLevel: 0
+  school: 20
+  isPassiveEffect: 0
   unlockedOnGameStart: 1
   effectValue: 5
   sourceCost: 3
   duration: 0.5
   castInterval: 1
   areaOfEffect: 1
+  icon: {fileID: 0}
+  associatedMaterial: {fileID: 0}

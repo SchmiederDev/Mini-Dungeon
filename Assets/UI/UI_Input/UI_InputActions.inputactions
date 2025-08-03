@@ -1,0 +1,74 @@
+{
+    "name": "UI_InputActions",
+    "maps": [
+        {
+            "name": "UI_InputActionMap",
+            "id": "64d8ef4f-b69e-4ca0-85ac-6bf89f72cc1d",
+            "actions": [
+                {
+                    "name": "SpellWindowButton",
+                    "type": "Button",
+                    "id": "8df1cc08-6a1a-425d-b1d7-8c9811f5908a",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "InventoryWindowButton",
+                    "type": "Button",
+                    "id": "b32a9fbb-92c0-4c7c-81d9-2014b342b83d",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "PauseWindowButton",
+                    "type": "Button",
+                    "id": "b3bbd334-39ca-482f-bf98-355e7a02a5ca",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "a19dab8b-ed8f-4d2a-8b62-195fbaf1275c",
+                    "path": "<Keyboard>/b",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "SpellWindowButton",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "49b7cbda-e7cf-44b7-b013-3b1a71427789",
+                    "path": "<Keyboard>/i",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "InventoryWindowButton",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "ca137c90-9635-4c14-8894-380ed7dc76e2",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "PauseWindowButton",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}

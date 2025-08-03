@@ -124,6 +124,7 @@ public class CharacterValues : MonoBehaviour
         {
             Debug.Log("Character dying");
             currentHealthPoints = 0;
+            OnHealthChanged?.Invoke();
             playerIsAlive = false;
             StartCoroutine(WaitDeathTimeout());
         }

@@ -117,7 +117,6 @@ public class CharacterValues : MonoBehaviour
         {
             currentHealthPoints = newHealthAmount;
             OnHealthChanged?.Invoke();  
-            Debug.Log("Player Health: " + currentHealthPoints);
         }
 
         else

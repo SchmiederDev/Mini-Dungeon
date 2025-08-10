@@ -65,6 +65,11 @@ public class UserInterfaceManager : MonoBehaviour
 
     private void Update()
     {
+        if (uiInput.CancelActionPressed)
+        {
+            CloseAllWindows();
+        }
+
         if (uiInput.SpellWindowButtonPressed)
         {
             if (!spellWindow.gameObject.activeSelf)
@@ -76,6 +81,19 @@ public class UserInterfaceManager : MonoBehaviour
             {
                 spellWindow.Hide();
             }
+        }
+    }
+
+    public void CloseSpellWindow()
+    {
+        spellWindow.Hide();
+    }
+
+    public void CloseAllWindows()
+    {
+        if (spellWindow.gameObject.activeSelf) 
+        {
+            spellWindow.Hide();
         }
     }
 }

@@ -1,8 +1,9 @@
 public enum MagicSchool
 {
-    Ban = 0,
-    Enchantment = 10,
-    Evocation = 20,
-    Restoration = 30,
-    Revelation = 40
+    None = 0,
+    Ban = 10,
+    Enchantment = 20,
+    Evocation = 30,
+    Restoration = 40,
+    Revelation = 50
 }

@@ -8,9 +8,6 @@ public class SpellCastHandler : MonoBehaviour
     private CharacterValues characterValues;
 
     [SerializeField]
-    private SpellDataBase spellDB;
-
-    [SerializeField]
     private SpellArchetype testSpell;
 
     public delegate void OnSpellCast(SpellType type);
@@ -43,7 +40,17 @@ public class SpellCastHandler : MonoBehaviour
     private void Awake()
     {
         currentSpellState = GetComponent<SpellStateNone>();
-        CurrentSpell = new Spell(testSpell);
+        EquipSpell(testSpell);
+        SpellSlot.OnSpellSelected += EquipSpell;
+    }
+
+    private void EquipSpell(SpellArchetype archetype)
+    {
+        if (archetype != null)
+        {
+            CurrentSpell = new Spell(archetype);
+            Debug.Log("Equipped: " + CurrentSpell.Archetype.SpellName);
+        }
     }
 
     private void Update()

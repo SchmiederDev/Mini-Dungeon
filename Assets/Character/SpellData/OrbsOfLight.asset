@@ -23,5 +23,5 @@ MonoBehaviour:
   duration: 300
   castInterval: 3
   areaOfEffect: 10
-  icon: {fileID: 0}
+  icon: {fileID: -6316392241553622110, guid: 215687feeab0b7445b4a1cd86c82c2e1, type: 3}
   associatedMaterial: {fileID: 2100000, guid: 0e713ef0a51bdc94aaf7a125db2c4fc2, type: 2}

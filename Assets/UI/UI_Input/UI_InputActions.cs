@@ -110,7 +110,7 @@ public partial class @UI_InputActions: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""PauseWindowButton"",
+                    ""name"": ""CancelAction"",
                     ""type"": ""Button"",
                     ""id"": ""b3bbd334-39ca-482f-bf98-355e7a02a5ca"",
                     ""expectedControlType"": """",
@@ -149,7 +149,7 @@ public partial class @UI_InputActions: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""PauseWindowButton"",
+                    ""action"": ""CancelAction"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -162,7 +162,7 @@ public partial class @UI_InputActions: IInputActionCollection2, IDisposable
         m_UI_InputActionMap = asset.FindActionMap("UI_InputActionMap", throwIfNotFound: true);
         m_UI_InputActionMap_SpellWindowButton = m_UI_InputActionMap.FindAction("SpellWindowButton", throwIfNotFound: true);
         m_UI_InputActionMap_InventoryWindowButton = m_UI_InputActionMap.FindAction("InventoryWindowButton", throwIfNotFound: true);
-        m_UI_InputActionMap_PauseWindowButton = m_UI_InputActionMap.FindAction("PauseWindowButton", throwIfNotFound: true);
+        m_UI_InputActionMap_CancelAction = m_UI_InputActionMap.FindAction("CancelAction", throwIfNotFound: true);
     }
 
     ~@UI_InputActions()
@@ -245,7 +245,7 @@ public partial class @UI_InputActions: IInputActionCollection2, IDisposable
     private List<IUI_InputActionMapActions> m_UI_InputActionMapActionsCallbackInterfaces = new List<IUI_InputActionMapActions>();
     private readonly InputAction m_UI_InputActionMap_SpellWindowButton;
     private readonly InputAction m_UI_InputActionMap_InventoryWindowButton;
-    private readonly InputAction m_UI_InputActionMap_PauseWindowButton;
+    private readonly InputAction m_UI_InputActionMap_CancelAction;
     /// <summary>
     /// Provides access to input actions defined in input action map "UI_InputActionMap".
     /// </summary>
@@ -266,9 +266,9 @@ public partial class @UI_InputActions: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @InventoryWindowButton => m_Wrapper.m_UI_InputActionMap_InventoryWindowButton;
         /// <summary>
-        /// Provides access to the underlying input action "UI_InputActionMap/PauseWindowButton".
+        /// Provides access to the underlying input action "UI_InputActionMap/CancelAction".
         /// </summary>
-        public InputAction @PauseWindowButton => m_Wrapper.m_UI_InputActionMap_PauseWindowButton;
+        public InputAction @CancelAction => m_Wrapper.m_UI_InputActionMap_CancelAction;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -301,9 +301,9 @@ public partial class @UI_InputActions: IInputActionCollection2, IDisposable
             @InventoryWindowButton.started += instance.OnInventoryWindowButton;
             @InventoryWindowButton.performed += instance.OnInventoryWindowButton;
             @InventoryWindowButton.canceled += instance.OnInventoryWindowButton;
-            @PauseWindowButton.started += instance.OnPauseWindowButton;
-            @PauseWindowButton.performed += instance.OnPauseWindowButton;
-            @PauseWindowButton.canceled += instance.OnPauseWindowButton;
+            @CancelAction.started += instance.OnCancelAction;
+            @CancelAction.performed += instance.OnCancelAction;
+            @CancelAction.canceled += instance.OnCancelAction;
         }
 
         /// <summary>
@@ -321,9 +321,9 @@ public partial class @UI_InputActions: IInputActionCollection2, IDisposable
             @InventoryWindowButton.started -= instance.OnInventoryWindowButton;
             @InventoryWindowButton.performed -= instance.OnInventoryWindowButton;
             @InventoryWindowButton.canceled -= instance.OnInventoryWindowButton;
-            @PauseWindowButton.started -= instance.OnPauseWindowButton;
-            @PauseWindowButton.performed -= instance.OnPauseWindowButton;
-            @PauseWindowButton.canceled -= instance.OnPauseWindowButton;
+            @CancelAction.started -= instance.OnCancelAction;
+            @CancelAction.performed -= instance.OnCancelAction;
+            @CancelAction.canceled -= instance.OnCancelAction;
         }
 
         /// <summary>
@@ -379,11 +379,11 @@ public partial class @UI_InputActions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnInventoryWindowButton(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "PauseWindowButton" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "CancelAction" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnPauseWindowButton(InputAction.CallbackContext context);
+        void OnCancelAction(InputAction.CallbackContext context);
     }
 }

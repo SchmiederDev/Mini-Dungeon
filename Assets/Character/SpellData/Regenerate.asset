@@ -15,7 +15,7 @@ MonoBehaviour:
   spellName: Regenerate
   type: 4
   spellLevel: 0
-  school: 30
+  school: 40
   isPassiveEffect: 1
   unlockedOnGameStart: 1
   effectValue: 1
@@ -23,5 +23,5 @@ MonoBehaviour:
   duration: -1
   castInterval: 1
   areaOfEffect: 0
-  icon: {fileID: 0}
+  icon: {fileID: -7343220986905845580, guid: 215687feeab0b7445b4a1cd86c82c2e1, type: 3}
   associatedMaterial: {fileID: 0}

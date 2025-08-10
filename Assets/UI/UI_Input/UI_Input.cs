@@ -19,33 +19,33 @@ public class UI_Input : MonoBehaviour
     private string inventoryActionName;
 
     private InputAction spellWindowAction;
-    private InputAction pauseAction;
+    private InputAction cancelAction;
     private InputAction inventoryAction;
 
     public bool SpellWindowButtonPressed { get { return spellWindowAction.WasPressedThisFrame(); } }
 
-    public bool PauseButtonPressed { get { return pauseAction.WasPressedThisFrame(); } }
+    public bool CancelActionPressed { get { return cancelAction.WasPressedThisFrame(); } }
     public bool InventoryButtonPressed { get { return inventoryAction.WasPressedThisFrame(); } }
 
     private void Awake()
     {
         InputActionMap inputActions = uiInputActionAsset.FindActionMap(uiActionMapName);
         spellWindowAction = inputActions.FindAction(spellWindowActionName);
-        pauseAction = inputActions.FindAction(pauseActionName);
+        cancelAction = inputActions.FindAction(pauseActionName);
         inventoryAction = inputActions.FindAction(inventoryActionName);
     }
 
     private void OnEnable()
     {
         spellWindowAction.Enable();
-        pauseAction.Enable();
+        cancelAction.Enable();
         inventoryAction.Enable();
     }
 
     private void OnDisable()
     {
         spellWindowAction.Disable();
-        pauseAction.Disable();
+        cancelAction.Disable();
         inventoryAction.Disable();
     }
 }

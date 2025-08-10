@@ -16,6 +16,7 @@ public class Game : MonoBehaviour
         else
         {
             Instance = this;
+            DontDestroyOnLoad(Instance);
             Inventory.Instance.Initialize();
             // If Game instance is created because no game object was found this get component call makes no sense
             // because will spell DB will be empty

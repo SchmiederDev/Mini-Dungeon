@@ -23,6 +23,20 @@ public class SpellPanel : MonoBehaviour
         }
     }
 
+    public void ActivateSpell(SpellArchetype archetype)
+    {
+        SpellSlot slot = Array.Find(spellSlots, slot => slot.AssociatedSpell == archetype);
+        if (slot != null) 
+        {
+            slot.ActivateSpell();
+        }
+
+        else
+        {
+            Debug.LogWarning("WARNING: Trying to activate spell slot where associated spell was not found");
+        }
+    }
+
     private SpellSlot FindEmptySlot()
     {
         SpellSlot emptySlot = Array.Find(spellSlots, slot => slot.IsEmpty);

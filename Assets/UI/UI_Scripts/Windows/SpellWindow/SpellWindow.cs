@@ -25,10 +25,8 @@ public class SpellWindow : BaseWindow
     {
         foreach (Spell spell in spellDB.Spells) 
         {
-            if (spell.Archetype.UnlockedOnGameStart)
-            {
-                AddSpellToPanel(spell);
-            }
+            AddSpellToPanel(spell);
+            spell.OnSpellUnlocked += ActivateSpellOnPanel;
         }
     }
 
@@ -37,7 +35,6 @@ public class SpellWindow : BaseWindow
         switch (spell.Archetype.School)
         {
             case MagicSchool.Ban:
-                Debug.Log("Case Ban");
                 banPanel.AddSpell(spell.Archetype);
                 break;
 
@@ -55,6 +52,36 @@ public class SpellWindow : BaseWindow
 
             case MagicSchool.Revelation: 
                 revelationPanel.AddSpell(spell.Archetype);
+                break;
+
+            case MagicSchool.None:
+            default:
+                break;
+        }
+    }
+
+    private void ActivateSpellOnPanel(Spell spell)
+    {
+        switch (spell.Archetype.School)
+        {
+            case MagicSchool.Ban:
+                banPanel.ActivateSpell(spell.Archetype);
+                break;
+
+            case MagicSchool.Enchantment:
+                enchantmentPanel.ActivateSpell(spell.Archetype);
+                break;
+
+            case MagicSchool.Evocation:
+                evocationPanel.ActivateSpell(spell.Archetype);
+                break;
+
+            case MagicSchool.Restoration:
+                restorationPanel.ActivateSpell(spell.Archetype);
+                break;
+
+            case MagicSchool.Revelation:
+                revelationPanel.ActivateSpell(spell.Archetype);
                 break;
 
             case MagicSchool.None:

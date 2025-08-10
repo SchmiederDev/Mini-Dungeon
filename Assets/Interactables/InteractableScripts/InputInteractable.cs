@@ -8,12 +8,15 @@ public class InputInteractable : MonoBehaviour
     [SerializeField]
     private float interactionRadius = 1.5f;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    protected virtual void Awake()
     {
-        if (playerTransform != null) 
+        if (playerTransform == null) 
         {
-            Player.OnInteractionActionPerformed += OnPlayerInteraction;
+            playerTransform = GameObject.FindGameObjectWithTag("Player").transform;
+            if (playerTransform != null)
+            {
+                Player.OnInteractionActionPerformed += OnPlayerInteraction;
+            }
         }
     }
 

@@ -49,7 +49,6 @@ public class SpellCastHandler : MonoBehaviour
         if (archetype != null)
         {
             CurrentSpell = new Spell(archetype);
-            Debug.Log("Equipped: " + CurrentSpell.Archetype.SpellName);
         }
     }
 

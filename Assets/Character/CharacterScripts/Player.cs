@@ -98,7 +98,6 @@ public class Player : MonoBehaviour
     {
         characterStateChanged += characterAnimationHandler.SetAnimationState;
         spellHandler.OnSpellEnded += ReturnToIdle;
-        characterValues.OnHealthChanged += ShowHealth;
         characterValues.OnCharacterDeath += OnCharacterDeath;
     }
 
@@ -270,11 +269,6 @@ public class Player : MonoBehaviour
     private void ReturnToIdle()
     {
         CurrentState = CharacterState.Idle;
-    }
-
-    private void ShowHealth()
-    {
-        Debug.Log("Character Health: " + characterValues.CurrentHealthPoints);
     }
 
     private void OnCharacterDeath()

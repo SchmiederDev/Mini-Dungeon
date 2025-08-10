@@ -9,7 +9,7 @@ public class AttackState : BaseState, IState
 
     public void Enter()
     {
-        Debug.Log("Enemy is attacking");
+        //Debug.Log("Enemy is attacking");
         agent.speed = stats.PatrolSpeed;
         charValues = GameObject.FindWithTag("Player").GetComponent<CharacterValues>();
     }

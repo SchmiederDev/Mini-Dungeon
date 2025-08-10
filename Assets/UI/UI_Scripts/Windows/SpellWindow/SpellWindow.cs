@@ -37,6 +37,7 @@ public class SpellWindow : BaseWindow
         switch (spell.Archetype.School)
         {
             case MagicSchool.Ban:
+                Debug.Log("Case Ban");
                 banPanel.AddSpell(spell.Archetype);
                 break;
 

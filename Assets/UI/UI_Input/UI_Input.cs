@@ -18,12 +18,17 @@ public class UI_Input : MonoBehaviour
     [SerializeField]
     private string inventoryActionName;
 
+    [SerializeField]
+    private string continueActionName;
+
     private InputAction spellWindowAction;
+    private InputAction continueAction;
     private InputAction cancelAction;
     private InputAction inventoryAction;
 
     public bool SpellWindowButtonPressed { get { return spellWindowAction.WasPressedThisFrame(); } }
 
+    public bool ContinueActionPressed { get { return continueAction.WasPressedThisFrame(); } }
     public bool CancelActionPressed { get { return cancelAction.WasPressedThisFrame(); } }
     public bool InventoryButtonPressed { get { return inventoryAction.WasPressedThisFrame(); } }
 
@@ -31,6 +36,7 @@ public class UI_Input : MonoBehaviour
     {
         InputActionMap inputActions = uiInputActionAsset.FindActionMap(uiActionMapName);
         spellWindowAction = inputActions.FindAction(spellWindowActionName);
+        continueAction = inputActions.FindAction(continueActionName);
         cancelAction = inputActions.FindAction(pauseActionName);
         inventoryAction = inputActions.FindAction(inventoryActionName);
     }
@@ -38,6 +44,7 @@ public class UI_Input : MonoBehaviour
     private void OnEnable()
     {
         spellWindowAction.Enable();
+        continueAction.Enable();
         cancelAction.Enable();
         inventoryAction.Enable();
     }
@@ -45,6 +52,7 @@ public class UI_Input : MonoBehaviour
     private void OnDisable()
     {
         spellWindowAction.Disable();
+        continueAction.Disable();
         cancelAction.Disable();
         inventoryAction.Disable();
     }

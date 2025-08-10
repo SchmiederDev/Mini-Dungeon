@@ -25,6 +25,9 @@ public class UserInterfaceManager : MonoBehaviour
     [SerializeField]
     private SpellWindow spellWindow;
 
+    [SerializeField]
+    private DialogueWindow dialogueWindow;
+
     private void Awake()
     {
         AssertSingleInstance();
@@ -56,11 +59,17 @@ public class UserInterfaceManager : MonoBehaviour
         {  
             spellWindow = GetComponentInChildren<SpellWindow>();             
         }
+
+        if (dialogueWindow == null)
+        {
+            dialogueWindow = GetComponentInChildren<DialogueWindow>();
+        }
     }
 
     private void DisableWindowsOnStart()
     {
         spellWindow.Hide();
+        dialogueWindow.Hide();
     }
 
     private void Update()
@@ -89,11 +98,30 @@ public class UserInterfaceManager : MonoBehaviour
         spellWindow.Hide();
     }
 
+    public void OpenDialogueWindow(string[] dialogueTexts)
+    {
+        dialogueWindow.Show();
+        dialogueWindow.InitializeDialogue(dialogueTexts);
+    }
+
+    public void CloseDialogueWindow()
+    {
+        if (dialogueWindow.gameObject.activeSelf)
+        {
+            dialogueWindow.Hide();
+        }
+    }
+
     public void CloseAllWindows()
     {
         if (spellWindow.gameObject.activeSelf) 
         {
             spellWindow.Hide();
+        }
+
+        if (dialogueWindow.gameObject.activeSelf)
+        { 
+            dialogueWindow.Hide(); 
         }
     }
 }

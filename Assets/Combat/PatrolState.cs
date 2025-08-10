@@ -56,7 +56,7 @@ public class PatrolState : BaseState, IState
 
     public void Enter()
     {
-        Debug.Log("Enemy is patrolling");
+        //Debug.Log("Enemy is patrolling");
         agent.speed = stats.PatrolSpeed;
         SetDestination();
     }

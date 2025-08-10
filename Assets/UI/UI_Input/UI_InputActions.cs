@@ -117,6 +117,15 @@ public partial class @UI_InputActions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""ContinueAction"",
+                    ""type"": ""Button"",
+                    ""id"": ""aa452262-7420-4c9f-8c94-d6a415a2e9a0"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -152,6 +161,17 @@ public partial class @UI_InputActions: IInputActionCollection2, IDisposable
                     ""action"": ""CancelAction"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""8e48969a-fb43-45c0-82b4-2d3bdefb14bd"",
+                    ""path"": ""<Keyboard>/space"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ContinueAction"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -163,6 +183,7 @@ public partial class @UI_InputActions: IInputActionCollection2, IDisposable
         m_UI_InputActionMap_SpellWindowButton = m_UI_InputActionMap.FindAction("SpellWindowButton", throwIfNotFound: true);
         m_UI_InputActionMap_InventoryWindowButton = m_UI_InputActionMap.FindAction("InventoryWindowButton", throwIfNotFound: true);
         m_UI_InputActionMap_CancelAction = m_UI_InputActionMap.FindAction("CancelAction", throwIfNotFound: true);
+        m_UI_InputActionMap_ContinueAction = m_UI_InputActionMap.FindAction("ContinueAction", throwIfNotFound: true);
     }
 
     ~@UI_InputActions()
@@ -246,6 +267,7 @@ public partial class @UI_InputActions: IInputActionCollection2, IDisposable
     private readonly InputAction m_UI_InputActionMap_SpellWindowButton;
     private readonly InputAction m_UI_InputActionMap_InventoryWindowButton;
     private readonly InputAction m_UI_InputActionMap_CancelAction;
+    private readonly InputAction m_UI_InputActionMap_ContinueAction;
     /// <summary>
     /// Provides access to input actions defined in input action map "UI_InputActionMap".
     /// </summary>
@@ -269,6 +291,10 @@ public partial class @UI_InputActions: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "UI_InputActionMap/CancelAction".
         /// </summary>
         public InputAction @CancelAction => m_Wrapper.m_UI_InputActionMap_CancelAction;
+        /// <summary>
+        /// Provides access to the underlying input action "UI_InputActionMap/ContinueAction".
+        /// </summary>
+        public InputAction @ContinueAction => m_Wrapper.m_UI_InputActionMap_ContinueAction;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -304,6 +330,9 @@ public partial class @UI_InputActions: IInputActionCollection2, IDisposable
             @CancelAction.started += instance.OnCancelAction;
             @CancelAction.performed += instance.OnCancelAction;
             @CancelAction.canceled += instance.OnCancelAction;
+            @ContinueAction.started += instance.OnContinueAction;
+            @ContinueAction.performed += instance.OnContinueAction;
+            @ContinueAction.canceled += instance.OnContinueAction;
         }
 
         /// <summary>
@@ -324,6 +353,9 @@ public partial class @UI_InputActions: IInputActionCollection2, IDisposable
             @CancelAction.started -= instance.OnCancelAction;
             @CancelAction.performed -= instance.OnCancelAction;
             @CancelAction.canceled -= instance.OnCancelAction;
+            @ContinueAction.started -= instance.OnContinueAction;
+            @ContinueAction.performed -= instance.OnContinueAction;
+            @ContinueAction.canceled -= instance.OnContinueAction;
         }
 
         /// <summary>
@@ -385,5 +417,12 @@ public partial class @UI_InputActions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnCancelAction(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "ContinueAction" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnContinueAction(InputAction.CallbackContext context);
     }
 }

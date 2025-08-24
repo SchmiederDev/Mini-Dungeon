@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &9126136099789531160
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1988943130013285141}
+  - component: {fileID: 7848092289980211702}
+  m_Layer: 6
+  m_Name: SpellDB
+  m_TagString: SpellDatabase
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1988943130013285141
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9126136099789531160}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7848092289980211702
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9126136099789531160}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 296c814abda5ede49b6511a0b9507fe9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  archetypes:
+  - {fileID: 11400000, guid: 923d1803ed3e03c46be1d0c55fc4db33, type: 2}
+  - {fileID: 11400000, guid: 33e0513df21f0484887616198659724a, type: 2}
+  - {fileID: 11400000, guid: fd7978bc3867f0641a62be1d7698f0e1, type: 2}
+  - {fileID: 11400000, guid: 829fa77e069f5b74c9e7afce5a78bf69, type: 2}
+  - {fileID: 11400000, guid: be3cac38875b59745b0356894b15949e, type: 2}
+  - {fileID: 11400000, guid: a5e96cbe3ce0fe645a70f2d414208b9e, type: 2}
+  - {fileID: 11400000, guid: 8b9451a0647fc23489697a2886d2f048, type: 2}
+  SpellPrefabs:
+  - {fileID: 6364110826756185859, guid: 4ce605f629e0a9e4095f260262d00c90, type: 3}

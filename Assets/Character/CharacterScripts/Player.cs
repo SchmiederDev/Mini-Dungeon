@@ -102,6 +102,8 @@ public class Player : MonoBehaviour
         spellHandler.OnSpellEnded += ReturnToIdle;
         characterValues.OnCharacterDeath += OnCharacterDeath;
         OnLockControls += LockControls;
+        LevelManager.OnLevelLoading += DisableControls;
+        LevelManager.OnLevelLoaded += SetPlayerOnLevelLoad;
     }
 
     // Update is called once per frame
@@ -285,5 +287,33 @@ public class Player : MonoBehaviour
     private void LockControls(bool locked)
     {
         controlsLocked = locked;
+        if (_currentState != CharacterState.Idle)
+        {
+            _currentState = CharacterState.Idle;
+        }
+        
+    }
+
+    private void DisableControls()
+    {
+        controlsLocked = true;
+        _currentState = CharacterState.Idle;
+    }
+
+    private void EnableControls()
+    {
+        controlsLocked = false;
+    }
+
+    private void SetPlayerOnLevelLoad()
+    {
+        LevelData levelData = Game.Instance.LevelManager.CurrentLevelData;
+        if (levelData != null)
+        {
+            Vector3 startPosition = Game.Instance.LevelManager.CurrentLevelData.CharacterSpawnPoint.position;
+            transform.position = startPosition;
+            playerAgent.MoveToTarget(startPosition);
+        }
+        EnableControls();
     }
 }

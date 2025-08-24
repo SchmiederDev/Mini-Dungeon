@@ -21,14 +21,19 @@ public class EnemyAI : MonoBehaviour
 
     void Awake()
     {
-        if (player == null) 
-        {
-            player = GameObject.FindWithTag("Player").GetComponent<Player>();
-        }
-
+        FindPlayerObject();
+        LevelManager.OnLevelLoaded += FindPlayerObject;
         if (stats == null)
         {
             stats = GetComponent<EnemyStats>();
+        }
+    }
+
+    private void FindPlayerObject()
+    {
+        if (player == null)
+        {
+            player = GameObject.FindWithTag("Player").GetComponent<Player>();
         }
     }
 
@@ -41,8 +46,11 @@ public class EnemyAI : MonoBehaviour
 
     private void Update()
     {
-        EvaluateState();
-        currentState.UpdateState();
+        if (player != null) 
+        {
+            EvaluateState();
+            currentState.UpdateState();
+        }
     }
 
     private void EnterState()

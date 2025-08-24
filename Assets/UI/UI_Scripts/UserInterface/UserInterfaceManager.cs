@@ -23,10 +23,16 @@ public class UserInterfaceManager : MonoBehaviour
     private UI_Input uiInput;
 
     [SerializeField]
+    private HeadUpDisplay HUD;
+
+    [SerializeField]
     private SpellWindow spellWindow;
 
     [SerializeField]
     private DialogueWindow dialogueWindow;
+
+    [SerializeField]
+    private LevelLoadingScreen loadingScreen;
 
     private void Awake()
     {
@@ -37,15 +43,20 @@ public class UserInterfaceManager : MonoBehaviour
     private void Start()
     {
         DisableWindowsOnStart();
+        DisplayHUD();
+        LevelManager.OnLevelLoading += DisplayLoadingScreen;        
+        LevelManager.OnLevelLoaded += CloseAllWindows;
+        LevelManager.OnLevelLoaded += DisplayHUD;        
     }
 
     private void AssertSingleInstance()
     {
         if (instance == null)
         {
-            instance = this;
-            DontDestroyOnLoad(this);
+            instance = this;            
         }
+
+        DontDestroyOnLoad(this);
     }
 
     private void AssertComponents()
@@ -53,6 +64,11 @@ public class UserInterfaceManager : MonoBehaviour
         if (uiInput == null)
         {
             uiInput = GetComponent<UI_Input>();
+        }
+
+        if (HUD == null)
+        {
+            HUD = GetComponentInChildren<HeadUpDisplay>();
         }
 
         if (spellWindow == null)
@@ -64,12 +80,18 @@ public class UserInterfaceManager : MonoBehaviour
         {
             dialogueWindow = GetComponentInChildren<DialogueWindow>();
         }
+
+        if (loadingScreen == null)
+        {
+            loadingScreen = GetComponentInChildren<LevelLoadingScreen>();
+        }
     }
 
     private void DisableWindowsOnStart()
     {
         spellWindow.Hide();
         dialogueWindow.Hide();
+        loadingScreen.Hide();
     }
 
     private void Update()
@@ -112,6 +134,26 @@ public class UserInterfaceManager : MonoBehaviour
         }
     }
 
+    public void DisplayLoadingScreen()
+    {
+        loadingScreen?.Show();
+    }
+
+    public void CloseLoadingScreen()
+    {
+        loadingScreen?.Hide();
+    }
+
+    public void HideHUD()
+    {
+        HUD?.Hide();
+    }
+
+    public void DisplayHUD()
+    {
+        HUD?.Show();
+    }
+
     public void CloseAllWindows()
     {
         if (spellWindow.gameObject.activeSelf) 
@@ -122,6 +164,11 @@ public class UserInterfaceManager : MonoBehaviour
         if (dialogueWindow.gameObject.activeSelf)
         { 
             dialogueWindow.Hide(); 
+        }
+
+        if (loadingScreen.gameObject.activeSelf)
+        {
+            loadingScreen.Hide();
         }
     }
 }

@@ -2,12 +2,12 @@ using UnityEngine;
 
 public class BaseWindow : MonoBehaviour, IWindow
 {
-    public void Hide()
+    public virtual void Hide()
     {
         gameObject.SetActive(false);
     }
 
-    public void Show()
+    public virtual void Show()
     {
         gameObject.SetActive(true);
     }    

@@ -6,6 +6,8 @@ public class Game : MonoBehaviour
 
     public SpellDataBase SpellDB;
 
+    public LevelManager LevelManager;
+
     private void Awake()
     {
         if (Instance != null) 
@@ -17,13 +19,23 @@ public class Game : MonoBehaviour
         {
             Instance = this;
             DontDestroyOnLoad(Instance);
-            Inventory.Instance.Initialize();
-            // If Game instance is created because no game object was found this get component call makes no sense
-            // because will spell DB will be empty
-            if (SpellDB == null)
-            {
-                SpellDB = GetComponentInChildren<SpellDataBase>();
-            }
+            AssureGameComponents();            
+        }
+    }
+
+    private void AssureGameComponents()
+    {
+        Inventory.Instance.Initialize();
+        // If Game instance is created because no game object was found this get component call makes no sense
+        // because will spell DB will be empty
+        if (SpellDB == null)
+        {
+            SpellDB = GetComponentInChildren<SpellDataBase>();
+        }
+
+        if (LevelManager == null)
+        {
+            LevelManager = GetComponentInChildren<LevelManager>();
         }
     }
 }

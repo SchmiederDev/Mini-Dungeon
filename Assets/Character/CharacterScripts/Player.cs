@@ -52,6 +52,8 @@ public class Player : MonoBehaviour
     }
 
     public static Action OnInteractionActionPerformed;
+    public static Action<bool> OnLockControls;
+    private bool controlsLocked = false;
     
     void Awake()
     {        
@@ -99,14 +101,18 @@ public class Player : MonoBehaviour
         characterStateChanged += characterAnimationHandler.SetAnimationState;
         spellHandler.OnSpellEnded += ReturnToIdle;
         characterValues.OnCharacterDeath += OnCharacterDeath;
+        OnLockControls += LockControls;
     }
 
     // Update is called once per frame
     void Update()
     {
-        DetectMouseActions();
-        DetectButtonInteraction();
-        CheckIdleReturn();
+        if (!controlsLocked)
+        {
+            DetectMouseActions();
+            DetectButtonInteraction();
+            CheckIdleReturn();
+        }
     }
 
     private void CheckIdleReturn()
@@ -274,5 +280,10 @@ public class Player : MonoBehaviour
     private void OnCharacterDeath()
     {
         Debug.Log("Chracter died");
+    }
+
+    private void LockControls(bool locked)
+    {
+        controlsLocked = locked;
     }
 }

@@ -93,6 +93,10 @@ public class SpellCastHandler : MonoBehaviour
                 currentSpellState = GetComponent<ShieldSpellState>();
                 break;
 
+            case SpellType.Kinetic:
+                currentSpellState = GetComponent<KineticSpellState>();
+                break;
+
             case SpellType.None:
                 currentSpellState = GetComponent<SpellStateNone>();
                 break;

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: GustOfWind
   m_EditorClassIdentifier: 
   spellName: GustOfWind
-  type: 3
+  type: 10
   spellLevel: 1
   school: 10
   isPassiveEffect: 0

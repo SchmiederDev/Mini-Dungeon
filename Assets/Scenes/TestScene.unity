@@ -3446,6 +3446,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 829fa77e069f5b74c9e7afce5a78bf69, type: 2}
   - {fileID: 11400000, guid: be3cac38875b59745b0356894b15949e, type: 2}
   - {fileID: 11400000, guid: a5e96cbe3ce0fe645a70f2d414208b9e, type: 2}
+  - {fileID: 11400000, guid: 8b9451a0647fc23489697a2886d2f048, type: 2}
   SpellPrefabs:
   - {fileID: 6364110826756185859, guid: 4ce605f629e0a9e4095f260262d00c90, type: 3}
 --- !u!1 &620885814
@@ -4458,9 +4459,10 @@ GameObject:
   - component: {fileID: 805262203}
   - component: {fileID: 805262202}
   - component: {fileID: 805262201}
+  - component: {fileID: 805262205}
   m_Layer: 8
   m_Name: SpellTarget
-  m_TagString: Untagged
+  m_TagString: MovableObject
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4554,6 +4556,33 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1069235408}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!54 &805262205
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 805262200}
+  serializedVersion: 4
+  m_Mass: 20
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1 &816019114
 GameObject:
   m_ObjectHideFlags: 0
@@ -5698,6 +5727,7 @@ GameObject:
   - component: {fileID: 938768247}
   - component: {fileID: 938768246}
   - component: {fileID: 938768245}
+  - component: {fileID: 938768252}
   - component: {fileID: 938768251}
   m_Layer: 6
   m_Name: SpellCasting
@@ -5734,7 +5764,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   characterValues: {fileID: 1565550983}
-  testSpell: {fileID: 11400000, guid: 923d1803ed3e03c46be1d0c55fc4db33, type: 2}
+  testSpell: {fileID: 11400000, guid: 8b9451a0647fc23489697a2886d2f048, type: 2}
 --- !u!114 &938768245
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5925,6 +5955,24 @@ LineRenderer:
   m_UseWorldSpace: 1
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
+--- !u!114 &938768252
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 938768241}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8b69cf524968b84cb0141726c013c86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  characterValues: {fileID: 1565550983}
+  input: {fileID: 1565550982}
+  moveSpeed: 5
+  maxXDistance: 6.5
+  maxYDistance: 3
+  maxZDistance: 6.5
 --- !u!4 &944199808 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 764005259007208651, guid: 98a5bd1bd7384234da5f954e8b1b1885, type: 3}

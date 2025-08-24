@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Regenerate
   m_EditorClassIdentifier: 
   spellName: Regenerate
-  type: 4
+  type: 30
   spellLevel: 0
   school: 40
   isPassiveEffect: 1

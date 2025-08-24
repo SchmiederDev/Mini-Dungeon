@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: BasicShield
   m_EditorClassIdentifier: 
   spellName: Basic Shield
-  type: 5
+  type: 60
   spellLevel: 0
   school: 10
   isPassiveEffect: 1

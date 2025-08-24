@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: RayOfFrost
   m_EditorClassIdentifier: 
   spellName: Ray of Frost
-  type: 2
+  type: 50
   spellLevel: 1
   school: 30
   isPassiveEffect: 0

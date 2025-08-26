@@ -67,7 +67,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -896,7 +896,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4601993501971318517, guid: 883a64f831584744eb3b80566c81f904, type: 3}
       propertyPath: m_Value
-      value: 0.9999998
+      value: 0.2446696
       objectReference: {fileID: 0}
     - target: {fileID: 4814074614513726799, guid: 883a64f831584744eb3b80566c81f904, type: 3}
       propertyPath: m_AnchorMax.y
@@ -1508,7 +1508,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8609890034728957310, guid: 883a64f831584744eb3b80566c81f904, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0.000030517578
+      value: 260.58902
       objectReference: {fileID: 0}
     - target: {fileID: 8694765838969701637, guid: 883a64f831584744eb3b80566c81f904, type: 3}
       propertyPath: m_AnchorMax.y
@@ -1862,15 +1862,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4148152446159490497, guid: 3d60c42c9701dd34b99916e7ab95c139, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4148152446159490497, guid: 3d60c42c9701dd34b99916e7ab95c139, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4148152446159490497, guid: 3d60c42c9701dd34b99916e7ab95c139, type: 3}
       propertyPath: m_AnchorMin.x
-      value: 0
+      value: 0.45099998
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

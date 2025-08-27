@@ -12,6 +12,11 @@ public class SpellArchetype : ScriptableObject
     public SpellType Type { get { return type; } }
 
     [SerializeField]
+    private SourceType sourceType;
+
+    public SourceType SourceType { get { return sourceType; } }
+
+    [SerializeField]
     [Range(0, 3)]
     private int spellLevel;
     public int SpellLevel { get { return spellLevel; } }

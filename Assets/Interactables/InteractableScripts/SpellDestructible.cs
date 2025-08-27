@@ -26,7 +26,7 @@ public class SpellDestructible : SpellInteractable
     {
         base.SpellActionTriggered(triggeringObject, incomingSpell);
 
-        if (canTakeDamage && !incomingSpell.IsAttackSpell) 
+        if (canTakeDamage && incomingSpell.IsAttackSpell) 
         {
             SufferDamage(incomingSpell.EffectValue, incomingSpell.CastInterval);
         }

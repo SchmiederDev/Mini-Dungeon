@@ -18,6 +18,7 @@ MonoBehaviour:
   spellLevel: 0
   school: 30
   isPassiveEffect: 0
+  isAttackSpell: 1
   unlockedOnGameStart: 1
   effectValue: 5
   sourceCost: 3

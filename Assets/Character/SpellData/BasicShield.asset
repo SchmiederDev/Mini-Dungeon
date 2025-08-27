@@ -14,9 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   spellName: Basic Shield
   type: 60
+  sourceType: 50
   spellLevel: 0
   school: 10
   isPassiveEffect: 1
+  isAttackSpell: 0
   unlockedOnGameStart: 1
   effectValue: 5
   sourceCost: 1

@@ -14,9 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   spellName: Regenerate
   type: 30
+  sourceType: 50
   spellLevel: 0
   school: 40
   isPassiveEffect: 1
+  isAttackSpell: 0
   unlockedOnGameStart: 1
   effectValue: 1
   sourceCost: 1

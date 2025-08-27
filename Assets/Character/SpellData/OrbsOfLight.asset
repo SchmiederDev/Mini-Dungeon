@@ -14,9 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   spellName: Orbs of Light
   type: 20
+  sourceType: 10
   spellLevel: 0
   school: 20
   isPassiveEffect: 1
+  isAttackSpell: 0
   unlockedOnGameStart: 1
   effectValue: 5
   sourceCost: 1

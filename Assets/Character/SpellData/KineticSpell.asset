@@ -14,9 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   spellName: Kinetic Spell
   type: 40
+  sourceType: 50
   spellLevel: 1
   school: 20
   isPassiveEffect: 0
+  isAttackSpell: 0
   unlockedOnGameStart: 1
   effectValue: 5
   sourceCost: 0

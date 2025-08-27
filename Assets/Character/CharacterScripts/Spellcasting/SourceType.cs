@@ -4,6 +4,6 @@ public enum SourceType
     Light = 10,
     Darkness = 20,
     Fire = 30,
-    Ice = 40,
-    Lightning = 50
+    Frost = 40,
+    SourceEnergy = 50
 }

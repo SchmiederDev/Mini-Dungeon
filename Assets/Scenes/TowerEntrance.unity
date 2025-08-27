@@ -806,8 +806,8 @@ GameObject:
   - component: {fileID: 1402093181}
   - component: {fileID: 1402093180}
   - component: {fileID: 1402093184}
-  - component: {fileID: 1402093183}
-  m_Layer: 0
+  - component: {fileID: 1402093185}
+  m_Layer: 8
   m_Name: IceCube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -883,22 +883,6 @@ Transform:
   - {fileID: 1470097364}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1402093183
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1402093179}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b9021d65a5eca2843b08eaa42e4fdd21, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  triggerObjectTag: Spell
-  debugInteractRadius: 1
-  debugColor: {r: 0, g: 1, b: 1, a: 1}
-  sourceType: 50
 --- !u!135 &1402093184
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -920,6 +904,24 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 1
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1402093185
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1402093179}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0908c4d3ef2062a489c03a02b66e6d30, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  triggerObjectTag: Spell
+  debugInteractRadius: 1
+  debugColor: {r: 0, g: 1, b: 1, a: 1}
+  sourceType: 50
+  maximumHealthPoints: 15
+  deathTimeout: 3
 --- !u!1 &1470097363
 GameObject:
   m_ObjectHideFlags: 0

@@ -14,7 +14,7 @@ public class SpellArchetype : ScriptableObject
     [SerializeField]
     private SourceType sourceType;
 
-    public SourceType SourceType { get { return sourceType; } }
+    public SourceType SourceType { get { return sourceType; } }       
 
     [SerializeField]
     [Range(0, 3)]
@@ -28,6 +28,10 @@ public class SpellArchetype : ScriptableObject
     [SerializeField]
     private bool isPassiveEffect = false;
     public bool IsPassiveEffect { get { return isPassiveEffect; } }
+
+    [SerializeField]
+    private bool isAttackSpell;
+    public bool IsAttackSpell { get { return isAttackSpell; } }
 
     [SerializeField]
     private bool unlockedOnGameStart;

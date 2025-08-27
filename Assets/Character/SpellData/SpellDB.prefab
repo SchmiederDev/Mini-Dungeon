@@ -47,6 +47,7 @@ MonoBehaviour:
   archetypes:
   - {fileID: 11400000, guid: 923d1803ed3e03c46be1d0c55fc4db33, type: 2}
   - {fileID: 11400000, guid: 33e0513df21f0484887616198659724a, type: 2}
+  - {fileID: 11400000, guid: bea8026e93789324bae53e37cb3b6224, type: 2}
   - {fileID: 11400000, guid: fd7978bc3867f0641a62be1d7698f0e1, type: 2}
   - {fileID: 11400000, guid: 829fa77e069f5b74c9e7afce5a78bf69, type: 2}
   - {fileID: 11400000, guid: be3cac38875b59745b0356894b15949e, type: 2}

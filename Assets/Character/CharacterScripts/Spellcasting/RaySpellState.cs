@@ -62,7 +62,6 @@ public class RaySpellState : SpellBaseState
     {
         if (SpellTarget.CompareTag("SpellTarget"))
         {
-            Debug.Log("Spell Target hit");
             SpellDestructible destructible = SpellTarget.GetComponent<SpellDestructible>();
             if (destructible != null)
             {

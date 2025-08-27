@@ -8,7 +8,7 @@ public class ItemInteractable : Interactable
     public delegate bool OnItemCollected(ItemData data, GameObject source);
     public static OnItemCollected ItemCollected;
 
-    protected override void Interact()
+    protected override void Interact(GameObject triggeringObject)
     {
         if (ItemCollected != null)
         {

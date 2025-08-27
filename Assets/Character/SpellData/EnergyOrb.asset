@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   spellName: Energy Orb
   type: 20
+  sourceType: 50
   spellLevel: 0
   school: 30
   isPassiveEffect: 0

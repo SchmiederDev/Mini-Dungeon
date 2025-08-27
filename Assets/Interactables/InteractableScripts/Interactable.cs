@@ -27,7 +27,7 @@ public class Interactable : MonoBehaviour
             return;
         }
 
-        Interact();
+        Interact(other.gameObject);
     }
 
     private void OnDrawGizmos()
@@ -41,5 +41,5 @@ public class Interactable : MonoBehaviour
         GetComponent<SphereCollider>().radius = debugInteractRadius;
     }
 
-    protected virtual void Interact() { }
+    protected virtual void Interact(GameObject triggeringObject) { }
 }

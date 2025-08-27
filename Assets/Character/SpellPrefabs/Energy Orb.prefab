@@ -14,9 +14,10 @@ GameObject:
   - component: {fileID: 4945237921725870765}
   - component: {fileID: 7563540204694302836}
   - component: {fileID: 4190016183854226404}
+  - component: {fileID: -9196949375935698240}
   m_Layer: 0
   m_Name: Energy Orb
-  m_TagString: Untagged
+  m_TagString: Spell
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -150,3 +151,16 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &-9196949375935698240
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6364110826756185859}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a2fc9fb3dcf69349a087e6f999b492f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spell: {fileID: 11400000, guid: 923d1803ed3e03c46be1d0c55fc4db33, type: 2}

@@ -32,6 +32,13 @@ public class SpellDestructible : SpellInteractable
         }
     }
 
+    public void TakeDamage(int damage, float attackInertval)
+    {
+        if (canTakeDamage)
+        {
+            SufferDamage(damage, attackInertval);
+        }
+    }
     private void SufferDamage(int damage, float attackInterval)
     {
         int newHealthPoints = currentHealthPoints - damage;

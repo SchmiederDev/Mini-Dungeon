@@ -9,6 +9,7 @@ TagManager:
   - MovableObject
   - Puzzle
   - Spell
+  - SpellTarget
   layers:
   - Default
   - TransparentFX

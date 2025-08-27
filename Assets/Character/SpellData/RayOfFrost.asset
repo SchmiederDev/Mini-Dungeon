@@ -14,9 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   spellName: Ray of Frost
   type: 50
+  sourceType: 40
   spellLevel: 1
   school: 30
   isPassiveEffect: 0
+  isAttackSpell: 1
   unlockedOnGameStart: 1
   effectValue: 5
   sourceCost: 1

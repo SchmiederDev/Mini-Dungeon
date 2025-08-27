@@ -5,6 +5,9 @@ using UnityEngine;
 public class Interactable : MonoBehaviour
 {
     [SerializeField]
+    private string triggerObjectTag;
+
+    [SerializeField]
     private float debugInteractRadius = 1;
 
     [SerializeField]
@@ -19,7 +22,7 @@ public class Interactable : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.CompareTag("Player") == false)
+        if (!other.gameObject.CompareTag(triggerObjectTag))
         {
             return;
         }

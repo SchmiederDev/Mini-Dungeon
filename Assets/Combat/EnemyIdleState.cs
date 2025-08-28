@@ -21,7 +21,16 @@ public class EnemyIdleState : BaseState, IState
 
     public void Enter()
     {
-        animator.Play(idleAnimationName);
+        shouldTraverseBack = CheckDistanceToOriginalPosition();
+        if (shouldTraverseBack) 
+        {
+            TraverseBack();
+        }
+
+        else
+        {
+            ReturnToIdle();
+        }
     }
 
     public void UpdateState()
@@ -37,7 +46,10 @@ public class EnemyIdleState : BaseState, IState
 
         else
         {
-            ReturnToIdle();
+            if (isTraversingBack)
+            {
+                ReturnToIdle();
+            }
         }
     }
 

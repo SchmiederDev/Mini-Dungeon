@@ -8,6 +8,12 @@ public class PatrolState : BaseState, IState
     private EnemyAI parentAI;
 
     [SerializeField]
+    private string idleAnimationName;
+
+    [SerializeField]
+    private string patrolAnimationName;
+
+    [SerializeField]
     private List<Waypoint> localWaypoints = new List<Waypoint>();
     private List<Vector3> waypoints = new List<Vector3>();
 
@@ -49,8 +55,7 @@ public class PatrolState : BaseState, IState
             currentWaypointIndex = 0;
         }
         else
-        {
-            Debug.LogWarning($"No waypoints on {gameObject.name} provided. Enemy will be reset to idle");
+        {            
             parentAI.ResetEnemyAIOnNoWaypointsProvided();
         }
     }
@@ -67,9 +72,13 @@ public class PatrolState : BaseState, IState
 
     public void Enter()
     {
-        //Debug.Log("Enemy is patrolling");
-        agent.speed = stats.PatrolSpeed;
+        agent.speed = stats.PatrolSpeed;        
         SetDestination();
+        
+        if (animator != null)
+        {
+            animator.Play(patrolAnimationName);
+        }
     }
 
     public void UpdateState()
@@ -82,6 +91,7 @@ public class PatrolState : BaseState, IState
             {
                 isWaiting = true;
                 currentWaitingTime = 0;
+                animator.Play(idleAnimationName);
             }
             else
             {
@@ -96,8 +106,9 @@ public class PatrolState : BaseState, IState
             if (currentWaitingTime >= maxWaitingTime)
             {
                 isWaiting = false;
-                NextWaypoint();
+                NextWaypoint();                
                 SetDestination();
+                animator.Play(patrolAnimationName);
             }
             //animator.SetFloat("Speed", 0);
         }

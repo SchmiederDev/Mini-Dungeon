@@ -129,8 +129,12 @@ public class EnemyAI : MonoBehaviour
 
     public void ResetEnemyAIOnNoWaypointsProvided()
     {
-        initAIState = EnemyAIState.Idle;
-        currentAIState = EnemyAIState.Idle;
-        EnterState();
+        if (initAIState != EnemyAIState.Idle)
+        {
+            Debug.LogWarning($"No waypoints on {gameObject.name} provided. Enemy will be reset to idle");
+            initAIState = EnemyAIState.Idle;
+            currentAIState = EnemyAIState.Idle;
+            EnterState();
+        }
     }
 }

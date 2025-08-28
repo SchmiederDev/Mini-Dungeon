@@ -4,5 +4,7 @@ public enum EnemyAIState
     Idle = 10,
     Patrol = 20,
     Chase = 30,
-    Attack = 40
+    Attack = 40,
+    Hit = 50,
+    Dying = 60
 }

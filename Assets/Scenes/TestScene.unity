@@ -4691,9 +4691,11 @@ GameObject:
   - component: {fileID: 1963799704}
   - component: {fileID: 1963799703}
   - component: {fileID: 1963799702}
-  m_Layer: 0
+  - component: {fileID: 1963799707}
+  - component: {fileID: 1963799706}
+  m_Layer: 8
   m_Name: Slime
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4805,7 +4807,6 @@ MonoBehaviour:
   attackRate: 1.5
   attackRange: 2
   damage: 1
-  despawnTime: 3
 --- !u!114 &1963799701
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4898,6 +4899,42 @@ MonoBehaviour:
   animator: {fileID: 1446887459}
   idleAnimationName: Idle
   walkAnimationName: Patrol
+--- !u!114 &1963799706
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1963799695}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98e050cdb7d44d847b298e28485b72c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  agent: {fileID: 1963799698}
+  stats: {fileID: 1963799700}
+  animator: {fileID: 1446887459}
+  deathAnimationName: Die
+  deathAnimationClip: {fileID: 7400000, guid: 35bb20ecf5de4fdd8dcd8e28e4053f3d, type: 3}
+  parentAI: {fileID: 1963799701}
+--- !u!114 &1963799707
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1963799695}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1df0c94c0724fb4487389815531abb3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  agent: {fileID: 1963799698}
+  stats: {fileID: 1963799700}
+  animator: {fileID: 1446887459}
+  hitAnimationName: GetHit
+  hitAnimationClip: {fileID: 7400000, guid: 08c3544f7f1144268bcc2a28cb6209e7, type: 3}
+  parentAI: {fileID: 1963799701}
 --- !u!1 &1996587198
 GameObject:
   m_ObjectHideFlags: 0
@@ -6991,6 +7028,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4836239894393387841, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
+      propertyPath: testSpell
+      value: 
+      objectReference: {fileID: 11400000, guid: bea8026e93789324bae53e37cb3b6224, type: 2}
     - target: {fileID: 5768552806816887741, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
       propertyPath: m_Name
       value: GamePersistent

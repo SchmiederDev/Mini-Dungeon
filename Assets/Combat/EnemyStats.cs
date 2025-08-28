@@ -32,12 +32,11 @@ public class EnemyStats : MonoBehaviour
     private int damage;
     public int Damage => damage;
 
-    [SerializeField]
-    private float despawnTime;
-
     private int currentHealth;
     public int CurrentHealth => currentHealth;
 
+    public Action OnEnemyDamage;
+    public Action OnEnemyDying;
     public Action OnEnemyDeath;
 
     private void Start()
@@ -52,20 +51,14 @@ public class EnemyStats : MonoBehaviour
         {
             currentHealth = newHealthStatus;
             Debug.Log($"Enemy {gameObject.name} HP: {currentHealth}");
+            OnEnemyDamage?.Invoke();
         }
 
         else
         {
             currentHealth = 0;
             Debug.Log("Enemy is dying");
-            StartCoroutine(WaitDespawnTime());
+            OnEnemyDying?.Invoke();
         }
-    }
-
-    private IEnumerator WaitDespawnTime()
-    {
-        yield return new WaitForSecondsRealtime(despawnTime);
-        OnEnemyDeath?.Invoke();
-        Destroy(gameObject);
     }
 }

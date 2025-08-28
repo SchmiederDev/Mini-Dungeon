@@ -1,4 +1,5 @@
 using System;
+using System.Threading.Tasks;
 using UnityEngine;
 
 public class EnemyAI : MonoBehaviour
@@ -19,6 +20,8 @@ public class EnemyAI : MonoBehaviour
 
     private IState currentState;
 
+    private bool awaitStateReturn = false;
+
     void Awake()
     {
         FindPlayerObject();
@@ -27,6 +30,8 @@ public class EnemyAI : MonoBehaviour
         {
             stats = GetComponent<EnemyStats>();
         }
+        stats.OnEnemyDamage += EnterHitState;
+        stats.OnEnemyDying += EnterDyingState;
     }
 
     private void FindPlayerObject()
@@ -48,7 +53,10 @@ public class EnemyAI : MonoBehaviour
     {
         if (player != null) 
         {
-            EvaluateState();
+            if (!awaitStateReturn) 
+            {
+                EvaluateState();
+            }
             currentState.UpdateState();
         }
     }
@@ -68,6 +76,12 @@ public class EnemyAI : MonoBehaviour
                 break;
             case EnemyAIState.Attack:
                 currentState = GetComponent<AttackState>();
+                break;
+            case EnemyAIState.Hit:
+                currentState = GetComponent<EnemyHitState>();
+                break;
+            case EnemyAIState.Dying:
+                currentState = GetComponent<EnemyDyingState>();
                 break;
             case EnemyAIState.None:
             default:
@@ -125,6 +139,27 @@ public class EnemyAI : MonoBehaviour
             currentAIState = EnemyAIState.Patrol;
             EnterState();
         }
+    }
+
+    private void EnterHitState()
+    {
+        awaitStateReturn = true;
+        currentAIState = EnemyAIState.Hit;
+        EnterState();        
+    }
+
+    private void EnterDyingState()
+    {
+        awaitStateReturn = true;
+        currentAIState = EnemyAIState.Dying;
+        EnterState();        
+    }
+
+    public void ReturnFromState()
+    {
+        awaitStateReturn = false;
+        currentAIState = EnemyAIState.Idle;
+        EnterState();
     }
 
     public void ResetEnemyAIOnNoWaypointsProvided()

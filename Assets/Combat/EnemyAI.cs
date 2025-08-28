@@ -126,4 +126,11 @@ public class EnemyAI : MonoBehaviour
             EnterState();
         }
     }
+
+    public void ResetEnemyAIOnNoWaypointsProvided()
+    {
+        initAIState = EnemyAIState.Idle;
+        currentAIState = EnemyAIState.Idle;
+        EnterState();
+    }
 }

@@ -15,7 +15,7 @@ public class EnemyIdleState : BaseState, IState
 
     protected override void Awake()
     {
-        base.Awake();
+        base.Awake();        
         originalPosition = transform.position;
     }
 

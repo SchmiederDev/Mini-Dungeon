@@ -5,6 +5,9 @@ using UnityEngine;
 public class PatrolState : BaseState, IState
 {
     [SerializeField]
+    private EnemyAI parentAI;
+
+    [SerializeField]
     private List<Waypoint> localWaypoints = new List<Waypoint>();
     private List<Vector3> waypoints = new List<Vector3>();
 
@@ -26,6 +29,14 @@ public class PatrolState : BaseState, IState
     protected override void Awake()
     {
         base.Awake();
+        if (parentAI == null)
+        {
+            parentAI = GetComponent<EnemyAI>();
+        }
+    }
+
+    private void Start()
+    {
         TryLocalWaypoints();
         ConvertLocalWaypointsToWorldSpace();
     }
@@ -39,8 +50,8 @@ public class PatrolState : BaseState, IState
         }
         else
         {
-            Debug.LogError($"No waypoints on {gameObject.name}. Enemy will be destroyed");
-            Destroy(gameObject);
+            Debug.LogWarning($"No waypoints on {gameObject.name} provided. Enemy will be reset to idle");
+            parentAI.ResetEnemyAIOnNoWaypointsProvided();
         }
     }
 

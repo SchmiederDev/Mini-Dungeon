@@ -23,5 +23,10 @@ public class BaseState : MonoBehaviour
         {
             agent = GetComponent<NavMeshAgent>();
         }
+
+        if (animator == null)
+        {
+            animator = GetComponentInChildren<Animator>();
+        }
     }
 }

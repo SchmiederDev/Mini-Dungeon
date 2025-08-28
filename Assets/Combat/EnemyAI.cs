@@ -57,6 +57,9 @@ public class EnemyAI : MonoBehaviour
     {
         switch (currentAIState)
         {
+            case EnemyAIState.Idle:
+                currentState = GetComponent<EnemyIdleState>(); 
+                break;
             case EnemyAIState.Patrol:
                 currentState = GetComponent<PatrolState>();
                 break;
@@ -80,10 +83,22 @@ public class EnemyAI : MonoBehaviour
         float distanceToPlayer = Vector3.Distance(transform.position, player.transform.position);
         if (distanceToPlayer > stats.ChasingRange)
         {
-            if (currentAIState != EnemyAIState.Patrol)
+            if (initAIState == EnemyAIState.Idle) 
             {
-                currentAIState = EnemyAIState.Patrol;
-                EnterState();
+                if (currentAIState != EnemyAIState.Idle) 
+                {
+                    currentAIState = EnemyAIState.Idle;
+                    EnterState();
+                }
+            }
+
+            else
+            {
+                if (currentAIState != EnemyAIState.Patrol)
+                {
+                    currentAIState = EnemyAIState.Patrol;
+                    EnterState();
+                }
             }
         }
 

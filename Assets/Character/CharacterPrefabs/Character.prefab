@@ -192,7 +192,7 @@ MonoBehaviour:
   runningAcceleration: 10
   runningAngularSpeed: 360
   maximumHealthPoints: 5
-  maximumSourcePoints: 50
+  maximumSourcePoints: 100
   deathTimeout: 2
 --- !u!114 &4137501787914842701
 MonoBehaviour:

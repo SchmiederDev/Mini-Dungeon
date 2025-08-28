@@ -27,6 +27,7 @@ public class EnemyDyingState : BaseState, IState
     {
         if (!string.IsNullOrEmpty(deathAnimationName) && deathAnimationClip != null) 
         {
+            agent.isStopped = true;
             animator.Play(deathAnimationName);
             AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
             animationPlayTime = deathAnimationClip.length / stateInfo.speedMultiplier;

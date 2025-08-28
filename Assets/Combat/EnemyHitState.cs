@@ -27,6 +27,7 @@ public class EnemyHitState : BaseState, IState
     {
         if (!string.IsNullOrEmpty(hitAnimationName) && hitAnimationClip != null) 
         {
+            agent.isStopped = true;
             animator.Play(hitAnimationName);
             AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
             animationPlayTime = hitAnimationClip.length / stateInfo.speedMultiplier;
@@ -47,6 +48,7 @@ public class EnemyHitState : BaseState, IState
     private IEnumerator WaitAnimationTime()
     {
         yield return new WaitForSeconds(animationPlayTime);
+        agent.isStopped = false;
         parentAI.ReturnFromState();
     }
 }

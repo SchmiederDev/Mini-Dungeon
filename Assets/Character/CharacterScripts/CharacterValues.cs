@@ -70,6 +70,7 @@ public class CharacterValues : MonoBehaviour
 
     [SerializeField]
     private float deathTimeout = 2.0f;
+    public float DeathTimeout => deathTimeout;
 
     public Action OnSourceChanged;
     public Action OnHealthChanged;

@@ -1,5 +1,5 @@
 using System;
-using Unity.VisualScripting.Antlr3.Runtime.Misc;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -53,6 +53,8 @@ public class Player : MonoBehaviour
         }
     }
 
+    private float respawnTime;
+
     public static Action OnInteractionActionPerformed;
     public static Action<bool> OnLockControls;
     private bool controlsLocked = false;
@@ -63,6 +65,7 @@ public class Player : MonoBehaviour
         AscertainRequiredComponents();
         InitCharacterState();
         RegisterPlayerEvents();
+        respawnTime = characterValues.DeathTimeout + Game.Instance.LevelManager.LoadingTime;
     }
 
     private void AscertainRequiredComponents()
@@ -314,6 +317,7 @@ public class Player : MonoBehaviour
     private void OnCharacterDeath()
     {
         Game.Instance.LevelManager.ReloadScene();
+        CurrentState = CharacterState.Respawn;
     }
 
     private void LockControls(bool locked)
@@ -324,7 +328,7 @@ public class Player : MonoBehaviour
     private void DisableControls()
     {
         controlsLocked = true;
-        _currentState = CharacterState.Idle;
+        CurrentState = CharacterState.Idle;
     }
 
     private void EnableControls()
@@ -335,13 +339,21 @@ public class Player : MonoBehaviour
     private void SetPlayerOnLevelLoad()
     {
         characterValues.ResetCharacterValues();
+
         LevelData levelData = Game.Instance.LevelManager.CurrentLevelData;
         if (levelData != null)
         {
             Vector3 startPosition = Game.Instance.LevelManager.CurrentLevelData.CharacterSpawnPoint.position;
             transform.position = startPosition;
             playerAgent.MoveToTarget(startPosition);
-        }
+        }       
+
+        StartCoroutine(WaitRespawnTime());
+    }
+
+    private IEnumerator WaitRespawnTime()
+    {        
+        yield return new WaitForSecondsRealtime(respawnTime);  
         EnableControls();
     }
 

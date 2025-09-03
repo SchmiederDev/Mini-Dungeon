@@ -16,7 +16,7 @@ MonoBehaviour:
   type: 50
   sourceType: 30
   spellLevel: 1
-  school: 0
+  school: 30
   isPassiveEffect: 0
   isAttackSpell: 1
   unlockedOnGameStart: 1

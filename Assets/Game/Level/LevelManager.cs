@@ -19,6 +19,7 @@ public class LevelManager : MonoBehaviour
 
     [SerializeField]
     private float loadingTime = 0.5f;
+    public float LoadingTime => loadingTime;
 
     public bool LevelLoading { get; private set; } = false;
 

@@ -193,7 +193,7 @@ MonoBehaviour:
   runningAngularSpeed: 360
   maximumHealthPoints: 5
   maximumSourcePoints: 100
-  deathTimeout: 2
+  deathTimeout: 1.6
 --- !u!114 &4137501787914842701
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -212,9 +212,8 @@ MonoBehaviour:
   walkAnimationName: Walk
   runAnimationName: Run
   hitAnimationName: GetHit
-  hitAnimationClip: {fileID: 7400000, guid: 2f592d5d1c1add446a8b3c2ff3f18a4e, type: 3}
   deathAnimationName: Die
-  deathAnimationClip: {fileID: 7400000, guid: 48511f3269ab33140ad32d856584c98a, type: 3}
+  respawnAnimationName: Respawn
   instantSpellAnimationName: Instant
   rayStartAnimationName: RayStart
   rayMaintainAnimationName: RayMaintain

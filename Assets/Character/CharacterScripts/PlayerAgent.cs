@@ -42,6 +42,18 @@ public class PlayerAgent : MonoBehaviour
         IsMoving = true;
     }
 
+    public void Stop()
+    {
+        agent.isStopped = true;
+        agent.SetDestination(transform.position);
+        IsMoving = false;
+    }
+
+    public void EnableMovement()
+    {
+        agent.isStopped = false;
+    }
+
     public void SetMovementSpeed(float speed, float acceleration, float angularSpeed, float distance)
     {
         agent.speed = speed;

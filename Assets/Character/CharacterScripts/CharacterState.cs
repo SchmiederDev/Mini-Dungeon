@@ -7,5 +7,6 @@ public enum CharacterState
     Run,
     Cast,
     Hit,
-    Dying
+    Dying,
+    Respawn
 }

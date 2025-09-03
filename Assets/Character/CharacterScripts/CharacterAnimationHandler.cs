@@ -23,14 +23,11 @@ public class CharacterAnimationHandler : MonoBehaviour
     [SerializeField]
     private string hitAnimationName;
 
-    [SerializeField]
-    private AnimationClip hitAnimationClip;
-
     [SerializeField] 
     private string deathAnimationName;
 
     [SerializeField]
-    private AnimationClip deathAnimationClip;
+    private string respawnAnimationName;
 
     [SerializeField]
     private string instantSpellAnimationName;
@@ -91,11 +88,14 @@ public class CharacterAnimationHandler : MonoBehaviour
                 break;
             case CharacterState.Hit:
                 animator.Play(hitAnimationName);
-                StartCoroutine(WaitForAnimationFinish(hitAnimationClip));
+                StartCoroutine(WaitForCurrentAnimationFinish());
                 break;
             case CharacterState.Dying:
                 animator.Play(deathAnimationName);
-                StartCoroutine(WaitForAnimationFinish(deathAnimationClip));
+                break;
+            case CharacterState.Respawn:
+                animator.Play(respawnAnimationName);
+                StartCoroutine(WaitForCurrentAnimationFinish());
                 break;
 
             case CharacterState.Idle:
@@ -106,7 +106,7 @@ public class CharacterAnimationHandler : MonoBehaviour
                 }
                 else
                 {
-                    StartCoroutine(WaitForAnimationFinish(idleAnimationName));
+                    StartCoroutine(WaitForLastAnimationFinishOnCast(idleAnimationName));
                     isCasting = false;
                 }
                 break;
@@ -125,7 +125,7 @@ public class CharacterAnimationHandler : MonoBehaviour
                 if (!isCasting && !IsCurrentAnimation(rayStartAnimationName))
                 {
                     animator.Play(rayStartAnimationName);
-                    StartCoroutine(WaitForAnimationFinish(rayMaintainAnimationName));
+                    StartCoroutine(WaitForLastAnimationFinishOnCast(rayMaintainAnimationName));
                 }
                 break;
 
@@ -133,7 +133,7 @@ public class CharacterAnimationHandler : MonoBehaviour
                 if (!isCasting && !IsCurrentAnimation(healStartAnimationName))
                 {
                     animator.Play(healStartAnimationName);
-                    StartCoroutine(WaitForAnimationFinish(healMaintainAnimationName));
+                    StartCoroutine(WaitForLastAnimationFinishOnCast(healMaintainAnimationName));
                 }
                 break;
 
@@ -145,7 +145,7 @@ public class CharacterAnimationHandler : MonoBehaviour
                 if (!isCasting && !IsCurrentAnimation(shieldStartAnimationName))
                 {
                     animator.Play(shieldStartAnimationName);
-                    StartCoroutine(WaitForAnimationFinish(shieldMaintainAnimationName));
+                    StartCoroutine(WaitForLastAnimationFinishOnCast(shieldMaintainAnimationName));
                 }
                 break;
 
@@ -157,8 +157,48 @@ public class CharacterAnimationHandler : MonoBehaviour
         }
         isCasting = true;
     }
+  
 
-    IEnumerator WaitForAnimationFinish(string nextAnimationName)
+    // Does not properly work because speed is always 1 no matter what the setting in animator-controller
+    IEnumerator WaitForAnimationFinish(AnimationClip clip)
+    {
+        AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
+        float animationPlayTime = clip.length / stateInfo.speed;        
+        yield return new WaitForSecondsRealtime(animationPlayTime);
+        OnAnimationFinished?.Invoke();
+    }
+
+    IEnumerator WaitForCurrentAnimationFinish()
+    {
+        yield return new WaitForEndOfFrame();
+        AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
+        if (stateInfo.normalizedTime >= 1.0f)
+        {
+            OnAnimationFinished?.Invoke();
+        }
+
+        else
+        {
+            StartCoroutine(WaitForCurrentAnimationFinish());
+        }
+    }
+
+    IEnumerator WaitForLastAnimationFinish(string nextAnimationName)
+    {
+        yield return new WaitForEndOfFrame();
+        AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
+        if (stateInfo.normalizedTime >= 1.0f)
+        {
+            animator.Play(nextAnimationName);
+        }
+
+        else
+        {
+            StartCoroutine(WaitForLastAnimationFinishOnCast(nextAnimationName));
+        }
+    }
+
+    IEnumerator WaitForLastAnimationFinishOnCast(string nextAnimationName)
     {
         yield return new WaitForEndOfFrame();
         AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
@@ -169,16 +209,8 @@ public class CharacterAnimationHandler : MonoBehaviour
 
         else
         {
-            StartCoroutine(WaitForAnimationFinish(nextAnimationName));
+            StartCoroutine(WaitForLastAnimationFinishOnCast(nextAnimationName));
         }
-    }
-
-    IEnumerator WaitForAnimationFinish(AnimationClip clip)
-    {
-        AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
-        float animationPlayTime = clip.length / stateInfo.speedMultiplier;
-        yield return new WaitForSecondsRealtime(animationPlayTime);
-        OnAnimationFinished?.Invoke();
     }
 
     private bool IsCurrentAnimation(string animationName) 

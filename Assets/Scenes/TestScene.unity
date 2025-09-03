@@ -6615,6 +6615,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7665071548547032006, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
+      propertyPath: respawnTime
+      value: 2.75
+      objectReference: {fileID: 0}
     - target: {fileID: 9178332959725361482, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
       propertyPath: currentLevelData
       value: 

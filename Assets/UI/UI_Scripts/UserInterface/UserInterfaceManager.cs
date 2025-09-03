@@ -2,22 +2,8 @@ using UnityEngine;
 
 public class UserInterfaceManager : MonoBehaviour
 {
-    private static UserInterfaceManager instance;
 
-    public static UserInterfaceManager Instance
-    {
-        get
-        {
-            if (instance == null)
-            {
-                instance = (new GameObject("UserInterfaceManager")).AddComponent<UserInterfaceManager>();
-                DontDestroyOnLoad(instance);
-            }
-
-            return instance;
-        }
-
-    }
+    public static UserInterfaceManager Instance;
 
     [SerializeField]
     private UI_Input uiInput;
@@ -51,12 +37,16 @@ public class UserInterfaceManager : MonoBehaviour
 
     private void AssertSingleInstance()
     {
-        if (instance == null)
+        if (Instance != null)
         {
-            instance = this;            
+           Destroy(gameObject);            
         }
 
-        DontDestroyOnLoad(this);
+        else
+        {
+            Instance = this;
+            DontDestroyOnLoad(Instance);
+        }
     }
 
     private void AssertComponents()
@@ -170,5 +160,12 @@ public class UserInterfaceManager : MonoBehaviour
         {
             loadingScreen.Hide();
         }
+    }
+
+    private void OnDisable()
+    {
+        LevelManager.OnLevelLoading -= DisplayLoadingScreen;
+        LevelManager.OnLevelLoaded -= CloseAllWindows;
+        LevelManager.OnLevelLoaded -= DisplayHUD;
     }
 }

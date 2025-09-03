@@ -172,4 +172,11 @@ public class EnemyAI : MonoBehaviour
             EnterState();
         }
     }
+
+    private void OnDestroy()
+    {
+        LevelManager.OnLevelLoaded -= FindPlayerObject;
+        stats.OnEnemyDamage -= EnterHitState;
+        stats.OnEnemyDying -= EnterDyingState;
+    }
 }

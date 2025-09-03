@@ -5,5 +5,7 @@ public enum CharacterState
     Idle,
     Walk,
     Run,
-    Cast
+    Cast,
+    Hit,
+    Dying
 }

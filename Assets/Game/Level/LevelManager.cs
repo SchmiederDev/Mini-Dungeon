@@ -137,4 +137,9 @@ public class LevelManager : MonoBehaviour
         LevelLoading = false;
         OnLevelLoaded?.Invoke();
     }    
+
+    public void ReloadScene()
+    {
+        LoadLevel(SceneManager.GetActiveScene().name);
+    }
 }

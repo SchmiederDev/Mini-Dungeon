@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem.XR.Haptics;
@@ -11,13 +12,25 @@ public class CharacterAnimationHandler : MonoBehaviour
     private SpellCastHandler spellHandler;
 
     [SerializeField]
-    private string IdleAnimationName;
+    private string idleAnimationName;
 
     [SerializeField]
-    private string WalkAnimationName;
+    private string walkAnimationName;
 
     [SerializeField]
-    private string RunAnimationName;
+    private string runAnimationName;
+
+    [SerializeField]
+    private string hitAnimationName;
+
+    [SerializeField]
+    private AnimationClip hitAnimationClip;
+
+    [SerializeField] 
+    private string deathAnimationName;
+
+    [SerializeField]
+    private AnimationClip deathAnimationClip;
 
     [SerializeField]
     private string instantSpellAnimationName;
@@ -45,6 +58,8 @@ public class CharacterAnimationHandler : MonoBehaviour
 
     private bool isCasting = false;
 
+    public Action OnAnimationFinished;
+
     private void Awake()
     {
         if (animator == null) 
@@ -68,22 +83,30 @@ public class CharacterAnimationHandler : MonoBehaviour
                 break;
 
             case CharacterState.Walk:
-                animator.Play(WalkAnimationName);
+                animator.Play(walkAnimationName);
                 break;
 
             case CharacterState.Run:
-                animator.Play(RunAnimationName);
+                animator.Play(runAnimationName);
+                break;
+            case CharacterState.Hit:
+                animator.Play(hitAnimationName);
+                StartCoroutine(WaitForAnimationFinish(hitAnimationClip));
+                break;
+            case CharacterState.Dying:
+                animator.Play(deathAnimationName);
+                StartCoroutine(WaitForAnimationFinish(deathAnimationClip));
                 break;
 
             case CharacterState.Idle:
             default:
                 if (!isCasting)
                 {
-                    animator.Play(IdleAnimationName);
+                    animator.Play(idleAnimationName);
                 }
                 else
                 {
-                    StartCoroutine(WaitForAnimationFinish(IdleAnimationName));
+                    StartCoroutine(WaitForAnimationFinish(idleAnimationName));
                     isCasting = false;
                 }
                 break;
@@ -150,6 +173,14 @@ public class CharacterAnimationHandler : MonoBehaviour
         }
     }
 
+    IEnumerator WaitForAnimationFinish(AnimationClip clip)
+    {
+        AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
+        float animationPlayTime = clip.length / stateInfo.speedMultiplier;
+        yield return new WaitForSecondsRealtime(animationPlayTime);
+        OnAnimationFinished?.Invoke();
+    }
+
     private bool IsCurrentAnimation(string animationName) 
     {
         AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
@@ -158,6 +189,11 @@ public class CharacterAnimationHandler : MonoBehaviour
             return true;
         }
         return false;
+    }
+
+    private void OnDestroy()
+    {
+        spellHandler.onSpellCast -= PlaySpellAnimation;
     }
 
 }

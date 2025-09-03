@@ -72,7 +72,9 @@ public class CharacterValues : MonoBehaviour
     private float deathTimeout = 2.0f;
 
     public Action OnSourceChanged;
-    public Action OnHealthChanged;    
+    public Action OnHealthChanged;
+    public Action OnCharacterDamage;
+    public Action OnCharacterDying;
     public Action OnCharacterDeath;
 
     public Action OnShieldActivated;
@@ -80,8 +82,14 @@ public class CharacterValues : MonoBehaviour
 
     private void Awake()
     {
+        ResetCharacterValues();
+    }
+
+    public void ResetCharacterValues()
+    {
         currentHealthPoints = maximumHealthPoints;
         currentSourcePoints = maximumSourcePoints;
+        playerIsAlive = true;
     }
 
     public void AddSourcePoints(int sourcePoints)
@@ -116,14 +124,15 @@ public class CharacterValues : MonoBehaviour
         if (newHealthAmount > 0) 
         {
             currentHealthPoints = newHealthAmount;
-            OnHealthChanged?.Invoke();  
+            OnHealthChanged?.Invoke();
+            OnCharacterDamage?.Invoke();
         }
 
         else
         {
-            Debug.Log("Character dying");
             currentHealthPoints = 0;
             OnHealthChanged?.Invoke();
+            OnCharacterDying?.Invoke();
             playerIsAlive = false;
             StartCoroutine(WaitDeathTimeout());
         }
@@ -143,7 +152,6 @@ public class CharacterValues : MonoBehaviour
     private IEnumerator WaitDeathTimeout()
     {
         yield return new WaitForSecondsRealtime(deathTimeout);
-        Debug.Log("Character died.");
         OnCharacterDeath?.Invoke();
     }
 }

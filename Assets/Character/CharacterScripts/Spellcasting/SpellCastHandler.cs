@@ -120,4 +120,9 @@ public class SpellCastHandler : MonoBehaviour
             }
         }
     }
+
+    private void OnDestroy()
+    {
+        SpellSlot.OnSpellSelected -= EquipSpell;
+    }
 }

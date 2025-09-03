@@ -23,6 +23,7 @@ public class PlayerHealthBar : MonoBehaviour
         AssertPlayerValuesComponent();
         InitHeartIcons();
         InitHeartColors();
+        LevelManager.OnLevelLoaded += UpdateHeartIcons;
         playerValues.OnHealthChanged += UpdateHeartIcons;
     }
 
@@ -66,5 +67,11 @@ public class PlayerHealthBar : MonoBehaviour
                 heartIcon.color = HeartColorDefault;
             }
         }
+    }
+
+    private void OnDisable()
+    {
+        LevelManager.OnLevelLoaded -= UpdateHeartIcons;
+        playerValues.OnHealthChanged -= UpdateHeartIcons;
     }
 }

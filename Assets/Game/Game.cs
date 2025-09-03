@@ -8,6 +8,8 @@ public class Game : MonoBehaviour
 
     public LevelManager LevelManager;
 
+    public Player Player;
+
     private void Awake()
     {
         if (Instance != null) 
@@ -19,7 +21,7 @@ public class Game : MonoBehaviour
         {
             Instance = this;
             DontDestroyOnLoad(Instance);
-            AssureGameComponents();            
+            AssureGameComponents(); 
         }
     }
 
@@ -36,6 +38,11 @@ public class Game : MonoBehaviour
         if (LevelManager == null)
         {
             LevelManager = GetComponentInChildren<LevelManager>();
+        }
+
+        if (Player == null)
+        {  
+            Player = GetComponentInChildren<Player>(); 
         }
     }
 }

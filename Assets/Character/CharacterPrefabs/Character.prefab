@@ -208,9 +208,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animator: {fileID: 886845738888544685}
   spellHandler: {fileID: 6235080502208821343}
-  IdleAnimationName: Idle
-  WalkAnimationName: Walk
-  RunAnimationName: Run
+  idleAnimationName: Idle
+  walkAnimationName: Walk
+  runAnimationName: Run
+  hitAnimationName: GetHit
+  hitAnimationClip: {fileID: 7400000, guid: 2f592d5d1c1add446a8b3c2ff3f18a4e, type: 3}
+  deathAnimationName: Die
+  deathAnimationClip: {fileID: 7400000, guid: 48511f3269ab33140ad32d856584c98a, type: 3}
   instantSpellAnimationName: Instant
   rayStartAnimationName: RayStart
   rayMaintainAnimationName: RayMaintain

@@ -1939,7 +1939,7 @@ Transform:
   m_GameObject: {fileID: 805262200}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 13.85, y: 0.5, z: 9.68}
+  m_LocalPosition: {x: -0.13, y: 0.5, z: 0.18}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6606,7 +6606,7 @@ PrefabInstance:
     - target: {fileID: 4836239894393387841, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
       propertyPath: testSpell
       value: 
-      objectReference: {fileID: 11400000, guid: be3cac38875b59745b0356894b15949e, type: 2}
+      objectReference: {fileID: 11400000, guid: 923d1803ed3e03c46be1d0c55fc4db33, type: 2}
     - target: {fileID: 5768552806816887741, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
       propertyPath: m_Name
       value: GamePersistent
@@ -6615,6 +6615,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 9178332959725361482, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
+      propertyPath: currentLevelData
+      value: 
+      objectReference: {fileID: 619211590}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6711,7 +6715,7 @@ PrefabInstance:
       objectReference: {fileID: 1565550981}
     - target: {fileID: 4262125113945616101, guid: 230c792c96487124d8c6e994d8a41862, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 11.76
+      value: -14.54
       objectReference: {fileID: 0}
     - target: {fileID: 4262125113945616101, guid: 230c792c96487124d8c6e994d8a41862, type: 3}
       propertyPath: m_LocalPosition.y
@@ -6719,7 +6723,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4262125113945616101, guid: 230c792c96487124d8c6e994d8a41862, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 9.63
+      value: 18.97
       objectReference: {fileID: 0}
     - target: {fileID: 4262125113945616101, guid: 230c792c96487124d8c6e994d8a41862, type: 3}
       propertyPath: m_LocalRotation.w

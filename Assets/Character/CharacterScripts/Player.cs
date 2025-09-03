@@ -1,4 +1,5 @@
 using System;
+using Unity.VisualScripting.Antlr3.Runtime.Misc;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -17,6 +18,7 @@ public class Player : MonoBehaviour
 
     [SerializeField]
     private CharacterValues characterValues;
+    public CharacterValues CharacterValues => characterValues;
 
     [SerializeField]
     private SpellCastHandler spellHandler;
@@ -100,10 +102,28 @@ public class Player : MonoBehaviour
     {
         characterStateChanged += characterAnimationHandler.SetAnimationState;
         spellHandler.OnSpellEnded += ReturnToIdle;
+        characterValues.OnCharacterDamage += EnterHitState;
+        characterValues.OnCharacterDying += EnterDyingState;
         characterValues.OnCharacterDeath += OnCharacterDeath;
         OnLockControls += LockControls;
+        characterAnimationHandler.OnAnimationFinished += ReturnToIdle;
+        characterAnimationHandler.OnAnimationFinished += EnableControls;
         LevelManager.OnLevelLoading += DisableControls;
         LevelManager.OnLevelLoaded += SetPlayerOnLevelLoad;
+    }
+
+    private void UnRegisterPlayerEvents()
+    {
+        characterStateChanged -= characterAnimationHandler.SetAnimationState;
+        spellHandler.OnSpellEnded -= ReturnToIdle;
+        characterValues.OnCharacterDamage -= EnterHitState;
+        characterValues.OnCharacterDying -= EnterDyingState;
+        characterValues.OnCharacterDeath -= OnCharacterDeath;
+        OnLockControls -= LockControls;
+        characterAnimationHandler.OnAnimationFinished -= ReturnToIdle;
+        characterAnimationHandler.OnAnimationFinished -= EnableControls;
+        LevelManager.OnLevelLoading -= DisableControls;
+        LevelManager.OnLevelLoaded -= SetPlayerOnLevelLoad;
     }
 
     // Update is called once per frame
@@ -274,6 +294,18 @@ public class Player : MonoBehaviour
         }
     }
 
+    private void EnterHitState()
+    {
+        controlsLocked = true;
+        CurrentState = CharacterState.Hit;
+    }
+
+    private void EnterDyingState()
+    {
+        controlsLocked = true;
+        CurrentState = CharacterState.Dying;
+    }
+
     private void ReturnToIdle()
     {
         CurrentState = CharacterState.Idle;
@@ -281,17 +313,12 @@ public class Player : MonoBehaviour
 
     private void OnCharacterDeath()
     {
-        Debug.Log("Chracter died");
+        Game.Instance.LevelManager.ReloadScene();
     }
 
     private void LockControls(bool locked)
     {
         controlsLocked = locked;
-        if (_currentState != CharacterState.Idle)
-        {
-            _currentState = CharacterState.Idle;
-        }
-        
     }
 
     private void DisableControls()
@@ -307,6 +334,7 @@ public class Player : MonoBehaviour
 
     private void SetPlayerOnLevelLoad()
     {
+        characterValues.ResetCharacterValues();
         LevelData levelData = Game.Instance.LevelManager.CurrentLevelData;
         if (levelData != null)
         {
@@ -315,5 +343,10 @@ public class Player : MonoBehaviour
             playerAgent.MoveToTarget(startPosition);
         }
         EnableControls();
+    }
+
+    private void OnDestroy()
+    {
+        UnRegisterPlayerEvents();
     }
 }

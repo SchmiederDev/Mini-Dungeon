@@ -69,4 +69,8 @@ public class SpellArchetype : ScriptableObject
     [SerializeField]
     private Material associatedMaterial;
     public Material AssociatedMaterial { get { return associatedMaterial; } }
+
+    [SerializeField]
+    private Sound spellSound;
+    public Sound SpellSound { get { return spellSound; } }
 }

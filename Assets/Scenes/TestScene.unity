@@ -6551,18 +6551,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 564239062359382121, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -12.12
-      objectReference: {fileID: 0}
-    - target: {fileID: 4156305913496355667, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -3.62
-      objectReference: {fileID: 0}
-    - target: {fileID: 4245726503574880376, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -12.12
-      objectReference: {fileID: 0}
     - target: {fileID: 4724218723602045554, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -6603,21 +6591,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4836239894393387841, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
-      propertyPath: testSpell
-      value: 
-      objectReference: {fileID: 11400000, guid: 923d1803ed3e03c46be1d0c55fc4db33, type: 2}
     - target: {fileID: 5768552806816887741, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
       propertyPath: m_Name
       value: GamePersistent
-      objectReference: {fileID: 0}
-    - target: {fileID: 5790492182356151992, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7665071548547032006, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
-      propertyPath: respawnTime
-      value: 2.75
       objectReference: {fileID: 0}
     - target: {fileID: 9178332959725361482, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
       propertyPath: currentLevelData

@@ -107,8 +107,7 @@ public class CharacterSounds : MonoBehaviour
                     PlayCharacterSound(runningSound);
                     break;
                 case CharacterState.Cast:
-                    InitSpellSound(spellCastHandler.CurrentSpell.Archetype.SpellSound);
-                    spellSoundSource.Play();
+                    PlaySpellSound(spellCastHandler.CurrentSpell.Archetype.SpellSound);
                     break;
                 case CharacterState.Hit:
                     PlayCharacterSound(hitSound);
@@ -139,14 +138,62 @@ public class CharacterSounds : MonoBehaviour
         }
     }
 
+    private void PlaySpellSound(Sound spellSound)
+    {
+        if (spellSound.clip != null)
+        {
+            if (spellSoundSource.clip == null)
+            {
+                InitSpellSound(spellSound);
+                spellSoundSource.Play();
+            }
+
+            else
+            {
+                if (spellSoundSource.clip.name != spellSound.clip.name)
+                {
+                    InitSpellSound(spellSound);
+                    spellSoundSource.Play();
+                }
+
+                else
+                {
+                    if (!spellSound.loop)
+                    {
+                        spellSoundSource.Play();
+                    }
+
+                    else
+                    {
+                        if (!spellSoundSource.isPlaying)
+                        {
+                            spellSoundSource.Play();
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private void StopSpellSound()
+    {
+        if (spellSoundSource.loop)
+        {
+            spellSoundSource.Stop();
+        }
+    }
+
     private void OnEnable()
     {
         player.characterStateChanged += PlaySoundOnStateChanged;
+        spellCastHandler.OnSpellEnded += StopSpellSound;
+
     }
 
     private void OnDisable()
     {
         player.characterStateChanged -= PlaySoundOnStateChanged;
+        spellCastHandler.OnSpellEnded -= StopSpellSound;
     }
 
 }

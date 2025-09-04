@@ -27,3 +27,11 @@ MonoBehaviour:
   areaOfEffect: 0
   icon: {fileID: -7851600766591116406, guid: 215687feeab0b7445b4a1cd86c82c2e1, type: 3}
   associatedMaterial: {fileID: 2100000, guid: c08f9d8b837c0f94d8da79e7f48a9a8a, type: 2}
+  spellSound:
+    clip: {fileID: 8300000, guid: 8ee15761ff8e130429254e0677f4e2ea, type: 3}
+    source: {fileID: 0}
+    name: FireBeamSound
+    volume: 1
+    pitch: 1
+    playOnAwake: 0
+    loop: 0

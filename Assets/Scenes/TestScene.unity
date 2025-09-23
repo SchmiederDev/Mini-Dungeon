@@ -2042,6 +2042,33 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4467719135895908453, guid: 99e826e58156e59429fea174c829818b, type: 3}
   m_PrefabInstance: {fileID: 849933486164877009}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &882561530 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4863019130577487724, guid: 99e826e58156e59429fea174c829818b, type: 3}
+  m_PrefabInstance: {fileID: 849933486164877009}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 472f2306de1875e48bfea105ce124176, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &882561531 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7675263832245864712, guid: 99e826e58156e59429fea174c829818b, type: 3}
+  m_PrefabInstance: {fileID: 849933486164877009}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8e9c4ea54b7f494e9fa2d309ff5dc9b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!195 &882561533 stripped
+NavMeshAgent:
+  m_CorrespondingSourceObject: {fileID: 7920748807856419926, guid: 99e826e58156e59429fea174c829818b, type: 3}
+  m_PrefabInstance: {fileID: 849933486164877009}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &904830362
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5039,6 +5066,18 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 923455854864084462, guid: 99e826e58156e59429fea174c829818b, type: 3}
+      propertyPath: agent
+      value: 
+      objectReference: {fileID: 882561533}
+    - target: {fileID: 923455854864084462, guid: 99e826e58156e59429fea174c829818b, type: 3}
+      propertyPath: stats
+      value: 
+      objectReference: {fileID: 882561530}
+    - target: {fileID: 923455854864084462, guid: 99e826e58156e59429fea174c829818b, type: 3}
+      propertyPath: parentAI
+      value: 
+      objectReference: {fileID: 882561531}
+    - target: {fileID: 923455854864084462, guid: 99e826e58156e59429fea174c829818b, type: 3}
       propertyPath: 'localWaypoints.Array.data[0]'
       value: 
       objectReference: {fileID: 1424000430}
@@ -5058,6 +5097,14 @@ PrefabInstance:
       propertyPath: 'localWaypoints.Array.data[4]'
       value: 
       objectReference: {fileID: 1164517576}
+    - target: {fileID: 1206248315311143066, guid: 99e826e58156e59429fea174c829818b, type: 3}
+      propertyPath: agent
+      value: 
+      objectReference: {fileID: 882561533}
+    - target: {fileID: 1206248315311143066, guid: 99e826e58156e59429fea174c829818b, type: 3}
+      propertyPath: stats
+      value: 
+      objectReference: {fileID: 882561530}
     - target: {fileID: 3366538463792611921, guid: 99e826e58156e59429fea174c829818b, type: 3}
       propertyPath: m_Name
       value: EnemyDummy
@@ -5106,6 +5153,14 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1565550981}
+    - target: {fileID: 8823294888432890761, guid: 99e826e58156e59429fea174c829818b, type: 3}
+      propertyPath: agent
+      value: 
+      objectReference: {fileID: 882561533}
+    - target: {fileID: 8823294888432890761, guid: 99e826e58156e59429fea174c829818b, type: 3}
+      propertyPath: stats
+      value: 
+      objectReference: {fileID: 882561530}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -6598,7 +6653,7 @@ PrefabInstance:
     - target: {fileID: 4836239894393387841, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
       propertyPath: testSpell
       value: 
-      objectReference: {fileID: 11400000, guid: bea8026e93789324bae53e37cb3b6224, type: 2}
+      objectReference: {fileID: 11400000, guid: 923d1803ed3e03c46be1d0c55fc4db33, type: 2}
     - target: {fileID: 5768552806816887741, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
       propertyPath: m_Name
       value: GamePersistent

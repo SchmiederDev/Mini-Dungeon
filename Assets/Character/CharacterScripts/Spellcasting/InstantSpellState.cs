@@ -38,8 +38,8 @@ public class InstantSpellState : SpellBaseState
     IEnumerator CastDelay()
     {
         yield return new WaitForSeconds(Spell.Duration);
-        GameObject projectileGO = Instantiate(projectilePrefab, transform);
+        GameObject projectileGO = Instantiate(projectilePrefab, sourcePoint.position, Quaternion.identity, transform);
         SpellProjectile projectile = projectileGO.GetComponent<SpellProjectile>();
-        projectile.InitProjectile(SpellTarget.transform, sourcePoint, Spell.EffectValue);
+        projectile.InitProjectile(SpellTarget.transform, sourcePoint, transform.parent, Spell.EffectValue);
     }
 }

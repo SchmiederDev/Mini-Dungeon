@@ -173,7 +173,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 472f2306de1875e48bfea105ce124176, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maximumHealth: 20
+  maximumHealth: 15
   patrolSpeed: 1
   chasingSpeed: 2
   chasingRange: 15

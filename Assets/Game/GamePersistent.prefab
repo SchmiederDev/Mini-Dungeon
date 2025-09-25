@@ -507,6 +507,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4724218723602045554}
     m_Modifications:
+    - target: {fileID: 1290539085058672414, guid: fe11b1033c3e63e48b6e25003011c94d, type: 3}
+      propertyPath: spellDB
+      value: 
+      objectReference: {fileID: 8765133266173128291}
     - target: {fileID: 3185338051986669645, guid: fe11b1033c3e63e48b6e25003011c94d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

@@ -56,6 +56,9 @@ public class CharacterAnimationHandler : MonoBehaviour
     [SerializeField]
     private string shieldMaintainAnimationName;
 
+    [SerializeField]
+    private string onStaffAnimationName;
+
     private bool isCasting = false;
 
     public Action OnAnimationFinished;
@@ -153,6 +156,14 @@ public class CharacterAnimationHandler : MonoBehaviour
                 {
                     animator.Play(shieldStartAnimationName);
                     StartCoroutine(WaitForLastAnimationFinishOnCast(shieldMaintainAnimationName));
+                }
+                break;
+
+            case SpellType.OnStaff:
+                if (!isCasting && !IsCurrentAnimation(onStaffAnimationName))
+                {
+                    animator.Play(onStaffAnimationName);
+                    StartCoroutine(WaitForLastAnimationFinishOnCast(onStaffAnimationName));
                 }
                 break;
 

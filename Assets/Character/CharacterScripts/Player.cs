@@ -196,7 +196,7 @@ public class Player : MonoBehaviour
 
                 else
                 {
-                    spellHandler.OnSpellEnded.Invoke();
+                    spellHandler.OnSpellEnded?.Invoke();
                 }
 
                 

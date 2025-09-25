@@ -418,6 +418,7 @@ MonoBehaviour:
   areaOfEffectAnimationName: AoE
   shieldStartAnimationName: ShieldStart
   shieldMaintainAnimationName: ShieldMaintain
+  onStaffAnimationName: OnStaff
 --- !u!1 &4105040304301677048
 GameObject:
   m_ObjectHideFlags: 0
@@ -909,6 +910,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 1286455593050801053, guid: 98a5bd1bd7384234da5f954e8b1b1885, type: 3}
+      propertyPath: m_TagString
+      value: Player
+      objectReference: {fileID: 0}
     - target: {fileID: 1354339428652672797, guid: 98a5bd1bd7384234da5f954e8b1b1885, type: 3}
       propertyPath: m_Layer
       value: 6
@@ -1241,7 +1246,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   staffDamage: 10
-  player: {fileID: 0}
+  player: {fileID: 9206905577389973720}
+  sourcePoint: {fileID: 2859926676264869868}
+  spellDB: {fileID: 0}
 --- !u!4 &8290372934409363123 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 764005259007208651, guid: 98a5bd1bd7384234da5f954e8b1b1885, type: 3}

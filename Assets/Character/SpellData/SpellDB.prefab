@@ -53,5 +53,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: be3cac38875b59745b0356894b15949e, type: 2}
   - {fileID: 11400000, guid: a5e96cbe3ce0fe645a70f2d414208b9e, type: 2}
   - {fileID: 11400000, guid: 8b9451a0647fc23489697a2886d2f048, type: 2}
+  - {fileID: 11400000, guid: 9c906fb1eb68a234688bb9df4ca749b3, type: 2}
   SpellPrefabs:
   - {fileID: 6364110826756185859, guid: 4ce605f629e0a9e4095f260262d00c90, type: 3}
+  - {fileID: 652724817054186965, guid: 304bf4886ef28124999925c5dcb016f0, type: 3}

@@ -5,6 +5,7 @@ public enum SpellType
     Instant = 20,
     Healing = 30,
     Kinetic = 40,
+    OnStaff = 45,
     Ray = 50,
     Shield = 60,    
 }

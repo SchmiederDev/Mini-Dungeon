@@ -13,7 +13,6 @@ public class SpellArchetype : ScriptableObject
 
     [SerializeField]
     private SourceType sourceType;
-
     public SourceType SourceType { get { return sourceType; } }       
 
     [SerializeField]

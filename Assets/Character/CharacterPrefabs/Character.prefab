@@ -328,6 +328,7 @@ MonoBehaviour:
   mousePositionActionName: MousePosition
   mouseInteractionActionName: MouseInteraction
   rightMouseInteractionActionName: RightMouseInteraction
+  attackActionName: Attack
   interactActionName: Interact
 --- !u!114 &9206905577389973720
 MonoBehaviour:
@@ -405,6 +406,7 @@ MonoBehaviour:
   idleAnimationName: Idle
   walkAnimationName: Walk
   runAnimationName: Run
+  attackAnimationName: Attack
   hitAnimationName: GetHit
   deathAnimationName: Die
   respawnAnimationName: Respawn

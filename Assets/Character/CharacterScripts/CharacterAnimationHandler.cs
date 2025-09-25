@@ -21,6 +21,9 @@ public class CharacterAnimationHandler : MonoBehaviour
     private string runAnimationName;
 
     [SerializeField]
+    private string attackAnimationName;
+
+    [SerializeField]
     private string hitAnimationName;
 
     [SerializeField] 
@@ -85,6 +88,10 @@ public class CharacterAnimationHandler : MonoBehaviour
 
             case CharacterState.Run:
                 animator.Play(runAnimationName);
+                break;
+            case CharacterState.Attack:
+                animator.Play(attackAnimationName);
+                StartCoroutine(WaitForCurrentAnimationFinish());
                 break;
             case CharacterState.Hit:
                 animator.Play(hitAnimationName);

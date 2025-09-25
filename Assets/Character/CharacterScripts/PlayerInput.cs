@@ -23,12 +23,16 @@ public class PlayerInput : MonoBehaviour
     private string rightMouseInteractionActionName;
 
     [SerializeField]
+    private string attackActionName;
+
+    [SerializeField]
     private string interactActionName;
 
     InputAction moveAction;
     InputAction mousePositionAction;
     InputAction mouseInteractionAction;
     InputAction rightMouseAction;
+    InputAction attackAction;
     InputAction interactAction;
 
     public Vector2 MousePosition {  get; private set; }
@@ -66,6 +70,14 @@ public class PlayerInput : MonoBehaviour
         }
     }
 
+    public bool AttackButtonPressed
+    {
+        get 
+        { 
+            return attackAction.WasPressedThisFrame();
+        }
+    }
+
     public bool InteractButtonPressed
     {
         get { return interactAction.WasPressedThisFrame(); }
@@ -78,6 +90,7 @@ public class PlayerInput : MonoBehaviour
         mousePositionAction = inputActions.FindAction(mousePositionActionName);
         mouseInteractionAction = inputActions.FindAction(mouseInteractionActionName);    
         rightMouseAction = inputActions.FindAction(rightMouseInteractionActionName);
+        attackAction = inputActions.FindAction(attackActionName);
         interactAction = inputActions.FindAction(interactActionName); 
 
         RegisterActions();
@@ -89,6 +102,7 @@ public class PlayerInput : MonoBehaviour
         mousePositionAction.Enable();
         mouseInteractionAction.Enable();
         rightMouseAction.Enable();
+        attackAction.Enable();
         interactAction.Enable();
     }
 
@@ -98,6 +112,7 @@ public class PlayerInput : MonoBehaviour
         mousePositionAction.Disable();
         mouseInteractionAction.Disable();
         rightMouseAction.Disable();
+        attackAction.Disable();
         interactAction.Disable();
     }
 

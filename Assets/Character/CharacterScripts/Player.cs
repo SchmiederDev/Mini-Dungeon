@@ -142,7 +142,7 @@ public class Player : MonoBehaviour
 
     private void CheckIdleReturn()
     {
-        if (!playerAgent.IsMoving && CurrentState != CharacterState.Cast)
+        if (!playerAgent.IsMoving && CurrentState != CharacterState.Cast && CurrentState != CharacterState.Attack)
         {
             ReturnToIdle();
         }
@@ -291,6 +291,11 @@ public class Player : MonoBehaviour
 
     private void OnInteractButtonPressed()
     {
+        if (input.AttackButtonPressed)
+        {
+            CurrentState = CharacterState.Attack;
+        }
+
         if (input.InteractButtonPressed)
         {
             OnInteractionActionPerformed?.Invoke();

@@ -51,6 +51,22 @@ public class SpellProjectile : MonoBehaviour
                 EnemyStats enemyStats = other.gameObject.GetComponent<EnemyStats>();
                 enemyStats.TakeDamage(damage);
             }
+            
+            if (other.gameObject.CompareTag("SpellTarget"))
+            {
+                SpellTriggeredMechanism mechanism = target.GetComponent<SpellTriggeredMechanism>();
+                if (mechanism != null)
+                {
+                    mechanism.ActivateMechanism();
+                }
+
+                //SpellDestructible destructible = target.GetComponent<SpellDestructible>();
+                //if (destructible != null)
+                //{
+                //    destructible.TakeDamage(damage, Spell.Duration);
+                //}
+            }
+
             Destroy(gameObject);
         }
     }

@@ -436,6 +436,7 @@ GameObject:
   - component: {fileID: 3862344975069454231}
   - component: {fileID: 8478598423875070889}
   - component: {fileID: 3121791091101801903}
+  - component: {fileID: 8996487115431111821}
   - component: {fileID: 4420069990868047324}
   m_Layer: 6
   m_Name: SpellCasting
@@ -576,6 +577,20 @@ MonoBehaviour:
   maxXDistance: 6.5
   maxYDistance: 3
   maxZDistance: 6.5
+--- !u!114 &8996487115431111821
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4105040304301677048}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60241fa5c30332b439bfc6e1dee9c470, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  characterValues: {fileID: 9138189282500150046}
+  staff: {fileID: 1290539085058672414}
 --- !u!120 &4420069990868047324
 LineRenderer:
   serializedVersion: 2
@@ -1167,6 +1182,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1286455593050801053, guid: 98a5bd1bd7384234da5f954e8b1b1885, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1290539085058672414}
+    - targetCorrespondingSourceObject: {fileID: 1286455593050801053, guid: 98a5bd1bd7384234da5f954e8b1b1885, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 9202095509306136456}
   m_SourcePrefab: {fileID: 100100000, guid: 98a5bd1bd7384234da5f954e8b1b1885, type: 3}
 --- !u!95 &886845738888544685 stripped
 Animator:
@@ -1249,6 +1267,19 @@ MonoBehaviour:
   player: {fileID: 9206905577389973720}
   sourcePoint: {fileID: 2859926676264869868}
   spellDB: {fileID: 0}
+--- !u!114 &9202095509306136456
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7515787003184001509}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a2fc9fb3dcf69349a087e6f999b492f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spell: {fileID: 0}
 --- !u!4 &8290372934409363123 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 764005259007208651, guid: 98a5bd1bd7384234da5f954e8b1b1885, type: 3}

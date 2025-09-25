@@ -62,6 +62,12 @@ public class RaySpellState : SpellBaseState
     {
         if (SpellTarget.CompareTag("SpellTarget"))
         {
+            SpellTriggeredMechanism mechanism = SpellTarget.GetComponent<SpellTriggeredMechanism>();
+            if (mechanism != null) 
+            {
+                mechanism.ActivateMechanism();
+            }
+
             SpellDestructible destructible = SpellTarget.GetComponent<SpellDestructible>();
             if (destructible != null)
             {

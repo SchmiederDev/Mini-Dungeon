@@ -493,17 +493,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   nextLevelName: TowerEntrance
   GizmoColor: {r: 1, g: 0, b: 0.7319846, a: 0.35686275}
---- !u!114 &213079655 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 320415642309297152, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
-  m_PrefabInstance: {fileID: 2707307337963519491}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 39b071beb61f1314ab0e5db6f74b5a27, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &233314098
 GameObject:
   m_ObjectHideFlags: 0
@@ -1044,25 +1033,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1001531583323920610, guid: 54978c22aac11cd4e9dbcfaf203c3620, type: 3}
   m_PrefabInstance: {fileID: 596717273}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &465805711 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3270381105062943462, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
-  m_PrefabInstance: {fileID: 2707307337963519491}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &465805722
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 465805711}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 60241fa5c30332b439bfc6e1dee9c470, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  characterValues: {fileID: 1565550983}
-  staff: {fileID: 213079655}
 --- !u!1001 &520115222
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6690,16 +6660,8 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5790492182356151992, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 8765133266173128291, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
-      propertyPath: SpellPrefabs.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8765133266173128291, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
-      propertyPath: 'SpellPrefabs.Array.data[1]'
-      value: 
-      objectReference: {fileID: 652724817054186965, guid: 14590cfb869b0f34c946e841c2077afa, type: 3}
     - target: {fileID: 8765133266173128291, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
       propertyPath: 'SpellPrefabs.Array.data[2]'
       value: 
@@ -6711,10 +6673,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 3270381105062943462, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
-      insertIndex: 9
-      addedObject: {fileID: 465805722}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
 --- !u!1001 &5053663809585496340
 PrefabInstance:

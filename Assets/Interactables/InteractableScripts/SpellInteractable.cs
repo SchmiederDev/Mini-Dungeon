@@ -7,13 +7,13 @@ public class SpellInteractable : Interactable
 
     protected override void Interact(GameObject triggeringObject)
     {
-        SpellArchetype incomingSpell = triggeringObject.GetComponent<SpellObject>().Spell;
-        if (incomingSpell != null) 
+        SpellObject spellObject = triggeringObject.GetComponent<SpellObject>();
+        if (spellObject != null && spellObject.Spell != null) 
         {
-            if (incomingSpell.SourceType == sourceType) 
-            {
-                SpellActionTriggered(triggeringObject, incomingSpell);
-            }
+                if (spellObject.Spell.SourceType == sourceType)
+                {
+                    SpellActionTriggered(triggeringObject, spellObject.Spell);
+                }
         }
     }
 

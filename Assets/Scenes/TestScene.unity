@@ -93,7 +93,7 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 20201, guid: 0000000000000000f000000000000000, type: 0}
+  m_LightingDataAsset: {fileID: 112000000, guid: cdde0ea5ee3ae5f43bed8e8194d46ee8, type: 2}
   m_LightingSettings: {fileID: 0}
 --- !u!196 &4
 NavMeshSettings:
@@ -1849,9 +1849,10 @@ GameObject:
   - component: {fileID: 805262202}
   - component: {fileID: 805262201}
   - component: {fileID: 805262205}
+  - component: {fileID: 805262206}
   m_Layer: 8
   m_Name: SpellTarget
-  m_TagString: MovableObject
+  m_TagString: SpellTarget
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1972,6 +1973,18 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &805262206
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 805262200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad0ac200653c9fa4aabeb0c266b63790, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -3008,7 +3021,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Version: 3
   m_UsePipelineSettings: 1
-  m_AdditionalLightsShadowResolutionTier: 2
+  m_AdditionalLightsShadowResolutionTier: 0
   m_LightLayerMask: 1
   m_RenderingLayers: 1
   m_CustomShadowLayers: 0
@@ -3592,7 +3605,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Version: 3
   m_UsePipelineSettings: 1
-  m_AdditionalLightsShadowResolutionTier: 2
+  m_AdditionalLightsShadowResolutionTier: 0
   m_LightLayerMask: 1
   m_RenderingLayers: 1
   m_CustomShadowLayers: 0
@@ -6653,7 +6666,7 @@ PrefabInstance:
     - target: {fileID: 4836239894393387841, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
       propertyPath: testSpell
       value: 
-      objectReference: {fileID: 11400000, guid: 9c906fb1eb68a234688bb9df4ca749b3, type: 2}
+      objectReference: {fileID: 11400000, guid: 923d1803ed3e03c46be1d0c55fc4db33, type: 2}
     - target: {fileID: 5768552806816887741, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
       propertyPath: m_Name
       value: GamePersistent
@@ -6662,10 +6675,6 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 8765133266173128291, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
-      propertyPath: 'SpellPrefabs.Array.data[2]'
-      value: 
-      objectReference: {fileID: 652724817054186965, guid: 14590cfb869b0f34c946e841c2077afa, type: 3}
     - target: {fileID: 9178332959725361482, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
       propertyPath: currentLevelData
       value: 

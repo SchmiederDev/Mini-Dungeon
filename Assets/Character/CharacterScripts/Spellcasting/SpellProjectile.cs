@@ -13,12 +13,12 @@ public class SpellProjectile : MonoBehaviour
 
     private bool wasInitialized = false;
 
-    private int damage;
+    private SpellArchetype sourceSpell;
 
-    public void InitProjectile(Transform target, Transform source, Transform character, int damage)
+    public void InitProjectile(Transform target, Transform source, Transform character, SpellArchetype spell)
     {
         this.target = target;
-        this.damage = damage;
+        this.sourceSpell = spell;
         
         projectileCollider = GetComponent<Collider>();
         if (!projectileCollider.isTrigger) 
@@ -45,26 +45,15 @@ public class SpellProjectile : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         if (!other.gameObject.CompareTag("Player"))
-        {
-            if (other.gameObject.CompareTag("Enemy"))
-            {
-                EnemyStats enemyStats = other.gameObject.GetComponent<EnemyStats>();
-                enemyStats.TakeDamage(damage);
-            }
+        {           
             
-            if (other.gameObject.CompareTag("SpellTarget"))
+            if (other.gameObject.CompareTag("SpellTarget") || other.gameObject.CompareTag("Enemy"))
             {
-                SpellTriggeredMechanism mechanism = target.GetComponent<SpellTriggeredMechanism>();
-                if (mechanism != null)
+                SpellTarget spellTarget = other.gameObject.GetComponent<SpellTarget>();
+                if (spellTarget != null) 
                 {
-                    mechanism.ActivateMechanism();
+                    spellTarget.TriggerSpellAction(sourceSpell);
                 }
-
-                //SpellDestructible destructible = target.GetComponent<SpellDestructible>();
-                //if (destructible != null)
-                //{
-                //    destructible.TakeDamage(damage, Spell.Duration);
-                //}
             }
 
             Destroy(gameObject);

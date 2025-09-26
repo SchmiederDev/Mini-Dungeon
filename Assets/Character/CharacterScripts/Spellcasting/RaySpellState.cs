@@ -36,43 +36,48 @@ public class RaySpellState : SpellBaseState
         if (base.Cast()) 
         {
             DrawRay();
-            DetermineAndDamageEnemyTarget();
-            DetermineAndActUponSpellTarget();
+            if (!OnEnemyTarget())
+            {
+                OnSpellTarget();
+            }
+            
             return true;
         }
 
         return false;
     }
 
-    private void DetermineAndDamageEnemyTarget()
+    private bool OnEnemyTarget()
     {
         if (SpellTarget.CompareTag("Enemy"))
         {
-            EnemyStats enemyStats = SpellTarget.GetComponent<EnemyStats>();
             if (targetCanTakeDamage)
             {
-                enemyStats.TakeDamage(Spell.EffectValue);
                 targetCanTakeDamage = false;
+                TriggerActionOnTarget();
                 StartCoroutine(WaitDamageDelay());
             }
+
+            return true;
         }
+
+        return false;
     }
 
-    private void DetermineAndActUponSpellTarget()
+    private void OnSpellTarget()
     {
         if (SpellTarget.CompareTag("SpellTarget"))
         {
-            SpellTriggeredMechanism mechanism = SpellTarget.GetComponent<SpellTriggeredMechanism>();
-            if (mechanism != null) 
-            {
-                mechanism.ActivateMechanism();
-            }
+            TriggerActionOnTarget();
+        }
+    }
 
-            SpellDestructible destructible = SpellTarget.GetComponent<SpellDestructible>();
-            if (destructible != null)
-            {
-                destructible.TakeDamage(Spell.EffectValue, Spell.Duration);
-            }
+    private void TriggerActionOnTarget()
+    {
+        SpellTarget target = SpellTarget.gameObject.GetComponent<SpellTarget>();
+        if (target != null)
+        {
+            target.TriggerSpellAction(Spell);
         }
     }
 

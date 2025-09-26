@@ -66,6 +66,7 @@ GameObject:
   - component: {fileID: 3859311950334690235}
   - component: {fileID: 6226878371381207092}
   - component: {fileID: 7224332259279744897}
+  - component: {fileID: 8550216561223449130}
   m_Layer: 8
   m_Name: Slime
   m_TagString: Enemy
@@ -308,6 +309,19 @@ MonoBehaviour:
   deathAnimationName: Die
   deathAnimationClip: {fileID: 7400000, guid: 35bb20ecf5de4fdd8dcd8e28e4053f3d, type: 3}
   parentAI: {fileID: 3982694659888912724}
+--- !u!114 &8550216561223449130
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5153972491930450606}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5cb5e68b22114d499a59dd0bc3bca1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  stats: {fileID: 7193653774189492108}
 --- !u!1 &5388300301444947349
 GameObject:
   m_ObjectHideFlags: 0

@@ -2,7 +2,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 
-public class SpellDestructible : SpellInteractable
+public class SpellDestructible : SpellTarget
 {
     [SerializeField]
     private uint maximumHealthPoints;
@@ -22,24 +22,24 @@ public class SpellDestructible : SpellInteractable
         currentHealthPoints = (int)maximumHealthPoints;
     }
 
-    protected override void SpellActionTriggered(GameObject triggeringObject, SpellArchetype incomingSpell)
+    protected override void OnSpellTrigger()
     {
-        base.SpellActionTriggered(triggeringObject, incomingSpell);
-
-        if (canTakeDamage && incomingSpell.IsAttackSpell) 
+        base.OnSpellTrigger();
+        if (triggeringSpell.IsAttackSpell)
         {
-            SufferDamage(incomingSpell.EffectValue, incomingSpell.CastInterval);
+            TakeDamage(triggeringSpell.EffectValue, triggeringSpell.CastInterval);
         }
     }
 
-    public void TakeDamage(int damage, float attackInertval)
+    public virtual void TakeDamage(int damage, float interval)
     {
         if (canTakeDamage)
         {
-            SufferDamage(damage, attackInertval);
+            SufferDamage(damage, interval);
         }
     }
-    private void SufferDamage(int damage, float attackInterval)
+
+    protected void SufferDamage(int damage, float interval)
     {
         int newHealthPoints = currentHealthPoints - damage;
         if (newHealthPoints > 0)
@@ -48,7 +48,7 @@ public class SpellDestructible : SpellInteractable
             Debug.Log("Spell Target " + gameObject.name + " suffered damage, HP: " + currentHealthPoints);
             canTakeDamage = false;
             OnAttack?.Invoke();
-            StartCoroutine(WaitAttackInterval(attackInterval));
+            StartCoroutine(WaitAttackInterval(interval));
         }
 
         else 

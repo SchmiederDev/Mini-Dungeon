@@ -18,9 +18,9 @@ MonoBehaviour:
   spellLevel: 0
   school: 30
   isPassiveEffect: 1
-  isAttackSpell: 0
+  isAttackSpell: 1
   unlockedOnGameStart: 1
-  effectValue: 0
+  effectValue: 10
   sourceCost: 10
   duration: 10
   castInterval: 1

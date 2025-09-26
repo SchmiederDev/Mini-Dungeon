@@ -6,6 +6,8 @@ public class SpellStaff : MonoBehaviour
     [SerializeField, Range(0, 100)]
     private int staffDamage = 1;
 
+    private int currentDamage;
+
     [SerializeField]
     private Player player;
 
@@ -30,6 +32,7 @@ public class SpellStaff : MonoBehaviour
         }
 
         spellObject = GetComponent<SpellObject>();
+        currentDamage = staffDamage;
     }
 
     public void ActivateSpellOnStaff(SpellArchetype archetype)
@@ -39,6 +42,7 @@ public class SpellStaff : MonoBehaviour
             IsSpellActiveOnStaff = true;
             activeSpell = archetype;
             spellObject.SetActiveSpell(activeSpell);
+            currentDamage = staffDamage + activeSpell.EffectValue;
 
             GameObject prefab = spellDB.FindPrefab(activeSpell.SpellName);
             if (prefab != null) 
@@ -55,27 +59,43 @@ public class SpellStaff : MonoBehaviour
         yield return new WaitForSecondsRealtime(activeSpell.Duration);
         IsSpellActiveOnStaff = false;
         activeSpell = null;
+        currentDamage = staffDamage;
         spellObject.ResetSpell();
         Destroy(instance);
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Enemy"))
+        if (other.gameObject.CompareTag("Enemy"))
         {
             EnemyStats enemyStats = other.gameObject.GetComponent<EnemyStats>();
             if (enemyStats != null && player.CurrentState == CharacterState.Attack)
             {
-                enemyStats.TakeDamage(staffDamage);
+                enemyStats.TakeDamage(currentDamage);
+                return;
             }
         }
 
-        if (other.gameObject.CompareTag("SpellTarget"))
+        if (other.gameObject.CompareTag("SpellTarget") && player.CurrentState == CharacterState.Attack)
         {
-            SpellTriggeredMechanism mechanism = other.gameObject.GetComponent<SpellTriggeredMechanism>();
-            if (mechanism != null && player.CurrentState == CharacterState.Attack)
+            SpellTarget target = other.gameObject.GetComponent<SpellTarget>();
+            if (target != null) 
             {
-                mechanism.ActivateMechanism();
+                if (target is SpellDestructible) 
+                {
+                    if (target is SourceTypeDestructible && IsSpellActiveOnStaff)
+                    {
+                        (target as SourceTypeDestructible).TakeDamage(currentDamage, 1f, activeSpell.SourceType);
+                        return;
+                    }
+
+                    (target as SpellDestructible).TakeDamage(currentDamage, 1f);
+                }
+
+                else 
+                {
+                    target.TriggerSpellAction(activeSpell);
+                }
             }
         }
 

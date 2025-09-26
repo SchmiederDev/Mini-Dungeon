@@ -3708,9 +3708,29 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1694645183345288857, guid: b2a9c125a714269468ca70a3ead04bdf, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3976693882488055188, guid: b2a9c125a714269468ca70a3ead04bdf, type: 3}
+      propertyPath: duration
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3976693882488055188, guid: b2a9c125a714269468ca70a3ead04bdf, type: 3}
+      propertyPath: spellDuration
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3976693882488055188, guid: b2a9c125a714269468ca70a3ead04bdf, type: 3}
+      propertyPath: activeForDuration
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5284483453297314975, guid: b2a9c125a714269468ca70a3ead04bdf, type: 3}
       propertyPath: m_Name
       value: CaveTorch
+      objectReference: {fileID: 0}
+    - target: {fileID: 5284483453297314975, guid: b2a9c125a714269468ca70a3ead04bdf, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 9214511981697560354, guid: b2a9c125a714269468ca70a3ead04bdf, type: 3}
       propertyPath: m_LocalPosition.x

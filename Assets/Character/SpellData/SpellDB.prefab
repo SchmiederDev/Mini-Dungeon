@@ -46,7 +46,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   archetypes:
   - {fileID: 11400000, guid: 923d1803ed3e03c46be1d0c55fc4db33, type: 2}
-  - {fileID: 11400000, guid: 33e0513df21f0484887616198659724a, type: 2}
+  - {fileID: 11400000, guid: dfce0ef36d9cb00419c16b374f9172d9, type: 2}
   - {fileID: 11400000, guid: 84d5d48c78350ce4c8ffa0320fbbb92e, type: 2}
   - {fileID: 11400000, guid: bea8026e93789324bae53e37cb3b6224, type: 2}
   - {fileID: 11400000, guid: fd7978bc3867f0641a62be1d7698f0e1, type: 2}
@@ -58,4 +58,5 @@ MonoBehaviour:
   SpellPrefabs:
   - {fileID: 5374521449470060677, guid: 4bb53fb4467145a45b7a7da76a041d1a, type: 3}
   - {fileID: 6364110826756185859, guid: 4ce605f629e0a9e4095f260262d00c90, type: 3}
+  - {fileID: 652724817054186965, guid: 14590cfb869b0f34c946e841c2077afa, type: 3}
   - {fileID: 6364110826756185859, guid: f8ab7f7a4ce2ee34eb61ab1240ae3700, type: 3}

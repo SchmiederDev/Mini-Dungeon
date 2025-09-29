@@ -49,6 +49,7 @@ public class Inventory
             {
                 items.Add(data);
                 ItemAdded?.Invoke(data);
+                PrintItems();
                 return true;
             }
             else
@@ -80,4 +81,11 @@ public class Inventory
         }
     }
 
+    private void PrintItems()
+    {
+        foreach (ItemData item in items) 
+        {
+            Debug.Log(item.ItemName);
+        }
+    }
 }

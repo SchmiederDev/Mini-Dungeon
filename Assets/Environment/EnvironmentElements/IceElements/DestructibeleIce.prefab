@@ -13,9 +13,9 @@ GameObject:
   - component: {fileID: 761558444707362608}
   - component: {fileID: 5009664437476235651}
   - component: {fileID: 5750819615498154040}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: DestructibeleIce
-  m_TagString: Untagged
+  m_TagString: SpellTarget
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

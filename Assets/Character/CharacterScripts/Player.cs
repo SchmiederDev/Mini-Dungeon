@@ -240,7 +240,7 @@ public class Player : MonoBehaviour
         // refine rotation later
         transform.LookAt(hitTarget.point);
 
-        if (characterValues.CurrentSourcePoints > 0)
+        if (characterValues.CurrentSourcePoints > 0 && !spellHandler.CurrentSpell.Archetype.IsPassiveEffect)
         {
             CurrentState = CharacterState.Cast;
             spellHandler.CastSpell(hitTarget.collider.gameObject);

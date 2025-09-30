@@ -201,7 +201,7 @@ MonoBehaviour:
   maximumHealth: 10
   patrolSpeed: 5
   chasingSpeed: 5
-  chasingRange: 20
+  chasingRange: 17.5
   attackRate: 3
   attackRange: 2
   damage: 1

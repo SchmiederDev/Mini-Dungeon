@@ -20,7 +20,7 @@ MonoBehaviour:
   isPassiveEffect: 0
   isAttackSpell: 1
   unlockedOnGameStart: 1
-  effectValue: 5
+  effectValue: 10
   sourceCost: 3
   duration: 0.5
   castInterval: 1

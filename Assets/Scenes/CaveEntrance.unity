@@ -7869,7 +7869,7 @@ PrefabInstance:
     - target: {fileID: 4836239894393387841, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
       propertyPath: testSpell
       value: 
-      objectReference: {fileID: 11400000, guid: 9c906fb1eb68a234688bb9df4ca749b3, type: 2}
+      objectReference: {fileID: 11400000, guid: bea8026e93789324bae53e37cb3b6224, type: 2}
     - target: {fileID: 5768552806816887741, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
       propertyPath: m_Name
       value: GamePersistent

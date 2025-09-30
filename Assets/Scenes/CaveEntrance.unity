@@ -20,7 +20,7 @@ RenderSettings:
   m_FogDensity: 0.01
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
-  m_AmbientSkyColor: {r: 0, g: 0, b: 0, a: 1}
+  m_AmbientSkyColor: {r: 0.4716981, g: 0.4716981, b: 0.4716981, a: 1}
   m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
   m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
   m_AmbientIntensity: 1
@@ -7048,14 +7048,6 @@ PrefabInstance:
     - target: {fileID: 7458314007403235155, guid: 4e18e927cd056224eaca32e85cc40ab2, type: 3}
       propertyPath: m_Name
       value: DestructibeleIce
-      objectReference: {fileID: 0}
-    - target: {fileID: 7458314007403235155, guid: 4e18e927cd056224eaca32e85cc40ab2, type: 3}
-      propertyPath: m_Layer
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 7458314007403235155, guid: 4e18e927cd056224eaca32e85cc40ab2, type: 3}
-      propertyPath: m_TagString
-      value: SpellTarget
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

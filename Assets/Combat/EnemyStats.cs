@@ -57,7 +57,6 @@ public class EnemyStats : MonoBehaviour
         else
         {
             currentHealth = 0;
-            Debug.Log("Enemy is dying");
             OnEnemyDying?.Invoke();
         }
     }

@@ -16,6 +16,6 @@ public class SourceTypeTriggeredObject : SpellTarget
 
     protected virtual void OnSourceTrigger()
     {
-        Debug.Log("Source type invoke");
+
     }
 }

@@ -11,11 +11,6 @@ public class SourceTypeDestructible : SpellDestructible
         {
             SufferDamage(damage, interval);
         }
-
-        else 
-        {
-            Debug.Log("Attack doesnt match source type");
-        }
     }
 
     public void TakeDamage(int damage, float interval, SourceType sourceType)

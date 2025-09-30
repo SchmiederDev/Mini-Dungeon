@@ -27,7 +27,6 @@ public class SpellBaseState : MonoBehaviour, ISpellState
 
     public virtual bool Cast()
     {
-        //Debug.Log("Casting spell: " +  Spell.SpellName);
         if (characterValues.SpendSourcePoints(Spell.SourceCost))
         {
             return true;

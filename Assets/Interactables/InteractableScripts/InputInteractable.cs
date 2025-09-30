@@ -31,7 +31,7 @@ public class InputInteractable : MonoBehaviour
 
     protected virtual void Interact()
     {
-        Debug.Log($"Player interacted with: {gameObject.name}");
+        //Debug.Log($"Player interacted with: {gameObject.name}");
     }
 
     private void OnDisable()

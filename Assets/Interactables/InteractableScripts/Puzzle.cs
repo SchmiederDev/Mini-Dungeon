@@ -67,13 +67,13 @@ public class Puzzle : MonoBehaviour
 
     protected virtual void SolvePuzzle()
     {
-        Debug.Log($"Puzzle {puzzleName} solved");
+        //Debug.Log($"Puzzle {puzzleName} solved");
         PuzzleSolved = true;
     }
 
     protected virtual void ResetPuzzle()
     {
-        Debug.Log($"Puzzle {puzzleName} reset");
+        //Debug.Log($"Puzzle {puzzleName} reset");
         foreach (PuzzlePiece piece in piecesAdded)
         {
             piece.ResetPiece();

@@ -45,7 +45,7 @@ public class SpellDestructible : SpellTarget
         if (newHealthPoints > 0)
         {
             currentHealthPoints = newHealthPoints;
-            Debug.Log("Spell Target " + gameObject.name + " suffered damage, HP: " + currentHealthPoints);
+            //Debug.Log("Spell Target " + gameObject.name + " suffered damage, HP: " + currentHealthPoints);
             canTakeDamage = false;
             OnAttack?.Invoke();
             StartCoroutine(WaitAttackInterval(interval));

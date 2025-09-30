@@ -49,7 +49,7 @@ public class Inventory
             {
                 items.Add(data);
                 ItemAdded?.Invoke(data);
-                PrintItems();
+                //PrintItems();
                 return true;
             }
             else

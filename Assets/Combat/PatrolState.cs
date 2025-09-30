@@ -23,7 +23,7 @@ public class PatrolState : BaseState, IState
     [SerializeField]
     private float maxWaitingTime;
 
-    [SerializeField]
+    [SerializeField, Range(0f, 1f)]
     private float switchDirectionProbability;
 
     private int currentWaypointIndex;

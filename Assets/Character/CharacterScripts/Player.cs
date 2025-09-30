@@ -226,6 +226,7 @@ public class Player : MonoBehaviour
         if (Physics.Raycast(ray, out hit, 100f, spellTargetLayer))
         {
             OnHitSpellTarget(hit);
+            return;
         }
 
         if (Physics.Raycast(ray, out hit, 100f, groundLayer))

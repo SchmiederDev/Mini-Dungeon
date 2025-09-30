@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -15,6 +16,9 @@ public class SpellTriggeredMechanism : SourceTypeTriggeredObject
     [SerializeField]
     private float duration;
 
+    public Action OnActivation;
+    public Action OnDeactivation;
+
     protected override void OnSourceTrigger()
     {
         base.OnSourceTrigger();
@@ -27,6 +31,7 @@ public class SpellTriggeredMechanism : SourceTypeTriggeredObject
         if (!mechanism.activeSelf)
         {
             mechanism.SetActive(true);
+            OnActivation?.Invoke();
             if (activeForDuration) 
             {
                 StartCoroutine(WaitDuration());
@@ -40,6 +45,7 @@ public class SpellTriggeredMechanism : SourceTypeTriggeredObject
         if (mechanism.activeSelf) 
         {
             mechanism.SetActive(false);
+            OnDeactivation?.Invoke();
         }
     }
 

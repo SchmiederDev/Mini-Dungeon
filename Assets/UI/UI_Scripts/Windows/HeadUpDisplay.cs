@@ -1,4 +1,5 @@
 using UnityEngine;
+using TMPro;
 
 public class HeadUpDisplay : BaseWindow
 {
@@ -8,6 +9,10 @@ public class HeadUpDisplay : BaseWindow
     private PlayerSourceBar sourceBar;
     [SerializeField]
     private SelectedSpells selectedSpells;
+    [SerializeField]
+    private RectTransform keyDisplay;
+    [SerializeField]
+    private TMP_Text keyNumberDisplay;
 
     public override void Hide()
     {
@@ -15,6 +20,7 @@ public class HeadUpDisplay : BaseWindow
         healthBar.gameObject.SetActive(false);
         sourceBar.gameObject.SetActive(false);
         selectedSpells.gameObject.SetActive(false);
+        keyDisplay.gameObject.SetActive(false);
     }
 
     public override void Show()
@@ -22,6 +28,12 @@ public class HeadUpDisplay : BaseWindow
         base.Show();
         healthBar.gameObject.SetActive(true);
         sourceBar.gameObject.SetActive(true);
-        selectedSpells.gameObject.SetActive(true);        
+        selectedSpells.gameObject.SetActive(true);     
+        keyDisplay.gameObject.SetActive(true);
+    }
+
+    public void UpdateKeyNumberText(int keyNumber)
+    {
+        keyNumberDisplay.text = keyNumber.ToString();
     }
 }

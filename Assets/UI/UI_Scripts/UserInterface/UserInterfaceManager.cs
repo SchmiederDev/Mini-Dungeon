@@ -9,7 +9,8 @@ public class UserInterfaceManager : MonoBehaviour
     private UI_Input uiInput;
 
     [SerializeField]
-    private HeadUpDisplay HUD;
+    private HeadUpDisplay hud;
+    public HeadUpDisplay HUD => hud;
 
     [SerializeField]
     private SpellWindow spellWindow;
@@ -29,6 +30,10 @@ public class UserInterfaceManager : MonoBehaviour
     private void Start()
     {
         DisableWindowsOnStart();
+        if (Inventory.Instance != null) 
+        {
+            hud.UpdateKeyNumberText(Inventory.Instance.KeyNumber);
+        }  
         DisplayHUD();
         LevelManager.OnLevelLoading += DisplayLoadingScreen;        
         LevelManager.OnLevelLoaded += CloseAllWindows;
@@ -56,9 +61,9 @@ public class UserInterfaceManager : MonoBehaviour
             uiInput = GetComponent<UI_Input>();
         }
 
-        if (HUD == null)
+        if (hud == null)
         {
-            HUD = GetComponentInChildren<HeadUpDisplay>();
+            hud = GetComponentInChildren<HeadUpDisplay>();
         }
 
         if (spellWindow == null)
@@ -136,12 +141,12 @@ public class UserInterfaceManager : MonoBehaviour
 
     public void HideHUD()
     {
-        HUD?.Hide();
+        hud?.Hide();
     }
 
     public void DisplayHUD()
     {
-        HUD?.Show();
+        hud?.Show();
     }
 
     public void CloseAllWindows()

@@ -27,6 +27,9 @@ public class Inventory
 
     private List<ItemData> items = new List<ItemData>();
 
+    private int keyNumber = 0;
+    public int KeyNumber { get { return keyNumber; } }
+
     private Inventory() { }
 
     public void Initialize()
@@ -37,7 +40,6 @@ public class Inventory
         }
 
         ItemInteractable.ItemCollected += OnItemCollected;
-
         isInitialized = true;
     }
 
@@ -86,6 +88,28 @@ public class Inventory
         foreach (ItemData item in items) 
         {
             Debug.Log(item.ItemName);
+        }
+    }
+
+    public void AddKey()
+    {
+        keyNumber++;
+        UserInterfaceManager.Instance.HUD.UpdateKeyNumberText(keyNumber);
+    }
+
+    public bool RemoveKey() 
+    {
+        keyNumber--;
+        if (keyNumber >= 0)
+        {
+            UserInterfaceManager.Instance.HUD.UpdateKeyNumberText(keyNumber);
+            return true;
+        }
+
+        else 
+        {
+            keyNumber = 0;
+            return false;
         }
     }
 }

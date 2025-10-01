@@ -208,7 +208,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   uiInput: {fileID: 7379543719377694567}
-  HUD: {fileID: 5723141681648866356}
+  hud: {fileID: 5723141681648866356}
   spellWindow: {fileID: 6618700333232163974}
   dialogueWindow: {fileID: 1876466054360282375}
   loadingScreen: {fileID: 852620324469549395}

@@ -7,28 +7,32 @@ public class SimpleSpellTriggeredPuzzle : MonoBehaviour
 
     [SerializeField]
     private bool subscribeToActivation;
+    public bool SubscribeToActivation => subscribeToActivation;
 
     [SerializeField]
     private bool subscribeToDeactivation;
+    public bool SubscribeToDeactivation => subscribeToDeactivation;
 
     private int activePieces = 0;
 
     [SerializeField]
     private bool resetOnOneInactive;
 
+    private bool puzzleSolved = false;
 
-    void Awake()
+
+    protected virtual void Awake()
     {
         if (mechanisms != null && mechanisms.Length > 0) 
         {
             if (subscribeToActivation)
             {
-                SubscribeToActivation();
+                RegisterActivation();
             }
 
             if (subscribeToDeactivation)
             {
-                SubscribeToDeactivation();
+                RegisterDeactivation();
             }
         }
 
@@ -39,7 +43,7 @@ public class SimpleSpellTriggeredPuzzle : MonoBehaviour
     }
 
 
-    private void SubscribeToActivation()
+    private void RegisterActivation()
     {
         for (int i = 0; i < mechanisms.Length; i++) 
         {
@@ -47,7 +51,7 @@ public class SimpleSpellTriggeredPuzzle : MonoBehaviour
         }
     }
 
-    private void SubscribeToDeactivation()
+    private void RegisterDeactivation()
     {
         for (int i = 0; i < mechanisms.Length; i++)
         {
@@ -55,7 +59,7 @@ public class SimpleSpellTriggeredPuzzle : MonoBehaviour
         }
     }
 
-    private void UnsubscribeToActivation()
+    private void UnregisterActivation()
     {
         for (int i = 0; i < mechanisms.Length; i++)
         {
@@ -64,7 +68,7 @@ public class SimpleSpellTriggeredPuzzle : MonoBehaviour
 
     }
 
-    private void UnsubscribeToDeactivation()
+    private void UnregisterDeactivation()
     {
         for (int i = 0; i < mechanisms.Length; i++)
         {
@@ -89,6 +93,7 @@ public class SimpleSpellTriggeredPuzzle : MonoBehaviour
     protected virtual void SolvePuzzle()
     {
         Debug.Log("Puzzle Solved");
+        puzzleSolved = true;
     }
 
     private void RemovePiece()
@@ -115,19 +120,23 @@ public class SimpleSpellTriggeredPuzzle : MonoBehaviour
 
     protected virtual void ResetPuzzle() 
     {
-        Debug.Log("Puzzle reset");
+        if (puzzleSolved) 
+        {
+            Debug.Log("Puzzle reset");
+            puzzleSolved = false;
+        }
     }
 
     private void OnDisable()
     {
         if (subscribeToActivation)
         {
-            UnsubscribeToActivation();
+            UnregisterActivation();
         }
 
         if (subscribeToDeactivation)
         {
-            UnsubscribeToDeactivation();
+            UnregisterDeactivation();
         }
     }
 }

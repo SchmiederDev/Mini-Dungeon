@@ -7737,13 +7737,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerTransform: {fileID: 0}
-  interactionRadius: 1.5
+  interactionRadius: 2.5
   mechanisms:
   - {fileID: 814081667}
   - {fileID: 640573684}
   lockOnAwake: 1
-  requireKey: 0
-  waitToUnlock: 0
+  requireKey: 1
+  waitToUnlock: 1
 --- !u!1 &1562363534
 GameObject:
   m_ObjectHideFlags: 0

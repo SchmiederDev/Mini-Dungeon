@@ -99,17 +99,19 @@ public class Inventory
 
     public bool RemoveKey() 
     {
-        keyNumber--;
-        if (keyNumber >= 0)
+        Debug.Log($"Keynumber: {keyNumber}");
+        // Cumbersome version because of racing condition with input interaction scripts
+        // Called a second time before below zero checked when writing keynumber-- IF keynumber <= 0...
+        int newKeyNumber = keyNumber - 1;
+        
+        if (newKeyNumber >= 0)
         {
+            keyNumber = newKeyNumber;
+            Debug.Log($"Keynumber: {keyNumber}");
             UserInterfaceManager.Instance.HUD.UpdateKeyNumberText(keyNumber);
             return true;
         }
 
-        else 
-        {
-            keyNumber = 0;
-            return false;
-        }
+        return false;
     }
 }

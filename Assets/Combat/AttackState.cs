@@ -28,6 +28,7 @@ public class AttackState : BaseState, IState
     public void UpdateState()
     {
         transform.LookAt(player.gameObject.transform);
+        player.EngagePlayer(transform);
         if (canAttack && charValues.PlayerIsAlive && player.CurrentState != CharacterState.Attack) 
         {
             animator.Play(attackAnimationName);

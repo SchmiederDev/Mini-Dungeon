@@ -367,4 +367,9 @@ public class Player : MonoBehaviour
     {
         UnRegisterPlayerEvents();
     }
+
+    public void EngagePlayer(Transform enemyTransform)
+    {
+        transform.LookAt(enemyTransform);
+    }
 }

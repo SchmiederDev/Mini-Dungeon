@@ -10,10 +10,25 @@ public class SourceFountain : InputInteractable
     [SerializeField]
     private int chargeLoad = 25;
 
+    [SerializeField]
+    private float maxHeight = 1f;
+
+    [SerializeField]
+    private float minHeight = 0f;
+
+    private float stepHeight;
+
+    private float currentHeight;
+
+    [SerializeField]
+    private Transform wellFill;
+
     protected override void Awake()
     {
         base.Awake();
         character = playerTransform.gameObject.GetComponent<CharacterValues>();
+        stepHeight = maxHeight/ charges;
+        currentHeight = maxHeight;
     }
 
     protected override void Interact()
@@ -23,6 +38,8 @@ public class SourceFountain : InputInteractable
         {
             charges--;
             character.AddSourcePoints(chargeLoad);
+            currentHeight = charges * stepHeight;
+            wellFill.localPosition = new Vector3(wellFill.localPosition.x, currentHeight, wellFill.localPosition.z);
         }
     }
 

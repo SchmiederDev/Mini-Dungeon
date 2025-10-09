@@ -102,7 +102,7 @@ NavMeshAgent:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1102660333674189716}
   m_Enabled: 1
-  m_AgentTypeID: -1372625422
+  m_AgentTypeID: -334000983
   m_Radius: 0.5
   m_Speed: 3.5
   m_Acceleration: 8
@@ -131,7 +131,7 @@ MonoBehaviour:
   maximumHealth: 20
   patrolSpeed: 1.5
   chasingSpeed: 2.5
-  chasingRange: 15
+  chasingRange: 10
   attackRate: 3
   attackRange: 2
   damage: 1

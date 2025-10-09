@@ -3,7 +3,7 @@ using UnityEngine;
 public class InputInteractable : MonoBehaviour
 {
     [SerializeField]
-    private Transform playerTransform;
+    protected Transform playerTransform;
 
     [SerializeField]
     private float interactionRadius = 1.5f;

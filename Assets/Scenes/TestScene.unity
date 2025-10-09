@@ -7048,10 +7048,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: BlueCrab
       objectReference: {fileID: 0}
-    - target: {fileID: 2860019579028014709, guid: 27d6b140fd91702458428ee28497526f, type: 3}
-      propertyPath: attackRate
-      value: 3
-      objectReference: {fileID: 0}
     - target: {fileID: 4644813415069611385, guid: 27d6b140fd91702458428ee28497526f, type: 3}
       propertyPath: player
       value: 

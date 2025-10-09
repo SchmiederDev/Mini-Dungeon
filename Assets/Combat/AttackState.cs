@@ -4,6 +4,7 @@ using UnityEngine;
 public class AttackState : BaseState, IState
 {
     private CharacterValues charValues;
+    private Player player;
 
     private bool canAttack = true;
 
@@ -19,12 +20,14 @@ public class AttackState : BaseState, IState
     {
         isFirstAttack = true;
         agent.speed = stats.PatrolSpeed;
-        charValues = GameObject.FindWithTag("Player").GetComponent<CharacterValues>();
+        GameObject player = GameObject.FindWithTag("Player");
+        charValues = player.GetComponent<CharacterValues>();
+        this.player = player.GetComponent<Player>();
     }
 
     public void UpdateState()
     {
-        if (canAttack && charValues.PlayerIsAlive) 
+        if (canAttack && charValues.PlayerIsAlive && player.CurrentState != CharacterState.Attack) 
         {
             animator.Play(attackAnimationName);
             canAttack = false;

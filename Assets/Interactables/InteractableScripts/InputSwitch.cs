@@ -21,11 +21,13 @@ public class InputSwitch : InputInteractable
         if (!triggeredMechanism.IsActive) 
         {
             triggeredMechanism.Activate();
+            Debug.Log("Activating " + triggeredMechanism.gameObject.name);
         }
 
         else
         {
             triggeredMechanism.Deactivate();
+            Debug.Log("Dectivating " + triggeredMechanism.gameObject.name);
         }
     }
 }

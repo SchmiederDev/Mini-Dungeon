@@ -13,9 +13,6 @@ public class SourceFountain : InputInteractable
     [SerializeField]
     private float maxHeight = 1f;
 
-    [SerializeField]
-    private float minHeight = 0f;
-
     private float stepHeight;
 
     private float currentHeight;

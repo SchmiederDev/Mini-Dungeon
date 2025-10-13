@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[CreateAssetMenu(fileName = "New Quest Item Data", menuName = "Game Data/QuestItemData")]
 public class QuestItemData : ItemData
 {
     [SerializeField]

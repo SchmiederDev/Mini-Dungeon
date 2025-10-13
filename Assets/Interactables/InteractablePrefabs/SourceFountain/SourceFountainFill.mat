@@ -125,9 +125,9 @@ Material:
     - _QueueOffset: 0
     - _ReceiveShadows: 1
     - _RefractionNoiseScale: 3
-    - _RefractionScale: 0.9
+    - _RefractionScale: 0.5
     - _RefractionSpeed: 0.05
-    - _RefractionStrength: 1.17
+    - _RefractionStrength: 1.2
     - _Smoothness: 0.5
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1

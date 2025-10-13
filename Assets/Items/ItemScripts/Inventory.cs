@@ -40,6 +40,7 @@ public class Inventory
         }
 
         ItemInteractable.ItemCollected += OnItemCollected;
+        InputItemInteractable.ItemCollected += OnItemCollected;
         isInitialized = true;
     }
 

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 [RequireComponent(typeof(SphereCollider))]
@@ -11,6 +12,9 @@ public class InputInteractable : MonoBehaviour
 
     [SerializeField]
     private Color debugColor = Color.green;
+
+    public static Action OnPlayerEnteredInteractableTrigger;
+    public static Action OnPlayerExitInteractableTrigger;
 
     protected virtual void Awake()
     {
@@ -43,6 +47,26 @@ public class InputInteractable : MonoBehaviour
     protected virtual void Interact()
     {
         //Debug.Log($"Player interacted with: {gameObject.name}");
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (!other.gameObject.CompareTag("Player"))
+        {
+            return;
+        }
+
+        OnPlayerEnteredInteractableTrigger?.Invoke();
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (!other.gameObject.CompareTag("Player"))
+        {
+            return;
+        }
+
+        OnPlayerExitInteractableTrigger?.Invoke();
     }
 
     private void OnDrawGizmos()

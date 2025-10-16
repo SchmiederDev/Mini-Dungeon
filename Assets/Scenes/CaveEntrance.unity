@@ -8606,6 +8606,7 @@ GameObject:
   - component: {fileID: 448792886}
   - component: {fileID: 448792885}
   - component: {fileID: 448792887}
+  - component: {fileID: 448792888}
   m_Layer: 0
   m_Name: InscriptionRelief (1)
   m_TagString: Untagged
@@ -8695,7 +8696,29 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerTransform: {fileID: 0}
   interactionRadius: 3
+  debugColor: {r: 0, g: 1, b: 0, a: 1}
   spellArchetype: {fileID: 11400000, guid: bea8026e93789324bae53e37cb3b6224, type: 2}
+--- !u!135 &448792888
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 448792883}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 3
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &472089707
 GameObject:
   m_ObjectHideFlags: 0
@@ -18431,6 +18454,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6285209290496832306, guid: 3d2bee1c074040e08f51084c46c591cb, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1946419115}
+    - targetCorrespondingSourceObject: {fileID: 6285209290496832306, guid: 3d2bee1c074040e08f51084c46c591cb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1946419116}
   m_SourcePrefab: {fileID: 100100000, guid: 3d2bee1c074040e08f51084c46c591cb, type: 3}
 --- !u!1001 &1370482485
 PrefabInstance:
@@ -21209,6 +21235,7 @@ GameObject:
   - component: {fileID: 1556926909}
   - component: {fileID: 1556926910}
   - component: {fileID: 1556926911}
+  - component: {fileID: 1556926912}
   m_Layer: 0
   m_Name: Gate
   m_TagString: Untagged
@@ -21248,6 +21275,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerTransform: {fileID: 0}
   interactionRadius: 2.5
+  debugColor: {r: 0, g: 1, b: 0, a: 1}
   triggeredMechanism: {fileID: 814081667}
 --- !u!114 &1556926910
 MonoBehaviour:
@@ -21263,6 +21291,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerTransform: {fileID: 0}
   interactionRadius: 1.5
+  debugColor: {r: 0, g: 1, b: 0, a: 1}
   triggeredMechanism: {fileID: 640573684}
 --- !u!114 &1556926911
 MonoBehaviour:
@@ -21278,12 +21307,34 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerTransform: {fileID: 0}
   interactionRadius: 2.5
+  debugColor: {r: 0, g: 1, b: 0, a: 1}
   mechanisms:
   - {fileID: 814081667}
   - {fileID: 640573684}
   lockOnAwake: 1
   requireKey: 1
   waitToUnlock: 1
+--- !u!135 &1556926912
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1556926907}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 2.5
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1562363534
 GameObject:
   m_ObjectHideFlags: 0
@@ -25349,6 +25400,14 @@ PrefabInstance:
       propertyPath: interactionRadius
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 3290284693631628529, guid: 37dac2949058aaf40bea5083abfcbc5d, type: 3}
+      propertyPath: m_Radius
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3875906679380962446, guid: 37dac2949058aaf40bea5083abfcbc5d, type: 3}
+      propertyPath: m_Radius
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 5005950261792284729, guid: 37dac2949058aaf40bea5083abfcbc5d, type: 3}
       propertyPath: m_Name
       value: SmallKeyChest
@@ -26651,8 +26710,30 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerTransform: {fileID: 0}
   interactionRadius: 3
+  debugColor: {r: 0, g: 1, b: 0, a: 1}
   data: {fileID: 11400000, guid: c8a62ac5ac2a07042aa6e76059189d74, type: 2}
   destroyOnCollect: 0
+--- !u!135 &1946419116
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1946419111}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 3
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1948829205
 GameObject:
   m_ObjectHideFlags: 0
@@ -29017,7 +29098,7 @@ PrefabInstance:
       objectReference: {fileID: 992579820}
     - target: {fileID: 4141676977549796760, guid: 48d0811d9763e754282d3e05b6a52068, type: 3}
       propertyPath: m_VersionIndex
-      value: 4098
+      value: 4107
       objectReference: {fileID: 0}
     - target: {fileID: 7065669152815574515, guid: 48d0811d9763e754282d3e05b6a52068, type: 3}
       propertyPath: m_LocalPosition.x

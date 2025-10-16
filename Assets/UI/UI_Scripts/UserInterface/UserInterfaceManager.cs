@@ -21,6 +21,10 @@ public class UserInterfaceManager : MonoBehaviour
     [SerializeField]
     private LevelLoadingScreen loadingScreen;
 
+    [SerializeField]
+    private PlayerMessageDisplay playerMessageDisplay;
+    public PlayerMessageDisplay PlayerMessageDisplay => playerMessageDisplay;
+
     private void Awake()
     {
         AssertSingleInstance();
@@ -79,6 +83,11 @@ public class UserInterfaceManager : MonoBehaviour
         if (loadingScreen == null)
         {
             loadingScreen = GetComponentInChildren<LevelLoadingScreen>();
+        }
+
+        if (playerMessageDisplay == null)
+        {
+            playerMessageDisplay = GetComponentInChildren<PlayerMessageDisplay>();
         }
     }
 

@@ -59,11 +59,15 @@ public class SpellDataBase : MonoBehaviour
                 if (!newSpell.Unlocked)
                 {
                     newSpell.UnlockSpell();
+                    string learnedSpellText = $"You learned {newSpell.Archetype.SpellName}";
+                    UserInterfaceManager.Instance.PlayerMessageDisplay.DisplayPlayerMessage(learnedSpellText);
+
                 }
 
                 else
                 {
-                    Debug.Log($"You already know {newSpell.Archetype.SpellName}");
+                    string spellAlreadyKnownText = $"Spell {newSpell.Archetype.SpellName} already known";
+                    UserInterfaceManager.Instance.PlayerMessageDisplay.DisplayPlayerMessage(spellAlreadyKnownText);
                 }
             }
 

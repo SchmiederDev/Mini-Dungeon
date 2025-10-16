@@ -28,7 +28,7 @@ public class InputInteractable : MonoBehaviour
         }
     }
 
-    protected virtual void Start()
+    private void Start()
     {
         SphereCollider collider = GetComponent<SphereCollider>();
         collider.radius = interactionRadius;

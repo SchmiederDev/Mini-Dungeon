@@ -56,7 +56,15 @@ public class SpellDataBase : MonoBehaviour
             Spell newSpell = FindSpell(archetype);
             if (newSpell != null)
             {
-                newSpell.UnlockSpell();
+                if (!newSpell.Unlocked)
+                {
+                    newSpell.UnlockSpell();
+                }
+
+                else
+                {
+                    Debug.Log($"You already know {newSpell.Archetype.SpellName}");
+                }
             }
 
             else

@@ -39,8 +39,6 @@ public class SphereTriggerSwitch : Interactable
             return;
         }
 
-        Debug.Log("Triggered Mechanism");
-
         canTrigger = false;
 
         if (!triggeredMechanism.IsActive)

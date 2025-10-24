@@ -5,10 +5,27 @@ public class InputSwitch : InputInteractable
     [SerializeField]
     private Mechanism triggeredMechanism;
 
+    [SerializeField]
+    private bool oneTimeOnlyInteraction = false;
+
+    private bool triggeredOnce = false;
+
     protected override void Interact()
     {
         base.Interact();
-        TriggerMechanism();
+        
+        if (!oneTimeOnlyInteraction)
+        {
+            TriggerMechanism();
+        }
+
+        else
+        {
+            if (!triggeredOnce)
+            {
+                TriggerMechanism();
+            }
+        }        
     }
 
     private void TriggerMechanism()
@@ -17,7 +34,7 @@ public class InputSwitch : InputInteractable
         {
             return;
         }
-
+        
         if (!triggeredMechanism.IsActive) 
         {
             triggeredMechanism.Activate();
@@ -28,6 +45,11 @@ public class InputSwitch : InputInteractable
         {
             triggeredMechanism.Deactivate();
             Debug.Log("Dectivating " + triggeredMechanism.gameObject.name);
+        }
+
+        if (!triggeredOnce)
+        {
+            triggeredOnce = true;
         }
     }
 }

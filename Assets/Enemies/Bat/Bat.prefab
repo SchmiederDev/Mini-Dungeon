@@ -263,7 +263,7 @@ MonoBehaviour:
   - {fileID: 3616578218030663556}
   shouldWait: 1
   maxWaitingTime: 3
-  switchDirectionProbability: 100
+  switchDirectionProbability: 1
 --- !u!114 &8272168441944356292
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -313,7 +313,7 @@ MonoBehaviour:
   stats: {fileID: 7147987670619187517}
   animator: {fileID: 8117259982717187101}
   hitAnimationName: GetHit
-  hitAnimationClip: {fileID: 7400000, guid: 08c3544f7f1144268bcc2a28cb6209e7, type: 3}
+  hitAnimationClip: {fileID: 7400000, guid: 2f98e6d76cbe4fafbf98ad0b66abfe84, type: 3}
   parentAI: {fileID: 6749277956526776711}
 --- !u!114 &8258066496477356293
 MonoBehaviour:
@@ -331,7 +331,7 @@ MonoBehaviour:
   stats: {fileID: 7147987670619187517}
   animator: {fileID: 8117259982717187101}
   deathAnimationName: Die
-  deathAnimationClip: {fileID: 7400000, guid: 35bb20ecf5de4fdd8dcd8e28e4053f3d, type: 3}
+  deathAnimationClip: {fileID: 7400000, guid: 671b0e17d42842388522b0ce5deb2fcb, type: 3}
   parentAI: {fileID: 6749277956526776711}
 --- !u!114 &7519003787738333883
 MonoBehaviour:

@@ -243,7 +243,7 @@ MonoBehaviour:
   stats: {fileID: 2860019579028014709}
   animator: {fileID: 402855928803355964}
   hitAnimationName: GetHit
-  hitAnimationClip: {fileID: 7400000, guid: 08c3544f7f1144268bcc2a28cb6209e7, type: 3}
+  hitAnimationClip: {fileID: 7400000, guid: a8402f3777dc4aeca8b94cdc51a2f042, type: 3}
   parentAI: {fileID: 4644813415069611385}
 --- !u!114 &3759938897567470040
 MonoBehaviour:
@@ -261,7 +261,7 @@ MonoBehaviour:
   stats: {fileID: 2860019579028014709}
   animator: {fileID: 402855928803355964}
   deathAnimationName: Die
-  deathAnimationClip: {fileID: 7400000, guid: 35bb20ecf5de4fdd8dcd8e28e4053f3d, type: 3}
+  deathAnimationClip: {fileID: 7400000, guid: 2ae4f0bddeb14a5bbcb6c7494626e94b, type: 3}
   parentAI: {fileID: 4644813415069611385}
 --- !u!114 &1749885950375470284
 MonoBehaviour:

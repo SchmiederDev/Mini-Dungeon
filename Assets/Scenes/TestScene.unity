@@ -23,7 +23,7 @@ RenderSettings:
   m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
   m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
   m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
-  m_AmbientIntensity: 1
+  m_AmbientIntensity: 0.55
   m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
   m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
@@ -506,6 +506,7 @@ GameObject:
   - component: {fileID: 233314100}
   - component: {fileID: 233314099}
   - component: {fileID: 233314103}
+  - component: {fileID: 233314104}
   m_Layer: 0
   m_Name: PuzzlePiece
   m_TagString: Untagged
@@ -616,9 +617,31 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerTransform: {fileID: 1565550976}
   interactionRadius: 1.5
+  debugColor: {r: 0, g: 1, b: 0, a: 1}
   mPuzzle: {fileID: 582768247}
   activationOrder: 0
   indexOfActivation: -1
+--- !u!135 &233314104
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 233314098}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 1.5
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &269694607
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1436,6 +1459,7 @@ GameObject:
   - component: {fileID: 620885817}
   - component: {fileID: 620885816}
   - component: {fileID: 620885815}
+  - component: {fileID: 620885820}
   m_Layer: 0
   m_Name: PuzzlePiece (1)
   m_TagString: Untagged
@@ -1457,6 +1481,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerTransform: {fileID: 1565550976}
   interactionRadius: 1.5
+  debugColor: {r: 0, g: 1, b: 0, a: 1}
   mPuzzle: {fileID: 582768247}
   activationOrder: 1
   indexOfActivation: -1
@@ -1549,6 +1574,27 @@ Transform:
   m_Children: []
   m_Father: {fileID: 582768248}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!135 &620885820
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 620885814}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 1.5
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &682897308
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2246,6 +2292,7 @@ GameObject:
   - component: {fileID: 1035686089}
   - component: {fileID: 1035686088}
   - component: {fileID: 1035686087}
+  - component: {fileID: 1035686092}
   m_Layer: 0
   m_Name: DialogueTest
   m_TagString: Untagged
@@ -2267,6 +2314,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerTransform: {fileID: 0}
   interactionRadius: 3
+  debugColor: {r: 0, g: 1, b: 0, a: 1}
   dialogueTexts:
   - aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
   - aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -2360,6 +2408,27 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!135 &1035686092
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1035686086}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 3
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &1039835165
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2503,6 +2572,7 @@ GameObject:
   - component: {fileID: 1069235408}
   - component: {fileID: 1069235407}
   - component: {fileID: 1069235409}
+  - component: {fileID: 1069235410}
   m_Layer: 7
   m_Name: WorldSurface
   m_TagString: Untagged
@@ -2591,6 +2661,38 @@ MonoBehaviour:
   m_VoxelSize: 0.16666667
   m_MinRegionArea: 2
   m_NavMeshData: {fileID: 23800000, guid: 00bf4757e6747984d935f38221af6bc1, type: 2}
+  m_BuildHeightMesh: 0
+--- !u!114 &1069235410
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1069235406}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a5ac11cc976e418e8d13136b07e1f52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_SerializedVersion: 0
+  m_AgentTypeID: -334000983
+  m_CollectObjects: 0
+  m_Size: {x: 10, y: 10, z: 10}
+  m_Center: {x: 0, y: 2, z: 0}
+  m_LayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_UseGeometry: 0
+  m_DefaultArea: 0
+  m_GenerateLinks: 0
+  m_IgnoreNavMeshAgent: 1
+  m_IgnoreNavMeshObstacle: 1
+  m_OverrideTileSize: 0
+  m_TileSize: 256
+  m_OverrideVoxelSize: 0
+  m_VoxelSize: 0.16666667
+  m_MinRegionArea: 2
+  m_NavMeshData: {fileID: 23800000, guid: bc43bf562fa4b7747bd41b93642a97ac, type: 2}
   m_BuildHeightMesh: 0
 --- !u!1001 &1089368718
 PrefabInstance:
@@ -2744,6 +2846,7 @@ GameObject:
   - component: {fileID: 1117480492}
   - component: {fileID: 1117480491}
   - component: {fileID: 1117480490}
+  - component: {fileID: 1117480495}
   m_Layer: 0
   m_Name: PuzzlePiece (2)
   m_TagString: Untagged
@@ -2765,6 +2868,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerTransform: {fileID: 1565550976}
   interactionRadius: 1.5
+  debugColor: {r: 0, g: 1, b: 0, a: 1}
   mPuzzle: {fileID: 582768247}
   activationOrder: 2
   indexOfActivation: -1
@@ -2857,6 +2961,27 @@ Transform:
   m_Children: []
   m_Father: {fileID: 582768248}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!135 &1117480495
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1117480489}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 1.5
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &1164517576 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5879603741396058937, guid: 54978c22aac11cd4e9dbcfaf203c3620, type: 3}
@@ -3632,6 +3757,7 @@ GameObject:
   - component: {fileID: 1564655996}
   - component: {fileID: 1564655995}
   - component: {fileID: 1564655994}
+  - component: {fileID: 1564655999}
   m_Layer: 0
   m_Name: LearnSpell
   m_TagString: Untagged
@@ -3653,6 +3779,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerTransform: {fileID: 0}
   interactionRadius: 1.5
+  debugColor: {r: 0, g: 1, b: 0, a: 1}
   spellArchetype: {fileID: 11400000, guid: a5e96cbe3ce0fe645a70f2d414208b9e, type: 2}
 --- !u!65 &1564655995
 BoxCollider:
@@ -3743,6 +3870,27 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!135 &1564655999
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1564655993}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 1.5
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!4 &1565550976 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4156305913496355667, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
@@ -4957,6 +5105,7 @@ GameObject:
   - component: {fileID: 2129362543}
   - component: {fileID: 2129362542}
   - component: {fileID: 2129362541}
+  - component: {fileID: 2129362546}
   m_Layer: 0
   m_Name: PuzzlePiece (3)
   m_TagString: Untagged
@@ -4978,6 +5127,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerTransform: {fileID: 1565550976}
   interactionRadius: 1.5
+  debugColor: {r: 0, g: 1, b: 0, a: 1}
   mPuzzle: {fileID: 582768247}
   activationOrder: 3
   indexOfActivation: -1
@@ -5070,6 +5220,27 @@ Transform:
   m_Children: []
   m_Father: {fileID: 582768248}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!135 &2129362546
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2129362540}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 1.5
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &849933486164877009
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6920,7 +7091,7 @@ PrefabInstance:
       objectReference: {fileID: 1565550981}
     - target: {fileID: 4262125113945616101, guid: 230c792c96487124d8c6e994d8a41862, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -33.5
+      value: -51.07
       objectReference: {fileID: 0}
     - target: {fileID: 4262125113945616101, guid: 230c792c96487124d8c6e994d8a41862, type: 3}
       propertyPath: m_LocalPosition.y
@@ -7036,6 +7207,67 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fa186a14674e07e439d5f94a32e7c0f2, type: 3}
+--- !u!1001 &5385022171475860764
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 538074357631866889, guid: bd6bb6d15c1b08e4992c683ac3b76461, type: 3}
+      propertyPath: m_Name
+      value: Golem
+      objectReference: {fileID: 0}
+    - target: {fileID: 1461290424279512911, guid: bd6bb6d15c1b08e4992c683ac3b76461, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -33.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1461290424279512911, guid: bd6bb6d15c1b08e4992c683ac3b76461, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1461290424279512911, guid: bd6bb6d15c1b08e4992c683ac3b76461, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 36.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1461290424279512911, guid: bd6bb6d15c1b08e4992c683ac3b76461, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1461290424279512911, guid: bd6bb6d15c1b08e4992c683ac3b76461, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1461290424279512911, guid: bd6bb6d15c1b08e4992c683ac3b76461, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1461290424279512911, guid: bd6bb6d15c1b08e4992c683ac3b76461, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1461290424279512911, guid: bd6bb6d15c1b08e4992c683ac3b76461, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1461290424279512911, guid: bd6bb6d15c1b08e4992c683ac3b76461, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1461290424279512911, guid: bd6bb6d15c1b08e4992c683ac3b76461, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8586842304291736195, guid: bd6bb6d15c1b08e4992c683ac3b76461, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1565550981}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: bd6bb6d15c1b08e4992c683ac3b76461, type: 3}
 --- !u!1001 &5391429623013064362
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7054,7 +7286,7 @@ PrefabInstance:
       objectReference: {fileID: 1565550981}
     - target: {fileID: 7186759256695758532, guid: 27d6b140fd91702458428ee28497526f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -5.46
+      value: 32.15
       objectReference: {fileID: 0}
     - target: {fileID: 7186759256695758532, guid: 27d6b140fd91702458428ee28497526f, type: 3}
       propertyPath: m_LocalPosition.y
@@ -7062,7 +7294,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7186759256695758532, guid: 27d6b140fd91702458428ee28497526f, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 19.58
+      value: 58.8
       objectReference: {fileID: 0}
     - target: {fileID: 7186759256695758532, guid: 27d6b140fd91702458428ee28497526f, type: 3}
       propertyPath: m_LocalRotation.w
@@ -7177,6 +7409,10 @@ PrefabInstance:
     - target: {fileID: 7480250901491694052, guid: 862436a525889574e928650d924e5587, type: 3}
       propertyPath: m_Name
       value: Turtle
+      objectReference: {fileID: 0}
+    - target: {fileID: 7590273248774166796, guid: 862436a525889574e928650d924e5587, type: 3}
+      propertyPath: switchDirectionProbability
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8050304800606651651, guid: 862436a525889574e928650d924e5587, type: 3}
       propertyPath: m_LocalPosition.x
@@ -7308,3 +7544,4 @@ SceneRoots:
   - {fileID: 5223524734432427299}
   - {fileID: 5835996569670088668}
   - {fileID: 9089752758292102659}
+  - {fileID: 5385022171475860764}

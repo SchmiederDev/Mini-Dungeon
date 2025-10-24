@@ -71,7 +71,14 @@ public class SpellStaff : MonoBehaviour
             EnemyStats enemyStats = other.gameObject.GetComponent<EnemyStats>();
             if (enemyStats != null && player.CurrentState == CharacterState.Attack)
             {
-                enemyStats.TakeDamage(currentDamage);
+                if (IsSpellActiveOnStaff) 
+                {
+                    enemyStats.TakeDamage(currentDamage, false, activeSpell.SourceType);
+                }
+                else
+                {
+                    enemyStats.TakeDamage(currentDamage, true, SourceType.None);
+                }
                 return;
             }
         }

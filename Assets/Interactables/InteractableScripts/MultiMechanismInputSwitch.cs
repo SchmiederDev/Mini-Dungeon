@@ -32,13 +32,13 @@ public class MultiMechanismInputSwitch : InputInteractable
         if (!triggeredMechanism.IsActive)
         {
             triggeredMechanism.Activate();
-            Debug.Log("Activating " + triggeredMechanism.gameObject.name);
+            //Debug.Log("Activating " + triggeredMechanism.gameObject.name);
         }
 
         else
         {
             triggeredMechanism.Deactivate();
-            Debug.Log("Dectivating " + triggeredMechanism.gameObject.name);
+            //Debug.Log("Dectivating " + triggeredMechanism.gameObject.name);
         }
     }
 }

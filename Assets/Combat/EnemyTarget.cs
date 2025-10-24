@@ -16,6 +16,6 @@ public class EnemyTarget : SpellTarget
     protected override void OnSpellTrigger()
     {
         base.OnSpellTrigger();
-        stats.TakeDamage(triggeringSpell.EffectValue);
+        stats.TakeDamage(triggeringSpell.EffectValue, false, triggeringSpell.SourceType);
     }
 }

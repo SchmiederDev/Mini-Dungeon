@@ -1,18 +1,34 @@
 using UnityEngine;
 
-public class TriggerSwitch : Interactable
+public class BoxTriggerSwitch : BoxTrigger
 {
     [SerializeField]
     private Mechanism triggeredMechanism;
 
     private bool canTrigger = true;
 
+    [SerializeField]
+    private bool oneTimeOnlyInteraction = false;
+
+    private bool triggeredOnce = false;
+
     protected override void Interact(GameObject triggeringObject)
     {
         base.Interact(triggeringObject);
-        if (canTrigger ) 
+        if (canTrigger)
         {
-            TriggerMechanism();
+            if (!oneTimeOnlyInteraction)
+            {
+                TriggerMechanism();
+            }
+
+            else 
+            {
+                if (!triggeredOnce)
+                {
+                    TriggerMechanism();
+                }
+            }
         }
     }
 
@@ -33,6 +49,11 @@ public class TriggerSwitch : Interactable
         else
         {
             triggeredMechanism.Deactivate();
+        }
+
+        if (!triggeredOnce)
+        {
+            triggeredOnce = true;
         }
     }
 

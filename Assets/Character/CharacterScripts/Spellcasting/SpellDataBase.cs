@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -8,6 +9,8 @@ public class SpellDataBase : MonoBehaviour
 
     public List<Spell> Spells;
     public List<GameObject> SpellPrefabs;
+
+    public Action<string,Spell> OnSpellUnlocked;
 
     private void Awake()
     {
@@ -22,7 +25,8 @@ public class SpellDataBase : MonoBehaviour
             Spell spell = new Spell(archetypes[i]);
             if (archetypes[i].UnlockedOnGameStart)
             {
-                spell.UnlockSpell();
+                spell.Unlocked = true;
+                spell.OnSpellUnlocked?.Invoke(spell);
             }
             Spells.Add(spell);
         }
@@ -58,10 +62,11 @@ public class SpellDataBase : MonoBehaviour
             {
                 if (!newSpell.Unlocked)
                 {
-                    newSpell.UnlockSpell();
-                    string learnedSpellText = $"You learned {newSpell.Archetype.SpellName}";
-                    UserInterfaceManager.Instance.PlayerMessageDisplay.DisplayPlayerMessage(learnedSpellText);
-
+                    string learnedSpellText = "You learned ";
+                    //string learnedSpellText = $"You learned {newSpell.Archetype.SpellName}";
+                    //UserInterfaceManager.Instance.PlayerMessageDisplay.DisplayPlayerMessage(learnedSpellText);
+                    newSpell.Unlocked = true;
+                    OnSpellUnlocked?.Invoke(learnedSpellText, newSpell);                    
                 }
 
                 else

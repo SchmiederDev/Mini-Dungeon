@@ -19,11 +19,8 @@ public class SpellWindow : BaseWindow
         {
             spellDB = GameObject.FindGameObjectWithTag("SpellDatabase").GetComponent<SpellDataBase>();
         }
-    }
 
-    private void Start()
-    {
-        foreach (Spell spell in spellDB.Spells) 
+        foreach (Spell spell in spellDB.Spells)
         {
             AddSpellToPanel(spell);
             spell.OnSpellUnlocked += ActivateSpellOnPanel;
@@ -60,8 +57,15 @@ public class SpellWindow : BaseWindow
         }
     }
 
-    private void ActivateSpellOnPanel(Spell spell)
+    public void ActivateSpellOnPanel(Spell spell)
     {
+        if (spell == null)
+        {
+            Debug.Log("Warning new spell was null");
+            return; 
+        }
+
+        Debug.Log("Spell Window activating");
         switch (spell.Archetype.School)
         {
             case MagicSchool.Ban:
@@ -85,8 +89,15 @@ public class SpellWindow : BaseWindow
                 break;
 
             case MagicSchool.None:
+                Debug.Log("Warning new spell school not handled yet.");
+                break;
             default:
                 break;
         }
+    }
+
+    public override void Show()
+    {
+        base.Show();
     }
 }

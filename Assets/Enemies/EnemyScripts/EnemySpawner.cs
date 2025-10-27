@@ -82,6 +82,7 @@ public class EnemySpawner : BoxTrigger
             {
                 numEnemies++;
                 stats.OnEnemyDeath += OnEnemyDeath;
+                hasSpawnedOnce = true;
             }
         }
     }

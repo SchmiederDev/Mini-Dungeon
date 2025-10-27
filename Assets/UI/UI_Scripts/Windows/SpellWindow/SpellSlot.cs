@@ -33,7 +33,6 @@ public class SpellSlot : MonoBehaviour
             IsEmpty = false;
             AssociatedSpell = spellArchetype;
             spellIcon.sprite = AssociatedSpell.Icon;
-
             if (spellArchetype.UnlockedOnGameStart) 
             {
                 ActivateSpell();

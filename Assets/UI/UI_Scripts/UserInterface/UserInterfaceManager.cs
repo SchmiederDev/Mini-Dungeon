@@ -25,6 +25,10 @@ public class UserInterfaceManager : MonoBehaviour
     private PlayerMessageDisplay playerMessageDisplay;
     public PlayerMessageDisplay PlayerMessageDisplay => playerMessageDisplay;
 
+    [SerializeField]
+    private AchievementWindow achievementWindow;
+    public AchievementWindow AchievementWindow => achievementWindow;
+
     private void Awake()
     {
         AssertSingleInstance();
@@ -41,7 +45,9 @@ public class UserInterfaceManager : MonoBehaviour
         DisplayHUD();
         LevelManager.OnLevelLoading += DisplayLoadingScreen;        
         LevelManager.OnLevelLoaded += CloseAllWindows;
-        LevelManager.OnLevelLoaded += DisplayHUD;        
+        LevelManager.OnLevelLoaded += DisplayHUD;
+        Game.Instance.SpellDB.OnSpellUnlocked += OnSpellUnlocked;
+        achievementWindow.OnDisplayFinished += OnAchievementFinished;
     }
 
     private void AssertSingleInstance()
@@ -89,6 +95,11 @@ public class UserInterfaceManager : MonoBehaviour
         {
             playerMessageDisplay = GetComponentInChildren<PlayerMessageDisplay>();
         }
+
+        if (achievementWindow  == null)
+        {
+            achievementWindow = GetComponentInChildren<AchievementWindow>();
+        }
     }
 
     private void DisableWindowsOnStart()
@@ -96,6 +107,7 @@ public class UserInterfaceManager : MonoBehaviour
         spellWindow.Hide();
         dialogueWindow.Hide();
         loadingScreen.Hide();
+        achievementWindow.Hide();
     }
 
     private void Update()
@@ -118,6 +130,12 @@ public class UserInterfaceManager : MonoBehaviour
             }
         }
     }
+
+    public void OpenSpellWindow()
+    {
+        spellWindow.Show();
+    }
+
 
     public void CloseSpellWindow()
     {
@@ -174,6 +192,31 @@ public class UserInterfaceManager : MonoBehaviour
         {
             loadingScreen.Hide();
         }
+
+        achievementWindow.Hide();
+    }
+
+    private void OnSpellUnlocked(string achievementMessage, Spell spell)
+    {
+        if (spell != null) 
+        {
+            achievementWindow.InitializeAchievementWindow(achievementMessage, spell.Archetype.SpellName, spell.Archetype.Icon);
+            achievementWindow.Show();
+            spellWindow.Show();
+            spellWindow.ActivateSpellOnPanel(spell);
+        }
+
+        else
+        {
+            Debug.Log("WARNING UNLOCKED SPELL NULL");
+        }
+
+    }
+
+    private void OnAchievementFinished()
+    {
+        spellWindow.Hide();
+        achievementWindow.Hide();
     }
 
     private void OnDisable()
@@ -181,5 +224,6 @@ public class UserInterfaceManager : MonoBehaviour
         LevelManager.OnLevelLoading -= DisplayLoadingScreen;
         LevelManager.OnLevelLoaded -= CloseAllWindows;
         LevelManager.OnLevelLoaded -= DisplayHUD;
+        Game.Instance.SpellDB.OnSpellUnlocked -= OnSpellUnlocked;
     }
 }

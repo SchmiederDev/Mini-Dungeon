@@ -126,7 +126,7 @@ Transform:
   m_GameObject: {fileID: 5946935606988269891}
   serializedVersion: 2
   m_LocalRotation: {x: 0.5, y: 0, z: 0, w: 0.8660254}
-  m_LocalPosition: {x: 0, y: 15, z: -12.12}
+  m_LocalPosition: {x: 25.95, y: 20, z: -6.7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -223,7 +223,7 @@ Transform:
   m_GameObject: {fileID: 7578939520933071744}
   serializedVersion: 2
   m_LocalRotation: {x: 0.5, y: 0, z: 0, w: 0.8660254}
-  m_LocalPosition: {x: 0, y: 15, z: -12.12}
+  m_LocalPosition: {x: 25.95, y: 20, z: -6.7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -513,15 +513,15 @@ PrefabInstance:
       objectReference: {fileID: 8765133266173128291}
     - target: {fileID: 3185338051986669645, guid: fe11b1033c3e63e48b6e25003011c94d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 25.95
       objectReference: {fileID: 0}
     - target: {fileID: 3185338051986669645, guid: fe11b1033c3e63e48b6e25003011c94d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 3185338051986669645, guid: fe11b1033c3e63e48b6e25003011c94d, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -3.62
+      value: 1.8
       objectReference: {fileID: 0}
     - target: {fileID: 3185338051986669645, guid: fe11b1033c3e63e48b6e25003011c94d, type: 3}
       propertyPath: m_LocalRotation.w
@@ -559,6 +559,22 @@ PrefabInstance:
       propertyPath: spellDB
       value: 
       objectReference: {fileID: 8765133266173128291}
+    - target: {fileID: 6235080502208821343, guid: fe11b1033c3e63e48b6e25003011c94d, type: 3}
+      propertyPath: testSpell
+      value: 
+      objectReference: {fileID: 11400000, guid: 9c906fb1eb68a234688bb9df4ca749b3, type: 2}
+    - target: {fileID: 8290372934409363123, guid: fe11b1033c3e63e48b6e25003011c94d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138189282500150046, guid: fe11b1033c3e63e48b6e25003011c94d, type: 3}
+      propertyPath: runningSpeed
+      value: 6.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138189282500150046, guid: fe11b1033c3e63e48b6e25003011c94d, type: 3}
+      propertyPath: walkingAcceleration
+      value: 3.25
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

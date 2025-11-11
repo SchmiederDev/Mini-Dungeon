@@ -181,7 +181,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 2
+  m_Radius: 3
   m_Center: {x: 0, y: 1.5, z: 0}
 --- !u!54 &856693416579460849
 Rigidbody:
@@ -244,7 +244,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 472f2306de1875e48bfea105ce124176, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maximumHealth: 35
+  maximumHealth: 30
   patrolSpeed: 2
   chasingSpeed: 4
   chasingRange: 15

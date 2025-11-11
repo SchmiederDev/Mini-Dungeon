@@ -19,7 +19,11 @@ public class SpellWindow : BaseWindow
         {
             spellDB = GameObject.FindGameObjectWithTag("SpellDatabase").GetComponent<SpellDataBase>();
         }
+        
+    }
 
+    private void Start()
+    {
         foreach (Spell spell in spellDB.Spells)
         {
             AddSpellToPanel(spell);

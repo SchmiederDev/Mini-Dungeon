@@ -92,7 +92,7 @@ public class SimpleSpellTriggeredPuzzle : MonoBehaviour
 
     protected virtual void SolvePuzzle()
     {
-        Debug.Log("Puzzle Solved");
+        //Debug.Log("Puzzle Solved");
         puzzleSolved = true;
     }
 

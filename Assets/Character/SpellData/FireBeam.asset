@@ -19,7 +19,7 @@ MonoBehaviour:
   school: 30
   isPassiveEffect: 0
   isAttackSpell: 1
-  unlockedOnGameStart: 0
+  unlockedOnGameStart: 1
   effectValue: 5
   sourceCost: 1
   duration: 2

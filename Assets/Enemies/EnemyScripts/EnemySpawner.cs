@@ -58,6 +58,7 @@ public class EnemySpawner : BoxTrigger
         {
             if(!hasSpawnedOnce)
             {
+                hasSpawnedOnce = true;
                 StartCoroutine(SpawnEnemiesDelayed());
             }
         }
@@ -66,7 +67,7 @@ public class EnemySpawner : BoxTrigger
     private IEnumerator SpawnEnemiesDelayed()
     {
         yield return new WaitForSecondsRealtime(spawnDelay);
-
+                
         for (int i = 0; i < spawnPoints.Length; i++) 
         {
             GameObject enemy = Instantiate(enemyPrefab, spawnPoints[i].transform.position, Quaternion.identity);
@@ -81,8 +82,7 @@ public class EnemySpawner : BoxTrigger
             else
             {
                 numEnemies++;
-                stats.OnEnemyDeath += OnEnemyDeath;
-                hasSpawnedOnce = true;
+                stats.OnEnemyDeath += OnEnemyDeath;                
             }
         }
     }

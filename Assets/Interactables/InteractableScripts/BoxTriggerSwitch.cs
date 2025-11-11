@@ -59,6 +59,9 @@ public class BoxTriggerSwitch : BoxTrigger
 
     private void OnTriggerExit(Collider other)
     {
-        canTrigger = true;
+        if (!oneTimeOnlyInteraction)
+        {
+            canTrigger = true;
+        }
     }
 }

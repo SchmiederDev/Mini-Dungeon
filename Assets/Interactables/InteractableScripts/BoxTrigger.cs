@@ -25,6 +25,16 @@ public class BoxTrigger : MonoBehaviour
         Interact(other.gameObject);
     }
 
+    private void OnTriggerExit(Collider other)
+    {
+        if (!other.gameObject.CompareTag(triggerObjectTag))
+        {
+            return;
+        }
+
+        OnInteractionEnded();
+    }
+
     private void OnDrawGizmosSelected()
     {
         BoxCollider boxCollider = GetComponent<BoxCollider>();
@@ -34,5 +44,7 @@ public class BoxTrigger : MonoBehaviour
 
 
     protected virtual void Interact(GameObject triggeringObject) { }
+
+    protected virtual void OnInteractionEnded() { } 
 
 }

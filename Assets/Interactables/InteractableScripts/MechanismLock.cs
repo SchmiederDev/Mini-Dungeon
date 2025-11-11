@@ -12,7 +12,19 @@ public class MechanismLock : InputInteractable
     private bool requireKey;
 
     [SerializeField]
+    private bool requireQuestItem;
+
+    [SerializeField]
+    private bool removeItem = false;
+
+    [SerializeField]
     private bool waitToUnlock = true;
+
+    [SerializeField]
+    private bool activateOnUnlock = false;
+
+    [SerializeField]
+    private QuestItemData questItem;
 
     protected override void Awake()
     {
@@ -25,6 +37,15 @@ public class MechanismLock : InputInteractable
         if (lockOnAwake) 
         {
             LockMechanisms();
+        }
+
+        if (requireQuestItem) 
+        {
+            if (questItem == null)
+            {
+                Debug.LogWarning($"WARNING! Requiring quest item but no quest data provided on {gameObject.name}. Script will self destruct");
+                Destroy(this);
+            }
         }
     }
 
@@ -41,7 +62,7 @@ public class MechanismLock : InputInteractable
     {
         for (int i = 0; i < mechanisms.Length; i++)
         {
-            mechanisms[i].UnlockMechanism(waitToUnlock);
+            mechanisms[i].UnlockMechanism(waitToUnlock, activateOnUnlock);
         }
     }
 
@@ -59,7 +80,21 @@ public class MechanismLock : InputInteractable
             }
         }
 
-        else 
+        else if (requireQuestItem)
+        {
+            if (Inventory.Instance.ContainsItem(questItem))
+            {
+                Debug.Log("Contains item");
+                UnlockMechanisms();
+                if (removeItem)
+                {
+                    Inventory.Instance.RemoveItem(questItem);
+                }
+            }
+                 
+        }
+
+        else
         {
             UnlockMechanisms();
         }

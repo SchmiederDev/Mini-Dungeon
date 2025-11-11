@@ -47,24 +47,39 @@ public class Mechanism : MonoBehaviour, IMechanism
         isLocked = true;
     }
 
-    public void UnlockMechanism(bool wait)
+    public void UnlockMechanism(bool wait, bool activate)
     {
         //Debug.Log("Wait: " + wait);
         if (wait) 
         {
-            StartCoroutine(WaitForUnlock());
+            StartCoroutine(WaitForUnlock(activate));
         }
 
         else 
         { 
-            isLocked = false;            
+            isLocked = false;
+            if (activate) 
+            {
+                if (!isActive)
+                    Activate();
+                else
+                    Deactivate();
+            }
         }
+        //Debug.Log($"Locked: {isLocked}");
     }
 
-    private IEnumerator WaitForUnlock()
+    private IEnumerator WaitForUnlock(bool activate)
     {
         yield return new WaitForSecondsRealtime(timeToUnlock);
         isLocked = false;
-        Debug.Log($"Locked: {isLocked}");
+        if (activate)
+        {
+            if (!isActive)
+                Activate();
+            else
+                Deactivate();
+        }
+        //Debug.Log($"Locked: {isLocked}");
     }
 }

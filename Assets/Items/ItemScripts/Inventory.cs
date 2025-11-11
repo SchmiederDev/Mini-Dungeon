@@ -72,6 +72,7 @@ public class Inventory
     public ItemData GetItemData(string itemName)
     {
         ItemData searchedData = items.Find(itemElement => itemElement.ItemName == itemName);
+
         if (searchedData != null)
         {
             return searchedData;
@@ -82,6 +83,27 @@ public class Inventory
             Debug.LogWarning($"WARNING! Item data {itemName} could not befound in inventory");
             return null;
         }
+    }
+
+    public bool ContainsItem(ItemData itemData)
+    {
+        if (items.Contains(itemData))
+        {
+            return true;
+        }
+
+        return false;
+    }
+
+    public bool RemoveItem(ItemData itemData)
+    {
+        if (items.Contains(itemData))
+        {
+            items.Remove(itemData);
+            return true;
+        }
+
+        return false;
     }
 
     private void PrintItems()

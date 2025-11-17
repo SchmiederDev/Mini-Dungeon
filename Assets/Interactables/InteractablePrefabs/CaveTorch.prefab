@@ -46,6 +46,7 @@ GameObject:
   - component: {fileID: 3274438033614805918}
   - component: {fileID: 7959512041988887872}
   - component: {fileID: 3976693882488055188}
+  - component: {fileID: 2788758288483558791}
   m_Layer: 0
   m_Name: CaveTorch
   m_TagString: SpellTarget
@@ -183,6 +184,21 @@ MonoBehaviour:
   activeForDuration: 0
   spellDuration: 0
   duration: 5
+--- !u!114 &2788758288483558791
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5284483453297314975}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63591dd473e75da47a3cf6f9f769e24d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isActive: 0
+  timeToUnlock: 0
+  OnOffObject: {fileID: 1694645183345288857}
 --- !u!1 &8693815169913899589
 GameObject:
   m_ObjectHideFlags: 0

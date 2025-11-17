@@ -47,7 +47,7 @@ GameObject:
   - component: {fileID: 7959512041988887872}
   - component: {fileID: 3976693882488055188}
   - component: {fileID: 2788758288483558791}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: CaveTorch
   m_TagString: SpellTarget
   m_Icon: {fileID: 0}

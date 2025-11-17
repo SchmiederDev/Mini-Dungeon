@@ -223,7 +223,7 @@ public class Player : MonoBehaviour
         Ray ray = cam.ScreenPointToRay(input.MousePosition);
         RaycastHit hit;
 
-        if (Physics.Raycast(ray, out hit, 100f, spellTargetLayer))
+        if (Physics.Raycast(ray, out hit, 100f, spellTargetLayer) && !spellHandler.CurrentSpell.Archetype.IsPassiveEffect)
         {
             OnHitSpellTarget(hit);
             return;

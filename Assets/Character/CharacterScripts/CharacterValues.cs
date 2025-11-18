@@ -85,6 +85,7 @@ public class CharacterValues : MonoBehaviour
     private void Awake()
     {
         ResetCharacterValues();
+        HealthPotion.OnHealthPotionDrink += Heal;
     }
 
     public void ResetCharacterValues()

@@ -23,9 +23,10 @@ public class Inventory
     private bool isInitialized = false;
     public bool IsInitialized { get { return isInitialized; } }
 
-    public const int MaxItemNumber = 100;
+    public const int MaxItemNumber = 25;
 
     private List<ItemData> items = new List<ItemData>();
+    public List<ItemData> Items => items;
 
     private int keyNumber = 0;
     public int KeyNumber { get { return keyNumber; } }

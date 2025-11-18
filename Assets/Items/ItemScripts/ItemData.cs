@@ -14,4 +14,9 @@ public class ItemData : ScriptableObject
     [SerializeField]
     private Sprite itemIcon;
     public Sprite ItemIcon { get { return itemIcon; } }
+
+    public virtual void UseItem()
+    {
+        Debug.Log($"Using: {ItemName}");
+    }
 }

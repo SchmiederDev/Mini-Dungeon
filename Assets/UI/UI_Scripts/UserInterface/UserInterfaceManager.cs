@@ -29,6 +29,10 @@ public class UserInterfaceManager : MonoBehaviour
     private AchievementWindow achievementWindow;
     public AchievementWindow AchievementWindow => achievementWindow;
 
+    [SerializeField]
+    private InventoryWindow inventoryWindow;
+    public InventoryWindow InventoryWindow => inventoryWindow;
+
     private void Awake()
     {
         AssertSingleInstance();
@@ -100,6 +104,11 @@ public class UserInterfaceManager : MonoBehaviour
         {
             achievementWindow = GetComponentInChildren<AchievementWindow>();
         }
+
+        if (inventoryWindow == null)
+        {
+            inventoryWindow = GetComponentInChildren<InventoryWindow>();
+        }
     }
 
     private void DisableWindowsOnStart()
@@ -108,6 +117,7 @@ public class UserInterfaceManager : MonoBehaviour
         dialogueWindow.Hide();
         loadingScreen.Hide();
         achievementWindow.Hide();
+        inventoryWindow.Hide();
     }
 
     private void Update()
@@ -127,6 +137,19 @@ public class UserInterfaceManager : MonoBehaviour
             else
             {
                 spellWindow.Hide();
+            }
+        }
+
+        if (uiInput.InventoryButtonPressed)
+        {
+            if (!inventoryWindow.gameObject.activeSelf)
+            {
+                inventoryWindow.Show();
+            }
+
+            else
+            {
+                inventoryWindow.Hide();
             }
         }
     }
@@ -181,6 +204,11 @@ public class UserInterfaceManager : MonoBehaviour
         if (spellWindow.gameObject.activeSelf) 
         {
             spellWindow.Hide();
+        }
+
+        if (inventoryWindow.gameObject.activeSelf)
+        {
+            inventoryWindow.Hide();
         }
 
         if (dialogueWindow.gameObject.activeSelf)

@@ -74,6 +74,7 @@ public class CharacterValues : MonoBehaviour
 
     public Action OnSourceChanged;
     public Action OnHealthChanged;
+    public Action OnMaxHealthChanged;
     public Action OnCharacterDamage;
     public Action OnCharacterDying;
     public Action OnCharacterDeath;
@@ -154,5 +155,11 @@ public class CharacterValues : MonoBehaviour
     {
         yield return new WaitForSecondsRealtime(deathTimeout);
         OnCharacterDeath?.Invoke();
+    }
+
+    public void AddHeart()
+    {
+        maximumHealthPoints++;
+        OnMaxHealthChanged?.Invoke();
     }
 }

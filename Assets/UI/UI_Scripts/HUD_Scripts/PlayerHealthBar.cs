@@ -25,6 +25,7 @@ public class PlayerHealthBar : MonoBehaviour
         InitHeartColors();
         LevelManager.OnLevelLoaded += UpdateHeartIcons;
         playerValues.OnHealthChanged += UpdateHeartIcons;
+        playerValues.OnMaxHealthChanged += AddHeart;
     }
 
     private void AssertPlayerValuesComponent()
@@ -65,6 +66,26 @@ public class PlayerHealthBar : MonoBehaviour
             else
             {
                 heartIcon.color = HeartColorDefault;
+            }
+        }
+    }
+
+    private void AddHeart()
+    {
+        ClearHearts();
+        InitHeartIcons();
+        InitHeartColors();
+    }
+
+    private void ClearHearts()
+    {
+        int length = HeartIcons.Length - 1;
+        for (int i = length; i >= -1; i--)
+        {
+            int nextIndex = i + 1;
+            if (nextIndex <= length)
+            {
+                Destroy(HeartIcons[nextIndex].gameObject);
             }
         }
     }

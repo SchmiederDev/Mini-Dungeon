@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class AnimationOnSpellTrigger : SimpleSpellTriggeredPuzzle
+public class AnimationOnSpellTriggerPuzzle : SimpleSpellTriggeredPuzzle
 {
     [SerializeField]
     private Animator mAnimator;

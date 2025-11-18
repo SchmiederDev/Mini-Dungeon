@@ -25,7 +25,7 @@ MonoBehaviour:
   duration: -1
   castInterval: 1
   areaOfEffect: 3.5
-  icon: {fileID: -5437674158304577141, guid: 215687feeab0b7445b4a1cd86c82c2e1, type: 3}
+  icon: {fileID: 21300000, guid: 0038c07c43785c04faa15ecb8093fe89, type: 3}
   associatedMaterial: {fileID: 0}
   spellSound:
     clip: {fileID: 0}

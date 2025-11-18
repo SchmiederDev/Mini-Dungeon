@@ -19,7 +19,6 @@ public class SpellWindow : BaseWindow
         {
             spellDB = GameObject.FindGameObjectWithTag("SpellDatabase").GetComponent<SpellDataBase>();
         }
-        
     }
 
     private void Start()

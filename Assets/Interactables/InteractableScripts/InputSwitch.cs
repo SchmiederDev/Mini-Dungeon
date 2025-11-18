@@ -38,7 +38,7 @@ public class InputSwitch : InputInteractable
         if (!triggeredMechanism.IsActive) 
         {
             triggeredMechanism.Activate();
-            Debug.Log("Activating " + triggeredMechanism.gameObject.name);
+            //Debug.Log("Activating " + triggeredMechanism.gameObject.name);
         }
 
         else

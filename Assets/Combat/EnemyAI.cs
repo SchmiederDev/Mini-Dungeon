@@ -18,6 +18,18 @@ public class EnemyAI : MonoBehaviour
 
     private EnemyAIState currentAIState;
 
+    public EnemyAIState CurrentAIState { 
+
+        private set
+        {
+            currentAIState = value;
+            OnEnemyStateChanged?.Invoke(currentAIState);
+        }
+        get { return currentAIState; } 
+    }
+
+    public Action<EnemyAIState> OnEnemyStateChanged;    
+
     private IState currentState;
 
     private bool awaitStateReturn = false;
@@ -44,7 +56,7 @@ public class EnemyAI : MonoBehaviour
 
     private void Start()
     {
-        currentAIState = initAIState;
+        CurrentAIState = initAIState;
         EnterState();
     }
     
@@ -99,18 +111,18 @@ public class EnemyAI : MonoBehaviour
         {
             if (initAIState == EnemyAIState.Idle) 
             {
-                if (currentAIState != EnemyAIState.Idle) 
+                if (CurrentAIState != EnemyAIState.Idle) 
                 {
-                    currentAIState = EnemyAIState.Idle;
+                    CurrentAIState = EnemyAIState.Idle;
                     EnterState();
                 }
             }
 
             else
             {
-                if (currentAIState != EnemyAIState.Patrol)
+                if (CurrentAIState != EnemyAIState.Patrol)
                 {
-                    currentAIState = EnemyAIState.Patrol;
+                    CurrentAIState = EnemyAIState.Patrol;
                     EnterState();
                 }
             }
@@ -118,25 +130,25 @@ public class EnemyAI : MonoBehaviour
 
         else if (distanceToPlayer <= stats.ChasingRange && distanceToPlayer > stats.AttackRange)
         {
-            if (currentAIState != EnemyAIState.Chase)
+            if (CurrentAIState != EnemyAIState.Chase)
             {
-                currentAIState = EnemyAIState.Chase;
+                CurrentAIState = EnemyAIState.Chase;
                 EnterState();
             }
         }
 
         else if (distanceToPlayer <= stats.AttackRange)
         {
-            if (currentAIState != EnemyAIState.Attack)
+            if (CurrentAIState != EnemyAIState.Attack)
             {
-                currentAIState = EnemyAIState.Attack;
+                CurrentAIState = EnemyAIState.Attack;
                 EnterState();
             }
         }
 
         else 
         {
-            currentAIState = EnemyAIState.Patrol;
+            CurrentAIState = EnemyAIState.Patrol;
             EnterState();
         }
     }
@@ -144,21 +156,21 @@ public class EnemyAI : MonoBehaviour
     private void EnterHitState()
     {
         awaitStateReturn = true;
-        currentAIState = EnemyAIState.Hit;
+        CurrentAIState = EnemyAIState.Hit;
         EnterState();        
     }
 
     private void EnterDyingState()
     {
         awaitStateReturn = true;
-        currentAIState = EnemyAIState.Dying;
+        CurrentAIState = EnemyAIState.Dying;
         EnterState();        
     }
 
     public void ReturnFromState()
     {
         awaitStateReturn = false;
-        currentAIState = EnemyAIState.Idle;
+        CurrentAIState = EnemyAIState.Idle;
         EnterState();
     }
 
@@ -168,7 +180,7 @@ public class EnemyAI : MonoBehaviour
         {
             Debug.LogWarning($"No waypoints on {gameObject.name} provided. Enemy will be reset to idle");
             initAIState = EnemyAIState.Idle;
-            currentAIState = EnemyAIState.Idle;
+            CurrentAIState = EnemyAIState.Idle;
             EnterState();
         }
     }

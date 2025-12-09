@@ -68,6 +68,7 @@ GameObject:
   - component: {fileID: 2746933976041710839}
   - component: {fileID: 8258066496477356293}
   - component: {fileID: 7519003787738333883}
+  - component: {fileID: 7033583307873247384}
   m_Layer: 8
   m_Name: Bat
   m_TagString: Enemy
@@ -205,6 +206,10 @@ MonoBehaviour:
   attackRate: 3
   attackRange: 2
   damage: 1
+  immuneToWeaponDamage: 0
+  sensitivities: 
+  sensitivityDamageMultiplier: 2
+  immunities: 
 --- !u!114 &6749277956526776711
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -346,6 +351,73 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   stats: {fileID: 7147987670619187517}
+--- !u!114 &7033583307873247384
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2452569887385821186}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb8ba65939793ae409bb7ce59d926950, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  enemyAI: {fileID: 0}
+  idleSound:
+    clip: {fileID: 0}
+    source: {fileID: 0}
+    name: 
+    volume: 0
+    pitch: 0
+    playOnAwake: 0
+    loop: 0
+    canPlay: 1
+  patrolSound:
+    clip: {fileID: 0}
+    source: {fileID: 0}
+    name: 
+    volume: 0
+    pitch: 0
+    playOnAwake: 0
+    loop: 0
+    canPlay: 1
+  chaseSound:
+    clip: {fileID: 0}
+    source: {fileID: 0}
+    name: 
+    volume: 0
+    pitch: 0
+    playOnAwake: 0
+    loop: 0
+    canPlay: 1
+  attackSound:
+    clip: {fileID: 8300000, guid: 58ea3bf345bd0e94c886c5c777dd0680, type: 3}
+    source: {fileID: 0}
+    name: Attack
+    volume: 0.5
+    pitch: 1
+    playOnAwake: 0
+    loop: 0
+    canPlay: 1
+  hitSound:
+    clip: {fileID: 8300000, guid: c80b57a6a9b20b64ea31699a419b5c10, type: 3}
+    source: {fileID: 0}
+    name: Hit
+    volume: 0.5
+    pitch: 1
+    playOnAwake: 0
+    loop: 0
+    canPlay: 1
+  dyingSound:
+    clip: {fileID: 8300000, guid: 9a67302c32e54124d9b9bc7d9a8ef75a, type: 3}
+    source: {fileID: 0}
+    name: Die
+    volume: 0.5
+    pitch: 1
+    playOnAwake: 0
+    loop: 0
+    canPlay: 1
 --- !u!1 &7895631487802176539
 GameObject:
   m_ObjectHideFlags: 0

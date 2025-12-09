@@ -2946,7 +2946,6 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
-  - {fileID: 0}
 --- !u!135 &7958361509927322248
 SphereCollider:
   m_ObjectHideFlags: 0

@@ -18,6 +18,9 @@ public class CharacterSounds : MonoBehaviour
     private Sound runningSound;
 
     [SerializeField]
+    private Sound attackSound;
+
+    [SerializeField]
     private Sound hitSound;
 
     [SerializeField]
@@ -63,6 +66,7 @@ public class CharacterSounds : MonoBehaviour
         InitSound(idleSound);
         InitSound(walkingSound);
         InitSound(runningSound);
+        InitSound(attackSound);
         InitSound(hitSound);
         InitSound(dyingSound);
         InitSound(respawnSound);
@@ -105,6 +109,9 @@ public class CharacterSounds : MonoBehaviour
                     break;
                 case CharacterState.Run:
                     PlayCharacterSound(runningSound);
+                    break;
+                case CharacterState.Attack:
+                    PlayCharacterSound(attackSound);
                     break;
                 case CharacterState.Cast:
                     PlaySpellSound(spellCastHandler.CurrentSpell.Archetype.SpellSound);

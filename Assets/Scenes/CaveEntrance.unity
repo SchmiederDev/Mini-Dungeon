@@ -14307,7 +14307,7 @@ PrefabInstance:
       objectReference: {fileID: 1837781477}
     - target: {fileID: 4141676977549796760, guid: 48d0811d9763e754282d3e05b6a52068, type: 3}
       propertyPath: m_VersionIndex
-      value: 4125
+      value: 4128
       objectReference: {fileID: 0}
     - target: {fileID: 7065669152815574515, guid: 48d0811d9763e754282d3e05b6a52068, type: 3}
       propertyPath: m_LocalPosition.x
@@ -20743,6 +20743,7 @@ MonoBehaviour:
   playerTransform: {fileID: 0}
   interactionRadius: 3.5
   debugColor: {r: 0.92993367, g: 1, b: 0, a: 1}
+  soundEffectName: 
   triggeredMechanism: {fileID: 1641259674}
   oneTimeOnlyInteraction: 1
 --- !u!135 &1191164744
@@ -28014,6 +28015,7 @@ MonoBehaviour:
   playerTransform: {fileID: 0}
   interactionRadius: 2.5
   debugColor: {r: 0, g: 1, b: 0, a: 1}
+  soundEffectName: 
   triggeredMechanism: {fileID: 814081667}
   oneTimeOnlyInteraction: 0
 --- !u!114 &1556926910
@@ -28031,6 +28033,7 @@ MonoBehaviour:
   playerTransform: {fileID: 0}
   interactionRadius: 1.5
   debugColor: {r: 0, g: 1, b: 0, a: 1}
+  soundEffectName: 
   triggeredMechanism: {fileID: 640573684}
   oneTimeOnlyInteraction: 0
 --- !u!114 &1556926911
@@ -28048,6 +28051,7 @@ MonoBehaviour:
   playerTransform: {fileID: 0}
   interactionRadius: 2.5
   debugColor: {r: 0, g: 1, b: 0, a: 1}
+  soundEffectName: 
   mechanisms:
   - {fileID: 814081667}
   - {fileID: 640573684}
@@ -29768,6 +29772,7 @@ MonoBehaviour:
   playerTransform: {fileID: 0}
   interactionRadius: 3.5
   debugColor: {r: 0, g: 1, b: 0, a: 1}
+  soundEffectName: 
   spellArchetype: {fileID: 11400000, guid: bea8026e93789324bae53e37cb3b6224, type: 2}
 --- !u!135 &1644830188
 SphereCollider:
@@ -30534,6 +30539,7 @@ MonoBehaviour:
   playerTransform: {fileID: 0}
   interactionRadius: 2.5
   debugColor: {r: 0, g: 1, b: 0, a: 1}
+  soundEffectName: 
   data: {fileID: 11400000, guid: 563f5911ca5770d4d9b2e56a80b22811, type: 2}
   destroyOnCollect: 0
 --- !u!135 &1699849563
@@ -30828,6 +30834,7 @@ MonoBehaviour:
   triggerObjectTag: Player
   debugInteractRadius: 2
   debugColor: {r: 1, g: 0, b: 0.10174513, a: 1}
+  soundEffectName: 
   damage: 50
 --- !u!135 &1719440175
 SphereCollider:
@@ -34748,6 +34755,7 @@ MonoBehaviour:
   playerTransform: {fileID: 0}
   interactionRadius: 3
   debugColor: {r: 0, g: 1, b: 0, a: 1}
+  soundEffectName: 
   data: {fileID: 11400000, guid: c8a62ac5ac2a07042aa6e76059189d74, type: 2}
   destroyOnCollect: 1
 --- !u!135 &1946419116
@@ -37486,8 +37494,24 @@ PrefabInstance:
       value: -99.5
       objectReference: {fileID: 0}
     - target: {fileID: 779337121140673780, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
-      propertyPath: gameMusic.Array.data[0].volume
-      value: 0
+      propertyPath: soundEffects.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 779337121140673780, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
+      propertyPath: soundEffects.Array.data[1].clip
+      value: 
+      objectReference: {fileID: 8300000, guid: 1c9a445481fa6b344b36638c00bbb9cf, type: 3}
+    - target: {fileID: 779337121140673780, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
+      propertyPath: soundEffects.Array.data[1].name
+      value: Heal
+      objectReference: {fileID: 0}
+    - target: {fileID: 779337121140673780, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
+      propertyPath: soundEffects.Array.data[1].pitch
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 779337121140673780, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
+      propertyPath: soundEffects.Array.data[1].volume
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 4106535201060817060, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
       propertyPath: FollowOffset.y
@@ -38094,7 +38118,7 @@ PrefabInstance:
       objectReference: {fileID: 992579820}
     - target: {fileID: 4141676977549796760, guid: 48d0811d9763e754282d3e05b6a52068, type: 3}
       propertyPath: m_VersionIndex
-      value: 4125
+      value: 4128
       objectReference: {fileID: 0}
     - target: {fileID: 7065669152815574515, guid: 48d0811d9763e754282d3e05b6a52068, type: 3}
       propertyPath: m_LocalPosition.x

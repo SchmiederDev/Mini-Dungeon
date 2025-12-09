@@ -71,6 +71,7 @@ MonoBehaviour:
   triggerObjectTag: Player
   debugInteractRadius: 0.75
   debugColor: {r: 1, g: 0, b: 0.21223831, a: 1}
+  soundEffectName: Heal
   healthAmount: 1
 --- !u!95 &4147783311521839362
 Animator:

@@ -98,6 +98,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   SpellDB: {fileID: 8765133266173128291}
   LevelManager: {fileID: 9178332959725361482}
+  AudioManager: {fileID: 779337121140673780}
   Player: {fileID: 7665071548547032006}
 --- !u!1 &5946935606988269891
 GameObject:
@@ -421,6 +422,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5869b2254e4b111499ba926cba35f4b8, type: 3}
+--- !u!114 &779337121140673780 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 501601264902085234, guid: 5869b2254e4b111499ba926cba35f4b8, type: 3}
+  m_PrefabInstance: {fileID: 875608500804097670}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb26c9b1b68e0c744a0a713674baf351, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &1229305203938833219 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2101377668903445957, guid: 5869b2254e4b111499ba926cba35f4b8, type: 3}

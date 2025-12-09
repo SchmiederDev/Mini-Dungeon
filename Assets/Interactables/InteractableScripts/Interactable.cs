@@ -13,6 +13,9 @@ public class Interactable : MonoBehaviour
     [SerializeField]
     private Color debugColor = Color.cyan;
 
+    [SerializeField]
+    private string soundEffectName;
+
     private void Start()
     {
         SphereCollider collider = GetComponent<SphereCollider>();
@@ -41,5 +44,16 @@ public class Interactable : MonoBehaviour
         GetComponent<SphereCollider>().radius = debugInteractRadius;
     }
 
-    protected virtual void Interact(GameObject triggeringObject) { }
+    protected virtual void Interact(GameObject triggeringObject) 
+    {
+        PlaySoundEffect();
+    }
+
+    private void PlaySoundEffect()
+    {
+        if (!string.IsNullOrEmpty(soundEffectName)) 
+        {
+            Game.Instance.AudioManager.PlayEffect(soundEffectName);
+        }
+    }
 }

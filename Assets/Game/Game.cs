@@ -8,6 +8,8 @@ public class Game : MonoBehaviour
 
     public LevelManager LevelManager;
 
+    public AudioTitleManager AudioManager;
+
     public Player Player;
 
     private void Awake()
@@ -33,6 +35,11 @@ public class Game : MonoBehaviour
         if (SpellDB == null)
         {
             SpellDB = GetComponentInChildren<SpellDataBase>();
+        }
+
+        if (AudioManager == null)
+        {
+            AudioManager = GetComponentInChildren<AudioTitleManager>();
         }
 
         if (LevelManager == null)

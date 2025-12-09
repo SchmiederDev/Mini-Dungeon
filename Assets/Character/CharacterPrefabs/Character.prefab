@@ -71,6 +71,14 @@ MonoBehaviour:
     pitch: 1
     playOnAwake: 0
     loop: 1
+  attackSound:
+    clip: {fileID: 8300000, guid: 048bcfe088f71c04c9e0b47f130a8166, type: 3}
+    source: {fileID: 0}
+    name: 
+    volume: 0.5
+    pitch: 0.5
+    playOnAwake: 0
+    loop: 0
   hitSound:
     clip: {fileID: 0}
     source: {fileID: 0}

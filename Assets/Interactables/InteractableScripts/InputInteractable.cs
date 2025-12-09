@@ -13,6 +13,9 @@ public class InputInteractable : MonoBehaviour
     [SerializeField]
     private Color debugColor = Color.green;
 
+    [SerializeField]
+    private string soundEffectName;
+
     public static Action OnPlayerEnteredInteractableTrigger;
     public static Action OnPlayerExitInteractableTrigger;
 
@@ -47,6 +50,15 @@ public class InputInteractable : MonoBehaviour
     protected virtual void Interact()
     {
         //Debug.Log($"Player interacted with: {gameObject.name}");
+        PlayInteractionSound();
+    }
+
+    private void PlayInteractionSound()
+    {
+        if (!string.IsNullOrEmpty(soundEffectName))
+        {
+            Game.Instance.AudioManager.PlayEffect(soundEffectName);
+        }
     }
 
     private void OnTriggerEnter(Collider other)

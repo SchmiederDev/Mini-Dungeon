@@ -49,7 +49,22 @@ MonoBehaviour:
   - clip: {fileID: 8300000, guid: 730d3e8c81d7d2549977dbf2a997e1f7, type: 3}
     source: {fileID: 0}
     name: CrystalPalace
-    volume: 1
+    volume: 0.25
+    pitch: 1
+    playOnAwake: 0
+    loop: 0
+  soundEffects:
+  - clip: {fileID: 8300000, guid: 9df7ed2700c39d84ea3ce279beb84fa4, type: 3}
+    source: {fileID: 0}
+    name: OpenChest
+    volume: 0.5
+    pitch: 1
+    playOnAwake: 0
+    loop: 0
+  - clip: {fileID: 8300000, guid: 1c9a445481fa6b344b36638c00bbb9cf, type: 3}
+    source: {fileID: 0}
+    name: Heal
+    volume: 0.5
     pitch: 1
     playOnAwake: 0
     loop: 0

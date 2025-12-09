@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6474446650802874227}
   - component: {fileID: 145007275177784776}
+  - component: {fileID: 3290284693631628529}
   m_Layer: 0
   m_Name: SmallKeyChest
   m_TagString: Untagged
@@ -47,6 +48,29 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerTransform: {fileID: 0}
   interactionRadius: 2.5
+  debugColor: {r: 0, g: 1, b: 0, a: 1}
+  soundEffectName: OpenChest
+--- !u!135 &3290284693631628529
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5005950261792284729}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 2.5
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &4792175783513504771
 PrefabInstance:
   m_ObjectHideFlags: 0

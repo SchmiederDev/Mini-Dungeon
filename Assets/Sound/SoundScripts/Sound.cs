@@ -22,4 +22,6 @@ public class Sound
 
     public bool loop;
 
+    public bool canPlay = true;
+
 }

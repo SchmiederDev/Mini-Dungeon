@@ -37493,26 +37493,6 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -99.5
       objectReference: {fileID: 0}
-    - target: {fileID: 779337121140673780, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
-      propertyPath: soundEffects.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 779337121140673780, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
-      propertyPath: soundEffects.Array.data[1].clip
-      value: 
-      objectReference: {fileID: 8300000, guid: 1c9a445481fa6b344b36638c00bbb9cf, type: 3}
-    - target: {fileID: 779337121140673780, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
-      propertyPath: soundEffects.Array.data[1].name
-      value: Heal
-      objectReference: {fileID: 0}
-    - target: {fileID: 779337121140673780, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
-      propertyPath: soundEffects.Array.data[1].pitch
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 779337121140673780, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
-      propertyPath: soundEffects.Array.data[1].volume
-      value: 0.5
-      objectReference: {fileID: 0}
     - target: {fileID: 4106535201060817060, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
       propertyPath: FollowOffset.y
       value: 17.5

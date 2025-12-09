@@ -53,6 +53,7 @@ MonoBehaviour:
     pitch: 1
     playOnAwake: 0
     loop: 0
+    canPlay: 1
   soundEffects:
   - clip: {fileID: 8300000, guid: 9df7ed2700c39d84ea3ce279beb84fa4, type: 3}
     source: {fileID: 0}
@@ -61,6 +62,7 @@ MonoBehaviour:
     pitch: 1
     playOnAwake: 0
     loop: 0
+    canPlay: 1
   - clip: {fileID: 8300000, guid: 1c9a445481fa6b344b36638c00bbb9cf, type: 3}
     source: {fileID: 0}
     name: Heal
@@ -68,3 +70,12 @@ MonoBehaviour:
     pitch: 1
     playOnAwake: 0
     loop: 0
+    canPlay: 1
+  - clip: {fileID: 8300000, guid: 0bdfc3fd48eec554eb38fb77684b2d15, type: 3}
+    source: {fileID: 0}
+    name: SourceCrystal
+    volume: 0.5
+    pitch: 1
+    playOnAwake: 0
+    loop: 0
+    canPlay: 1

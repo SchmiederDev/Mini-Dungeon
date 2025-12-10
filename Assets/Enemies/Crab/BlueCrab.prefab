@@ -21,6 +21,7 @@ GameObject:
   - component: {fileID: 1761965697168865628}
   - component: {fileID: 3759938897567470040}
   - component: {fileID: 1749885950375470284}
+  - component: {fileID: 4781575236339964946}
   m_Layer: 8
   m_Name: BlueCrab
   m_TagString: Enemy
@@ -135,6 +136,10 @@ MonoBehaviour:
   attackRate: 3
   attackRange: 2
   damage: 1
+  immuneToWeaponDamage: 0
+  sensitivities: 
+  sensitivityDamageMultiplier: 2
+  immunities: 
 --- !u!114 &4644813415069611385
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -227,6 +232,7 @@ MonoBehaviour:
   animator: {fileID: 402855928803355964}
   attackAnimationName: Attack
   attackCoolDownAnimationName: BattleIdle
+  enemySounds: {fileID: 0}
 --- !u!114 &1761965697168865628
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -276,6 +282,73 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   stats: {fileID: 2860019579028014709}
+--- !u!114 &4781575236339964946
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1102660333674189716}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb8ba65939793ae409bb7ce59d926950, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  enemyAI: {fileID: 4644813415069611385}
+  idleSound:
+    clip: {fileID: 0}
+    source: {fileID: 0}
+    name: 
+    volume: 0
+    pitch: 0
+    playOnAwake: 0
+    loop: 0
+    canPlay: 1
+  patrolSound:
+    clip: {fileID: 0}
+    source: {fileID: 0}
+    name: 
+    volume: 0
+    pitch: 0
+    playOnAwake: 0
+    loop: 0
+    canPlay: 1
+  chaseSound:
+    clip: {fileID: 8300000, guid: 986a169791618b644b7fd2d0b6a23a0d, type: 3}
+    source: {fileID: 0}
+    name: 
+    volume: 0.5
+    pitch: 1
+    playOnAwake: 0
+    loop: 0
+    canPlay: 1
+  attackSound:
+    clip: {fileID: 8300000, guid: c285536ee00d632439276b839e6eb648, type: 3}
+    source: {fileID: 0}
+    name: 
+    volume: 0.5
+    pitch: 1
+    playOnAwake: 0
+    loop: 0
+    canPlay: 1
+  hitSound:
+    clip: {fileID: 8300000, guid: b4a2aa357a6bb4d498ba58593ccdd658, type: 3}
+    source: {fileID: 0}
+    name: 
+    volume: 0.5
+    pitch: 1
+    playOnAwake: 0
+    loop: 0
+    canPlay: 1
+  dyingSound:
+    clip: {fileID: 8300000, guid: 426f531ce71425a44b828a15ab93585c, type: 3}
+    source: {fileID: 0}
+    name: 
+    volume: 0.5
+    pitch: 1
+    playOnAwake: 0
+    loop: 0
+    canPlay: 1
 --- !u!1 &1840353960659531265
 GameObject:
   m_ObjectHideFlags: 0

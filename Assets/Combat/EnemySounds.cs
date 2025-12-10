@@ -7,21 +7,27 @@ public class EnemySounds : MonoBehaviour
 
     [SerializeField]
     private Sound idleSound;
+    public Sound IdleSound => idleSound;
 
     [SerializeField]
     private Sound patrolSound;
+    public Sound PatrolSound => patrolSound;
 
     [SerializeField]
     private Sound chaseSound;
+    public Sound ChaseSound => chaseSound;
 
     [SerializeField]
     private Sound attackSound;
+    public Sound AttackSound => attackSound;
 
     [SerializeField]
     private Sound hitSound;
+    public Sound HitSound => hitSound;
 
     [SerializeField]
     private Sound dyingSound;
+    public Sound DyingSound => dyingSound;
 
     private Sound currentStateSound;
 
@@ -92,7 +98,7 @@ public class EnemySounds : MonoBehaviour
         }
     }
 
-    private void PlayEnemySound(Sound sound)
+    public void PlayEnemySound(Sound sound)
     {
         if (sound.source != null)
         {

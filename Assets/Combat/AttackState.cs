@@ -16,6 +16,9 @@ public class AttackState : BaseState, IState
 
     private bool isFirstAttack = true;
 
+    [SerializeField]
+    private EnemySounds enemySounds;
+
     public void Enter()
     {
         isFirstAttack = true;
@@ -23,6 +26,10 @@ public class AttackState : BaseState, IState
         GameObject player = GameObject.FindWithTag("Player");
         charValues = player.GetComponent<CharacterValues>();
         this.player = player.GetComponent<Player>();
+        if (enemySounds ==  null)
+        {
+            enemySounds = GetComponent<EnemySounds>();
+        }
     }
 
     public void UpdateState()
@@ -34,6 +41,7 @@ public class AttackState : BaseState, IState
             animator.Play(attackAnimationName);
             canAttack = false;
             charValues.TakeDamage(stats.Damage);
+            enemySounds.PlayEnemySound(enemySounds.AttackSound);
             StartCoroutine(WaitAttackCooldown());            
         }
     }

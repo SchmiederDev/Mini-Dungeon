@@ -55,6 +55,7 @@ MonoBehaviour:
     pitch: 0
     playOnAwake: 0
     loop: 0
+    canPlay: 1
   walkingSound:
     clip: {fileID: 8300000, guid: 1d0782e9059c739438abcd0bad8d6a04, type: 3}
     source: {fileID: 0}
@@ -63,6 +64,7 @@ MonoBehaviour:
     pitch: 0.4
     playOnAwake: 0
     loop: 1
+    canPlay: 1
   runningSound:
     clip: {fileID: 8300000, guid: 27404ad8471059f418edcbe77cc33dad, type: 3}
     source: {fileID: 0}
@@ -71,6 +73,7 @@ MonoBehaviour:
     pitch: 1
     playOnAwake: 0
     loop: 1
+    canPlay: 1
   attackSound:
     clip: {fileID: 8300000, guid: 048bcfe088f71c04c9e0b47f130a8166, type: 3}
     source: {fileID: 0}
@@ -79,6 +82,7 @@ MonoBehaviour:
     pitch: 0.5
     playOnAwake: 0
     loop: 0
+    canPlay: 1
   hitSound:
     clip: {fileID: 0}
     source: {fileID: 0}
@@ -87,6 +91,7 @@ MonoBehaviour:
     pitch: 0
     playOnAwake: 0
     loop: 0
+    canPlay: 1
   dyingSound:
     clip: {fileID: 0}
     source: {fileID: 0}
@@ -95,6 +100,7 @@ MonoBehaviour:
     pitch: 0
     playOnAwake: 0
     loop: 0
+    canPlay: 1
   respawnSound:
     clip: {fileID: 0}
     source: {fileID: 0}
@@ -103,6 +109,7 @@ MonoBehaviour:
     pitch: 0
     playOnAwake: 0
     loop: 0
+    canPlay: 1
   spellSoundSource: {fileID: 0}
 --- !u!82 &136314437193986179
 AudioSource:

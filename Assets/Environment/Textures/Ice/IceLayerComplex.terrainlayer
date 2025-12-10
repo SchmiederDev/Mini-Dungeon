@@ -9,7 +9,7 @@ TerrainLayer:
   m_Name: IceLayerComplex
   m_DiffuseTexture: {fileID: 2800000, guid: 3914cd6880c5dd04483d0c07f35003ce, type: 3}
   m_NormalMapTexture: {fileID: 2800000, guid: 6487f7209124942499b8da3a4ccc1f08, type: 3}
-  m_MaskMapTexture: {fileID: 0}
+  m_MaskMapTexture: {fileID: 2800000, guid: 39b55f1b47a56f844a6078fb5c4f00a0, type: 3}
   m_TileSize: {x: 2, y: 2}
   m_TileOffset: {x: 0, y: 0}
   m_Specular: {r: 0.13011748, g: 0.35296506, b: 0.6415094, a: 0.8862745}

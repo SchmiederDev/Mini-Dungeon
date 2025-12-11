@@ -47,9 +47,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerTransform: {fileID: 0}
-  interactionRadius: 2.5
+  interactionRadius: 3
   debugColor: {r: 0, g: 1, b: 0, a: 1}
-  soundEffectName: OpenChest
+  soundEffectName: TreasureSmall
 --- !u!135 &3290284693631628529
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -69,7 +69,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 2.5
+  m_Radius: 3
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &4792175783513504771
 PrefabInstance:
@@ -79,6 +79,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6474446650802874227}
     m_Modifications:
+    - target: {fileID: 2734795438201588232, guid: d075a9c3d9b838044956276b9d94b639, type: 3}
+      propertyPath: m_Resource
+      value: 
+      objectReference: {fileID: 8300000, guid: 9df7ed2700c39d84ea3ce279beb84fa4, type: 3}
+    - target: {fileID: 2734795438201588232, guid: d075a9c3d9b838044956276b9d94b639, type: 3}
+      propertyPath: m_audioClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 9df7ed2700c39d84ea3ce279beb84fa4, type: 3}
+    - target: {fileID: 6905137042511197044, guid: d075a9c3d9b838044956276b9d94b639, type: 3}
+      propertyPath: interactionRadius
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 7639469643121961064, guid: d075a9c3d9b838044956276b9d94b639, type: 3}
       propertyPath: m_Name
       value: TreasureChestSmall
@@ -122,6 +134,10 @@ PrefabInstance:
     - target: {fileID: 8349336981893984087, guid: d075a9c3d9b838044956276b9d94b639, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8595338600560578701, guid: d075a9c3d9b838044956276b9d94b639, type: 3}
+      propertyPath: m_Radius
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

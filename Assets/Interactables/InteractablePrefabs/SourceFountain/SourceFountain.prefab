@@ -1012,6 +1012,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7065669152815574515}
   - component: {fileID: 90010662243784475}
+  - component: {fileID: 7894594165346696858}
   m_Layer: 0
   m_Name: SourceFountain
   m_TagString: Untagged
@@ -1052,11 +1053,33 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerTransform: {fileID: 0}
   interactionRadius: 5
+  debugColor: {r: 0, g: 1, b: 0, a: 1}
+  soundEffectName: SourceWell
   charges: 5
   chargeLoad: 25
   maxHeight: 1
-  minHeight: 0
   wellFill: {fileID: 3978544462552898779}
+--- !u!135 &7894594165346696858
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8626810791673486801}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 5
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &8906877942356653029
 GameObject:
   m_ObjectHideFlags: 0

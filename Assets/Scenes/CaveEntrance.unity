@@ -14493,7 +14493,7 @@ PrefabInstance:
       objectReference: {fileID: 1837781477}
     - target: {fileID: 4141676977549796760, guid: 48d0811d9763e754282d3e05b6a52068, type: 3}
       propertyPath: m_VersionIndex
-      value: 4128
+      value: 4131
       objectReference: {fileID: 0}
     - target: {fileID: 7065669152815574515, guid: 48d0811d9763e754282d3e05b6a52068, type: 3}
       propertyPath: m_LocalPosition.x
@@ -33894,18 +33894,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1347083063}
     m_Modifications:
-    - target: {fileID: 145007275177784776, guid: 37dac2949058aaf40bea5083abfcbc5d, type: 3}
-      propertyPath: interactionRadius
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 2112966619570917239, guid: 37dac2949058aaf40bea5083abfcbc5d, type: 3}
-      propertyPath: interactionRadius
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 3290284693631628529, guid: 37dac2949058aaf40bea5083abfcbc5d, type: 3}
-      propertyPath: m_Radius
-      value: 3
-      objectReference: {fileID: 0}
     - target: {fileID: 3875906679380962446, guid: 37dac2949058aaf40bea5083abfcbc5d, type: 3}
       propertyPath: m_Radius
       value: 3
@@ -33954,6 +33942,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7454244127066060299, guid: 37dac2949058aaf40bea5083abfcbc5d, type: 3}
+      propertyPath: m_audioClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 9df7ed2700c39d84ea3ce279beb84fa4, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -35188,7 +35180,7 @@ MonoBehaviour:
   playerTransform: {fileID: 0}
   interactionRadius: 3
   debugColor: {r: 0, g: 1, b: 0, a: 1}
-  soundEffectName: 
+  soundEffectName: TreasureBig
   data: {fileID: 11400000, guid: c8a62ac5ac2a07042aa6e76059189d74, type: 2}
   destroyOnCollect: 1
 --- !u!135 &1946419116
@@ -37756,7 +37748,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 564239062359382121, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -133.4
+      value: -134.9
       objectReference: {fileID: 0}
     - target: {fileID: 564239062359382121, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
       propertyPath: m_LocalPosition.y
@@ -37764,15 +37756,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 564239062359382121, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -91.8
+      value: 28.900002
       objectReference: {fileID: 0}
-    - target: {fileID: 2073352213812748327, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -101.6
+    - target: {fileID: 779337121140673780, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
+      propertyPath: soundEffects.Array.size
+      value: 8
       objectReference: {fileID: 0}
-    - target: {fileID: 2073352213812748327, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -14.9
+    - target: {fileID: 779337121140673780, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
+      propertyPath: soundEffects.Array.data[7].clip
+      value: 
+      objectReference: {fileID: 8300000, guid: 2f3428b58b899ef47b92aadc4401e2b9, type: 3}
+    - target: {fileID: 779337121140673780, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
+      propertyPath: soundEffects.Array.data[7].name
+      value: SourceWell
+      objectReference: {fileID: 0}
+    - target: {fileID: 779337121140673780, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
+      propertyPath: soundEffects.Array.data[7].pitch
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 779337121140673780, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
+      propertyPath: soundEffects.Array.data[7].volume
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 779337121140673780, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
+      propertyPath: soundEffects.Array.data[7].canPlay
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4106535201060817060, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
       propertyPath: FollowOffset.y
@@ -37780,15 +37788,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4156305913496355667, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -133.4
+      value: -134.9
       objectReference: {fileID: 0}
     - target: {fileID: 4156305913496355667, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -83.3
+      value: 37.4
       objectReference: {fileID: 0}
     - target: {fileID: 4245726503574880376, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -133.4
+      value: -134.9
       objectReference: {fileID: 0}
     - target: {fileID: 4245726503574880376, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
       propertyPath: m_LocalPosition.y
@@ -37796,7 +37804,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4245726503574880376, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -91.8
+      value: 28.900002
       objectReference: {fileID: 0}
     - target: {fileID: 4724218723602045554, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
       propertyPath: m_LocalPosition.x
@@ -38379,7 +38387,7 @@ PrefabInstance:
       objectReference: {fileID: 992579820}
     - target: {fileID: 4141676977549796760, guid: 48d0811d9763e754282d3e05b6a52068, type: 3}
       propertyPath: m_VersionIndex
-      value: 4128
+      value: 4131
       objectReference: {fileID: 0}
     - target: {fileID: 7065669152815574515, guid: 48d0811d9763e754282d3e05b6a52068, type: 3}
       propertyPath: m_LocalPosition.x

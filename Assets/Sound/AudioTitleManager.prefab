@@ -95,3 +95,19 @@ MonoBehaviour:
     playOnAwake: 0
     loop: 0
     canPlay: 1
+  - clip: {fileID: 8300000, guid: 674656b09d96fd843b5683e5ee600370, type: 3}
+    source: {fileID: 0}
+    name: TreasureSmall
+    volume: 0.5
+    pitch: 1
+    playOnAwake: 0
+    loop: 0
+    canPlay: 1
+  - clip: {fileID: 8300000, guid: 0100102c167c62c41a8109507965c3c9, type: 3}
+    source: {fileID: 0}
+    name: TreasureBig
+    volume: 0.75
+    pitch: 1
+    playOnAwake: 0
+    loop: 0
+    canPlay: 1

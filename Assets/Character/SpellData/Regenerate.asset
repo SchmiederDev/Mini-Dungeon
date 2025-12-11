@@ -28,10 +28,11 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: 1b070a9071c40114c83964d47755c2c0, type: 3}
   associatedMaterial: {fileID: 0}
   spellSound:
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: efa7ab986e89958499c3e53b2c92926c, type: 3}
     source: {fileID: 0}
     name: 
-    volume: 0
-    pitch: 0
+    volume: 1
+    pitch: 1
     playOnAwake: 0
     loop: 0
+    canPlay: 1

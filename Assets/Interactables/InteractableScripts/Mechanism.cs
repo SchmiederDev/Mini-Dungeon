@@ -16,6 +16,20 @@ public class Mechanism : MonoBehaviour, IMechanism
     [SerializeField]
     private float timeToUnlock = 0.0f;
 
+    [SerializeField]
+    private AudioSource activatedSound;
+
+    [SerializeField]
+    private AudioSource inactiveSound;
+
+    [SerializeField]
+    private AudioSource lockedSound;
+
+    [SerializeField]
+    private AudioSource unlockedSound;
+
+    private AudioSource activeSound;
+
     public virtual bool Activate()
     {
         //Debug.Log($"Locked: {isLocked}");
@@ -23,10 +37,26 @@ public class Mechanism : MonoBehaviour, IMechanism
         {
             //Debug.Log("Activate mechanism");
             isActive = true;
+            PlaySoundEffect(activeSound);
             OnActivate?.Invoke();
             return true;
         }
+
+        PlaySoundEffect(lockedSound);
         return false;
+    }
+
+    private void PlaySoundEffect(AudioSource source)
+    {
+        if (source != null && source.clip != null)
+        {
+            if (activeSound != null) 
+            {
+                activeSound.Stop();
+            }
+            activeSound = source;
+            activeSound.Play();
+        }
     }
 
     public virtual bool Deactivate()
@@ -37,6 +67,7 @@ public class Mechanism : MonoBehaviour, IMechanism
             //Debug.Log("Deactivate mechanism");
             isActive = false;
             OnDeactivate?.Invoke();
+            PlaySoundEffect(inactiveSound);
             return true;
         }
         return false;
@@ -65,6 +96,7 @@ public class Mechanism : MonoBehaviour, IMechanism
                 else
                     Deactivate();
             }
+            PlaySoundEffect(unlockedSound);
         }
         //Debug.Log($"Locked: {isLocked}");
     }
@@ -80,6 +112,7 @@ public class Mechanism : MonoBehaviour, IMechanism
             else
                 Deactivate();
         }
+        PlaySoundEffect(unlockedSound);
         //Debug.Log($"Locked: {isLocked}");
     }
 }

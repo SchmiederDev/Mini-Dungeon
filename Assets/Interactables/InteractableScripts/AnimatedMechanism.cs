@@ -11,13 +11,7 @@ public class AnimatedMechanism : Mechanism
     private string activateAnimationName;
 
     [SerializeField]
-    private string deactivateAnimationName;
-
-    [SerializeField]
-    private AudioSource activeSound;
-
-    [SerializeField]
-    private AudioSource inactiveSound;
+    private string deactivateAnimationName;        
 
     protected virtual void Awake()
     {
@@ -56,10 +50,7 @@ public class AnimatedMechanism : Mechanism
             animator.Play(activateAnimationName);
         }
 
-        if (activeSound != null && activeSound.clip != null)
-        {
-            activeSound.Play();
-        }
+        
     }
 
     private void PlayDeactivateAnimation()
@@ -67,11 +58,6 @@ public class AnimatedMechanism : Mechanism
         if (!string.IsNullOrEmpty(deactivateAnimationName) && animator != null)
         {
             animator.Play(deactivateAnimationName);
-        }
-
-        if (inactiveSound != null &&inactiveSound.clip != null)
-        {
-            inactiveSound.Play();
-        }
+        }        
     }
 }

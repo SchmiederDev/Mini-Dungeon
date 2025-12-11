@@ -20,6 +20,9 @@ public class SimpleSpellTriggeredPuzzle : MonoBehaviour
 
     private bool puzzleSolved = false;
 
+    [SerializeField]
+    private string solvedSoundName;
+
 
     protected virtual void Awake()
     {
@@ -94,6 +97,10 @@ public class SimpleSpellTriggeredPuzzle : MonoBehaviour
     {
         //Debug.Log("Puzzle Solved");
         puzzleSolved = true;
+        if (!string.IsNullOrEmpty(solvedSoundName)) 
+        {
+            Game.Instance.AudioManager.PlayEffect("PuzzleSolve");
+        }
     }
 
     private void RemovePiece()

@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5715572578421862411}
   - component: {fileID: 821273554964565401}
+  - component: {fileID: 7336682026763551243}
   m_Layer: 0
   m_Name: MultiMechanismLever
   m_TagString: Untagged
@@ -48,7 +49,30 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerTransform: {fileID: 0}
   interactionRadius: 2.5
+  debugColor: {r: 0, g: 1, b: 0, a: 1}
+  soundEffectName: Lever
   mechanisms: []
+--- !u!135 &7336682026763551243
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 362764399377601524}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 2.5
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &3049741906225773938
 GameObject:
   m_ObjectHideFlags: 0

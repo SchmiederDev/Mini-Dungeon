@@ -12,6 +12,9 @@ public class SpawnLootOnEnemyDeath : MonoBehaviour
     [SerializeField]
     private GameObject lootPrefab;
 
+    [SerializeField]
+    private AudioSource lootAudio;
+
     private void Awake()
     {
         if (spawner == null)
@@ -38,6 +41,7 @@ public class SpawnLootOnEnemyDeath : MonoBehaviour
             if (animator != null)
             {
                 animator.Play(spawnAnimationName);
+                Game.Instance.AudioManager.PlayEffect("TreasureBig");
             }
         }
     }

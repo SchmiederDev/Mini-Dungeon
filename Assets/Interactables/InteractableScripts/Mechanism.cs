@@ -28,7 +28,7 @@ public class Mechanism : MonoBehaviour, IMechanism
     [SerializeField]
     private AudioSource unlockedSound;
 
-    private AudioSource activeSound;
+    private AudioSource currentSound;
 
     public virtual bool Activate()
     {
@@ -37,7 +37,7 @@ public class Mechanism : MonoBehaviour, IMechanism
         {
             //Debug.Log("Activate mechanism");
             isActive = true;
-            PlaySoundEffect(activeSound);
+            PlaySoundEffect(activatedSound);
             OnActivate?.Invoke();
             return true;
         }
@@ -50,12 +50,12 @@ public class Mechanism : MonoBehaviour, IMechanism
     {
         if (source != null && source.clip != null)
         {
-            if (activeSound != null) 
+            if (currentSound != null) 
             {
-                activeSound.Stop();
+                currentSound.Stop();
             }
-            activeSound = source;
-            activeSound.Play();
+            currentSound = source;
+            currentSound.Play();
         }
     }
 

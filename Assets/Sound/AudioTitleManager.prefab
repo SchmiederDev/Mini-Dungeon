@@ -79,3 +79,19 @@ MonoBehaviour:
     playOnAwake: 0
     loop: 0
     canPlay: 1
+  - clip: {fileID: 8300000, guid: b35f23f8315c3fb4ea8c8a666974b863, type: 3}
+    source: {fileID: 0}
+    name: Lever
+    volume: 0.5
+    pitch: 1
+    playOnAwake: 0
+    loop: 0
+    canPlay: 1
+  - clip: {fileID: 8300000, guid: 3dc4e49374ac25d42aca4d5f8bd76f8b, type: 3}
+    source: {fileID: 0}
+    name: PuzzleSolve
+    volume: 0.5
+    pitch: 1
+    playOnAwake: 0
+    loop: 0
+    canPlay: 1

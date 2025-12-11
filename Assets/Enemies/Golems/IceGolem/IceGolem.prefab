@@ -70,6 +70,7 @@ GameObject:
   - component: {fileID: 2675137546659849812}
   - component: {fileID: 8745064947028915102}
   - component: {fileID: 3737571255672278952}
+  - component: {fileID: -1253538824235429346}
   m_Layer: 8
   m_Name: IceGolem
   m_TagString: Enemy
@@ -347,6 +348,7 @@ MonoBehaviour:
   animator: {fileID: 4667921256586556407}
   attackAnimationName: Attack
   attackCoolDownAnimationName: BattleIdle
+  enemySounds: {fileID: 0}
 --- !u!114 &2675137546659849812
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -396,6 +398,73 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   stats: {fileID: 7204767897315591506}
+--- !u!114 &-1253538824235429346
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4122656288025524112}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb8ba65939793ae409bb7ce59d926950, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  enemyAI: {fileID: 1675212989621326020}
+  idleSound:
+    clip: {fileID: 8300000, guid: f9ed30c7af29724439a5a9084959afc8, type: 3}
+    source: {fileID: 0}
+    name: Idle
+    volume: 0.5
+    pitch: 1
+    playOnAwake: 0
+    loop: 0
+    canPlay: 1
+  patrolSound:
+    clip: {fileID: 8300000, guid: f9ed30c7af29724439a5a9084959afc8, type: 3}
+    source: {fileID: 0}
+    name: Patrol
+    volume: 0.5
+    pitch: 1
+    playOnAwake: 0
+    loop: 0
+    canPlay: 1
+  chaseSound:
+    clip: {fileID: 8300000, guid: f9ed30c7af29724439a5a9084959afc8, type: 3}
+    source: {fileID: 0}
+    name: 
+    volume: 0.5
+    pitch: 1
+    playOnAwake: 0
+    loop: 0
+    canPlay: 1
+  attackSound:
+    clip: {fileID: 8300000, guid: e17b0ca0cdbcfdc488576c36beca104c, type: 3}
+    source: {fileID: 0}
+    name: 
+    volume: 1
+    pitch: 1
+    playOnAwake: 0
+    loop: 0
+    canPlay: 1
+  hitSound:
+    clip: {fileID: 8300000, guid: 773c0d91cddfa024badd273e538c0dbe, type: 3}
+    source: {fileID: 0}
+    name: 
+    volume: 0.5
+    pitch: 1
+    playOnAwake: 0
+    loop: 0
+    canPlay: 1
+  dyingSound:
+    clip: {fileID: 8300000, guid: f8876a25314ab57478a04ef5e8070eda, type: 3}
+    source: {fileID: 0}
+    name: 
+    volume: 1
+    pitch: 1
+    playOnAwake: 0
+    loop: 0
+    canPlay: 1
 --- !u!1 &5154124667975929381
 GameObject:
   m_ObjectHideFlags: 0

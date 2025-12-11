@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 6905137042511197044}
   - component: {fileID: 2734795438201588232}
   - component: {fileID: 7170531484633647539}
+  - component: {fileID: 8595338600560578701}
   m_Layer: 0
   m_Name: TreasureChestSmall
   m_TagString: Untagged
@@ -49,6 +50,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerTransform: {fileID: 0}
   interactionRadius: 2.5
+  debugColor: {r: 0, g: 1, b: 0, a: 1}
+  soundEffectName: 
   replay: 0
   animationName: Open
   animator: {fileID: 7170531484633647539}
@@ -63,8 +66,8 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
+  m_audioClip: {fileID: 8300000, guid: 674656b09d96fd843b5683e5ee600370, type: 3}
+  m_Resource: {fileID: 8300000, guid: 674656b09d96fd843b5683e5ee600370, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -172,6 +175,27 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!135 &8595338600560578701
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7639469643121961064}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 2.5
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &8006990817598128865
 PrefabInstance:
   m_ObjectHideFlags: 0

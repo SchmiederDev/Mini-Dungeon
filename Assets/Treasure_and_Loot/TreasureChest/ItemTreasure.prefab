@@ -70,6 +70,7 @@ MonoBehaviour:
   playerTransform: {fileID: 0}
   interactionRadius: 2.5
   debugColor: {r: 0, g: 1, b: 0, a: 1}
+  soundEffectName: TreasureSmall
   data: {fileID: 0}
   destroyOnCollect: 0
 --- !u!1001 &8725796718035791850

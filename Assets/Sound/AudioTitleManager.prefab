@@ -63,7 +63,7 @@ MonoBehaviour:
     playOnAwake: 0
     loop: 0
     canPlay: 1
-  - clip: {fileID: 8300000, guid: 1c9a445481fa6b344b36638c00bbb9cf, type: 3}
+  - clip: {fileID: 8300000, guid: efa7ab986e89958499c3e53b2c92926c, type: 3}
     source: {fileID: 0}
     name: Heal
     volume: 0.5
@@ -107,6 +107,14 @@ MonoBehaviour:
     source: {fileID: 0}
     name: TreasureBig
     volume: 0.75
+    pitch: 1
+    playOnAwake: 0
+    loop: 0
+    canPlay: 1
+  - clip: {fileID: 8300000, guid: 2f3428b58b899ef47b92aadc4401e2b9, type: 3}
+    source: {fileID: 0}
+    name: SourceWell
+    volume: 0.5
     pitch: 1
     playOnAwake: 0
     loop: 0

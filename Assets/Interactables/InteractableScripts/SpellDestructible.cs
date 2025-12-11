@@ -18,6 +18,12 @@ public class SpellDestructible : SpellTarget
     public Action OnAttack;
     public Action OnDestroy;
 
+    [SerializeField]
+    private AudioSource hitSound;
+
+    [SerializeField]
+    private AudioSource destroySound;
+
     private void Awake()
     {
         currentHealthPoints = (int)maximumHealthPoints;
@@ -37,6 +43,7 @@ public class SpellDestructible : SpellTarget
         if (canTakeDamage)
         {
             SufferDamage(damage, interval);
+            PlayHitSound();
         }
     }
 
@@ -68,7 +75,30 @@ public class SpellDestructible : SpellTarget
 
     private IEnumerator WaitDeathTimeout() 
     { 
+        PlayDestroySound();
         yield return new WaitForSeconds(deathTimeout);
         Destroy(gameObject);
+    }
+
+    private void PlayHitSound()
+    {
+        if (hitSound != null && hitSound.clip != null)
+        {
+            if (!hitSound.isPlaying)
+            {
+                hitSound.Play();
+            }
+        }
+    }
+
+    private void PlayDestroySound()
+    {
+        if (destroySound != null && destroySound.clip != null)
+        {
+            if (!destroySound.isPlaying)
+            {
+                destroySound.Play();
+            }
+        }
     }
 }

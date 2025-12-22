@@ -19,7 +19,7 @@ MonoBehaviour:
   school: 20
   isPassiveEffect: 1
   isAttackSpell: 0
-  unlockedOnGameStart: 1
+  unlockedOnGameStart: 0
   effectValue: 5
   sourceCost: 1
   duration: 300
@@ -27,3 +27,12 @@ MonoBehaviour:
   areaOfEffect: 10
   icon: {fileID: -6316392241553622110, guid: 215687feeab0b7445b4a1cd86c82c2e1, type: 3}
   associatedMaterial: {fileID: 2100000, guid: 0e713ef0a51bdc94aaf7a125db2c4fc2, type: 2}
+  spellSound:
+    clip: {fileID: 0}
+    source: {fileID: 0}
+    name: 
+    volume: 0
+    pitch: 0
+    playOnAwake: 0
+    loop: 0
+    canPlay: 1

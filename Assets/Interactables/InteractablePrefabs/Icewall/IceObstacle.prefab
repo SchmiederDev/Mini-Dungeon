@@ -168,6 +168,7 @@ MonoBehaviour:
   subscribeToActivation: 1
   subscribeToDeactivation: 0
   resetOnOneInactive: 0
+  solvedSoundName: PuzzleSolve
   mAnimator: {fileID: 6825473867515344898}
   activationAnimationName: Melt
   deactivationAnimationName: Freeze

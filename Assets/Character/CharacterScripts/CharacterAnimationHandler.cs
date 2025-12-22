@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using UnityEngine;
-using UnityEngine.InputSystem.XR.Haptics;
 
 public class CharacterAnimationHandler : MonoBehaviour
 {
@@ -175,16 +174,6 @@ public class CharacterAnimationHandler : MonoBehaviour
         }
         isCasting = true;
     }
-  
-
-    // Does not properly work because speed is always 1 no matter what the setting in animator-controller
-    IEnumerator WaitForAnimationFinish(AnimationClip clip)
-    {
-        AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
-        float animationPlayTime = clip.length / stateInfo.speed;        
-        yield return new WaitForSecondsRealtime(animationPlayTime);
-        OnAnimationFinished?.Invoke();
-    }
 
     IEnumerator WaitForCurrentAnimationFinish()
     {
@@ -198,21 +187,6 @@ public class CharacterAnimationHandler : MonoBehaviour
         else
         {
             StartCoroutine(WaitForCurrentAnimationFinish());
-        }
-    }
-
-    IEnumerator WaitForLastAnimationFinish(string nextAnimationName)
-    {
-        yield return new WaitForEndOfFrame();
-        AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
-        if (stateInfo.normalizedTime >= 1.0f)
-        {
-            animator.Play(nextAnimationName);
-        }
-
-        else
-        {
-            StartCoroutine(WaitForLastAnimationFinishOnCast(nextAnimationName));
         }
     }
 

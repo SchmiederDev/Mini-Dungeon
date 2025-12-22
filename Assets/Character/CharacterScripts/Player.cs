@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.AI;
 using UnityEngine.EventSystems;
 
 [RequireComponent(typeof(PlayerInput))]
@@ -225,18 +226,18 @@ public class Player : MonoBehaviour
 
         if (Physics.Raycast(ray, out hit, 100f, spellTargetLayer) && !spellHandler.CurrentSpell.Archetype.IsPassiveEffect)
         {
-            OnHitSpellTarget(hit);
+            OnSpellTargetHit(hit);
             return;
         }
 
         if (Physics.Raycast(ray, out hit, 100f, groundLayer))
         {
-            OnMouseMoveHit(hit);
+            OnGroundHit(hit);
         }
         
     }
 
-    private void OnHitSpellTarget(RaycastHit hitTarget)
+    private void OnSpellTargetHit(RaycastHit hitTarget)
     {
         // refine rotation later
         transform.LookAt(hitTarget.point);
@@ -248,29 +249,49 @@ public class Player : MonoBehaviour
         }
     }
 
-    private void OnMouseMoveHit(RaycastHit hitTarget)
+    private void OnGroundHit(RaycastHit hitTarget)
     {
         if (CurrentState != CharacterState.Cast) 
         {
-            DetermineMovementSpeed(hitTarget.point);
-            playerAgent.MoveToTarget(hitTarget.point);
+            if (playerAgent.CheckPathValidity(hitTarget.point))
+            {
+                EnterMovementState(hitTarget.point);
+            }
         }
     }
 
-    private void DetermineMovementSpeed(Vector3 target)
+    private void EnterMovementState(Vector3 destination)
+    {
+        DetermineMovementState(destination);
+        SetAgentSpeedStateDependent();
+        playerAgent.MoveToTarget(destination);
+    }
+
+    private void DetermineMovementState(Vector3 target)
     {
         float distance = Vector3.Distance(target, transform.position);
 
         if (distance < walkingDistance) 
-        {
-            playerAgent.SetMovementSpeed(characterValues.WalkingSpeed, characterValues.WalkingAcceleration, characterValues.WalkingAngularSpeed, distance);
+        {            
             CurrentState = CharacterState.Walk;
         }
 
         else
-        {
-            playerAgent.SetMovementSpeed(characterValues.RunningSpeed, characterValues.RunningAcceleration, characterValues.RunningAngularSpeed, distance);
+        {            
             CurrentState = CharacterState.Run;
+        }
+    }
+
+    private void SetAgentSpeedStateDependent()
+    {
+        if (CurrentState == CharacterState.Walk)
+        {
+            playerAgent.SetMovementSpeed(characterValues.WalkingSpeed, characterValues.WalkingAcceleration, characterValues.WalkingAngularSpeed);
+        }
+
+        else
+        {
+            playerAgent.SetMovementSpeed(characterValues.RunningSpeed, characterValues.RunningAcceleration, characterValues.RunningAngularSpeed);
         }
     }
 

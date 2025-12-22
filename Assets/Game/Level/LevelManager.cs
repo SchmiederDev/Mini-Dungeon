@@ -1,13 +1,10 @@
 using System;
 using System.Collections;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class LevelManager : MonoBehaviour
 {
-    private EditorBuildSettingsScene[] buildScenes;
-
     private int lastSceneIndex = -1;
 
     private Scene currentScene;
@@ -26,46 +23,13 @@ public class LevelManager : MonoBehaviour
     public static Action OnLevelLoading;
     public static Action OnLevelLoaded;
 
-    private void Awake()
-    {
-        RegisterBuildScenes();
-    }
-
-    private void RegisterBuildScenes()
-    {
-        buildScenes = EditorBuildSettings.scenes;
-    }
 
     public void LoadLevel(string levelName)
     {
-        bool sceneExistsInBuildSettings = CheckExistenceOfScene(levelName);
-        if (sceneExistsInBuildSettings) 
-        {
-            LevelLoading = true;
-            OnLevelLoading?.Invoke();
-            RegisterLastScene();
-            StartCoroutine(LoadNextSceneAsync(levelName));
-        }
-
-        else
-        {
-            Debug.LogError($"WARNING: Attempt from Level Manager to load scene unknown to build settings: {levelName}");
-        }
-    }
-
-    private bool CheckExistenceOfScene(string levelName)
-    {
-        bool sceneExistsInBuildSettings = false;
-        for (int i = 0; i < buildScenes.Length; i++)
-        {
-            if (buildScenes[i].path.Contains(levelName))
-            {
-                sceneExistsInBuildSettings = true;
-                break;
-            }
-        }
-        return sceneExistsInBuildSettings;
-
+        LevelLoading = true;
+        OnLevelLoading?.Invoke();
+        RegisterLastScene();
+        StartCoroutine(LoadNextSceneAsync(levelName));
     }
 
     private void RegisterLastScene()

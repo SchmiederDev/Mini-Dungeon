@@ -297,18 +297,7 @@ public class Player : MonoBehaviour
 
     private void DetectButtonInteraction()
     {
-        //KeyboardMove();
         OnInteractButtonPressed();
-    }
-
-    private void KeyboardMove()
-    {
-        Vector2 movementVector = input.MoveInput;
-
-        Vector3 targetPosition = transform.position;
-        targetPosition.x += movementVector.x;
-        targetPosition.z += movementVector.y;
-        playerAgent.MoveToTarget(targetPosition);
     }
 
     private void OnInteractButtonPressed()
@@ -372,9 +361,8 @@ public class Player : MonoBehaviour
         {
             Vector3 startPosition = Game.Instance.LevelManager.CurrentLevelData.CharacterSpawnPoint.position;
             transform.position = startPosition;
-            playerAgent.MoveToTarget(startPosition);
-        }       
-
+            playerAgent.WarpOnLevelLoad(startPosition);
+        } 
         StartCoroutine(WaitRespawnTime());
     }
 

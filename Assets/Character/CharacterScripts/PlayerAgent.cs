@@ -45,18 +45,6 @@ public class PlayerAgent : MonoBehaviour
         IsMoving = true;        
     }
 
-    public void Stop()
-    {
-        agent.isStopped = true;
-        agent.SetDestination(transform.position);
-        IsMoving = false;
-    }
-
-    public void EnableMovement()
-    {
-        agent.isStopped = false;
-    }
-
     public void SetMovementSpeed(float speed, float acceleration, float angularSpeed)
     {
         agent.speed = speed;
@@ -73,5 +61,10 @@ public class PlayerAgent : MonoBehaviour
             return true;
         }
         return false;
+    }
+
+    public void WarpOnLevelLoad(Vector3 position)
+    {
+        agent.Warp(position);
     }
 }

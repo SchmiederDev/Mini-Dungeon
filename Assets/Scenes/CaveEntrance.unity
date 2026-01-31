@@ -7722,7 +7722,6 @@ Transform:
   - {fileID: 1242594855}
   - {fileID: 1022440754}
   - {fileID: 934070672}
-  - {fileID: 1951601099}
   - {fileID: 1478526738}
   m_Father: {fileID: 364333574}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -9571,88 +9570,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a33967a2ac92ec74f8d9305a272a7e34, type: 3}
---- !u!1001 &351698589
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1408671680}
-    m_Modifications:
-    - target: {fileID: 1861417739560425326, guid: ab3d89a6a32457140b4a4ca6d2e60857, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 474f0e87721a52b4b9616d6d748ac58c, type: 2}
-    - target: {fileID: 6873669566492144245, guid: ab3d89a6a32457140b4a4ca6d2e60857, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 8297671203fd76841ab34f26fa4b2e96, type: 2}
-    - target: {fileID: 6923272736603408284, guid: ab3d89a6a32457140b4a4ca6d2e60857, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6923272736603408284, guid: ab3d89a6a32457140b4a4ca6d2e60857, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6923272736603408284, guid: ab3d89a6a32457140b4a4ca6d2e60857, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6923272736603408284, guid: ab3d89a6a32457140b4a4ca6d2e60857, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6923272736603408284, guid: ab3d89a6a32457140b4a4ca6d2e60857, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6923272736603408284, guid: ab3d89a6a32457140b4a4ca6d2e60857, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6923272736603408284, guid: ab3d89a6a32457140b4a4ca6d2e60857, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6923272736603408284, guid: ab3d89a6a32457140b4a4ca6d2e60857, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6923272736603408284, guid: ab3d89a6a32457140b4a4ca6d2e60857, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6923272736603408284, guid: ab3d89a6a32457140b4a4ca6d2e60857, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6923272736603408284, guid: ab3d89a6a32457140b4a4ca6d2e60857, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6923272736603408284, guid: ab3d89a6a32457140b4a4ca6d2e60857, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 180
-      objectReference: {fileID: 0}
-    - target: {fileID: 6923272736603408284, guid: ab3d89a6a32457140b4a4ca6d2e60857, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8892204929440939707, guid: ab3d89a6a32457140b4a4ca6d2e60857, type: 3}
-      propertyPath: m_Name
-      value: WizardStatue_Model_00
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: ab3d89a6a32457140b4a4ca6d2e60857, type: 3}
---- !u!4 &351698590 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 6923272736603408284, guid: ab3d89a6a32457140b4a4ca6d2e60857, type: 3}
-  m_PrefabInstance: {fileID: 351698589}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &359416487
 GameObject:
   m_ObjectHideFlags: 0
@@ -21951,6 +21868,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 934070672}
+  - component: {fileID: 934070673}
   m_Layer: 0
   m_Name: WizardStatueMechanism_00 (2)
   m_TagString: Untagged
@@ -21974,6 +21892,28 @@ Transform:
   - {fileID: 1455302971}
   m_Father: {fileID: 298356331}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &934070673
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 934070671}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: d817b32c655c10640b0949bd2052ad60, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1001 &936452636
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -31442,38 +31382,6 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 1
   m_Center: {x: 0.72, y: 1.08, z: 1}
---- !u!1 &1408671679
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1408671680}
-  m_Layer: 0
-  m_Name: WizardStatuePivot_00
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1408671680
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1408671679}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.9238796, z: 0, w: -0.38268328}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 351698590}
-  m_Father: {fileID: 1951601099}
-  m_LocalEulerAnglesHint: {x: 0, y: -225, z: 0}
 --- !u!1001 &1409895786
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -33303,14 +33211,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1455302970}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.9238796, z: 0, w: -0.38268328}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1036247428}
   m_Father: {fileID: 934070672}
-  m_LocalEulerAnglesHint: {x: 0, y: -225, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1459692176
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -44340,38 +44248,6 @@ Transform:
   - {fileID: 167637782}
   m_Father: {fileID: 1896576790}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1951601098
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1951601099}
-  m_Layer: 0
-  m_Name: WizardStatueMechanism_00 (3)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1951601099
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1951601098}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 5.61, y: 0, z: -19.94}
-  m_LocalScale: {x: 0.55, y: 0.55, z: 0.55}
-  m_ConstrainProportionsScale: 1
-  m_Children:
-  - {fileID: 1408671680}
-  m_Father: {fileID: 298356331}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1960763916
 GameObject:
   m_ObjectHideFlags: 0
@@ -49096,15 +48972,15 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1166411269703492333}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.41304153, z: -0, w: 0.91071224}
-  m_LocalPosition: {x: 0.223, y: -0.434, z: -0.269}
+  m_LocalRotation: {x: -0.011208324, y: -0.41301024, z: -0.005083389, w: 0.9106433}
+  m_LocalPosition: {x: 0.206, y: -0.434, z: -0.269}
   m_LocalScale: {x: 0.15, y: 0.15, z: 0.15}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 3113134815916287383}
   - {fileID: 2864983483109132814}
   m_Father: {fileID: 949796938}
-  m_LocalEulerAnglesHint: {x: 0, y: -48.792, z: 0}
+  m_LocalEulerAnglesHint: {x: -1.41, y: -48.792, z: 0}
 --- !u!1001 &7696076679522240823
 PrefabInstance:
   m_ObjectHideFlags: 0

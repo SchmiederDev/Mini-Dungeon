@@ -632,7 +632,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerTransform: {fileID: 0}
-  interactionRadius: 2.5
+  interactionRadius: 1.5
   debugColor: {r: 0, g: 1, b: 0, a: 1}
   soundEffectName: 
   piece: {fileID: 233314103}
@@ -655,7 +655,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 2.5
+  m_Radius: 1.5
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &269694607
 PrefabInstance:
@@ -1585,7 +1585,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   mPuzzle: {fileID: 582768249}
-  activationOrder: 0
+  activationOrder: 1
   indexOfActivation: -1
 --- !u!114 &620885821
 MonoBehaviour:
@@ -1600,7 +1600,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerTransform: {fileID: 0}
-  interactionRadius: 2.5
+  interactionRadius: 1.5
   debugColor: {r: 0, g: 1, b: 0, a: 1}
   soundEffectName: 
   piece: {fileID: 620885820}
@@ -1623,7 +1623,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 2.5
+  m_Radius: 1.5
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &682897308
 PrefabInstance:
@@ -2988,7 +2988,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   mPuzzle: {fileID: 582768249}
-  activationOrder: 0
+  activationOrder: 2
   indexOfActivation: -1
 --- !u!114 &1117480496
 MonoBehaviour:
@@ -3003,7 +3003,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerTransform: {fileID: 0}
-  interactionRadius: 2.5
+  interactionRadius: 1.5
   debugColor: {r: 0, g: 1, b: 0, a: 1}
   soundEffectName: 
   piece: {fileID: 1117480495}
@@ -3026,7 +3026,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 2.5
+  m_Radius: 1.5
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &1164517576 stripped
 MonoBehaviour:
@@ -5059,7 +5059,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   mPuzzle: {fileID: 582768249}
-  activationOrder: 0
+  activationOrder: 3
   indexOfActivation: -1
 --- !u!114 &2129362547
 MonoBehaviour:
@@ -5074,7 +5074,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerTransform: {fileID: 0}
-  interactionRadius: 2.5
+  interactionRadius: 1.5
   debugColor: {r: 0, g: 1, b: 0, a: 1}
   soundEffectName: 
   piece: {fileID: 2129362546}
@@ -5097,7 +5097,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 2.5
+  m_Radius: 1.5
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &849933486164877009
 PrefabInstance:

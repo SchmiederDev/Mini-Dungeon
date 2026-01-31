@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class PuzzlePiece : MonoBehaviour
@@ -16,11 +17,15 @@ public class PuzzlePiece : MonoBehaviour
     [HideInInspector]
     public int indexOfActivation = -1;
 
+    public Action OnPieceActivated;
+    public Action OnPieceDeactivated;
+
     public void ActivatePiece()
     {
         if (!hasBeenActivated && !mPuzzle.PuzzleSolved)
         {
             hasBeenActivated = true;
+            OnPieceActivated?.Invoke();
             mPuzzle.AddPiece(this);
         }
     }
@@ -28,6 +33,7 @@ public class PuzzlePiece : MonoBehaviour
     public void ResetPiece()
     {
         hasBeenActivated = false;
+        OnPieceDeactivated?.Invoke();
         indexOfActivation = -1;
     }
 }

@@ -20,7 +20,7 @@ RenderSettings:
   m_FogDensity: 0.01
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
-  m_AmbientSkyColor: {r: 0.5943396, g: 0.5943396, b: 0.5943396, a: 1}
+  m_AmbientSkyColor: {r: 0, g: 0, b: 0, a: 1}
   m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
   m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
   m_AmbientIntensity: 1
@@ -6814,7 +6814,7 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: 02ae961d6e91df149b685302692d0928, type: 3}
+  m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 02ae961d6e91df149b685302692d0928, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
@@ -9774,7 +9774,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.16666667
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: fa8a2b035aa5a6840856500991745873, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: e91d083a81af2a54cabfcd77b9d64f2c, type: 2}
   m_BuildHeightMesh: 0
 --- !u!4 &364333574
 Transform:
@@ -9829,7 +9829,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.16666667
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: 6dd6464d0bbf91e45aec247bebe311e6, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: 691d11b23f9a14f43b47a714fcb89a77, type: 2}
   m_BuildHeightMesh: 0
 --- !u!114 &364333576
 MonoBehaviour:
@@ -9861,7 +9861,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.16666667
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: 5619b119bb14a044c973b9dfe2ec9422, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: cae037e40e39b7b45a7e4908f72fbb5d, type: 2}
   m_BuildHeightMesh: 0
 --- !u!4 &370939495 stripped
 Transform:
@@ -17428,7 +17428,7 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: cac7a410d28fd91428194b66cefab870, type: 3}
+  m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: cac7a410d28fd91428194b66cefab870, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 0.5
@@ -18132,7 +18132,7 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: 6ad0d167a738e88408f311d888219551, type: 3}
+  m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 6ad0d167a738e88408f311d888219551, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 0.5
@@ -18229,7 +18229,7 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: 0a050289ab7e9324eae70f3e4c9ddd36, type: 3}
+  m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 0a050289ab7e9324eae70f3e4c9ddd36, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 0.5
@@ -18326,7 +18326,7 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: cf34d6bfcdc755b4badd0e08ae0c0c58, type: 3}
+  m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: cf34d6bfcdc755b4badd0e08ae0c0c58, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 0.5
@@ -18423,7 +18423,7 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: 840d57a8e7dd8094bbef972cb5be014e, type: 3}
+  m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 840d57a8e7dd8094bbef972cb5be014e, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 0.5
@@ -44190,11 +44190,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 564239062359382121, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 19.970001
+      value: -128.04
       objectReference: {fileID: 0}
     - target: {fileID: 564239062359382121, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 46.510002
+      value: -95.98
       objectReference: {fileID: 0}
     - target: {fileID: 1701351745720006824, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
       propertyPath: m_Layer
@@ -44206,15 +44206,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4156305913496355667, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 19.970001
+      value: -128.04
       objectReference: {fileID: 0}
     - target: {fileID: 4156305913496355667, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 55.010002
+      value: -87.48
       objectReference: {fileID: 0}
     - target: {fileID: 4245726503574880376, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 19.970001
+      value: -128.04
       objectReference: {fileID: 0}
     - target: {fileID: 4245726503574880376, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
       propertyPath: m_LocalPosition.y
@@ -44222,7 +44222,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4245726503574880376, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 46.510002
+      value: -95.98
       objectReference: {fileID: 0}
     - target: {fileID: 4724218723602045554, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
       propertyPath: m_LocalPosition.x

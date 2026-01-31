@@ -506,6 +506,7 @@ GameObject:
   - component: {fileID: 233314100}
   - component: {fileID: 233314099}
   - component: {fileID: 233314103}
+  - component: {fileID: 233314105}
   - component: {fileID: 233314104}
   m_Layer: 0
   m_Name: PuzzlePiece
@@ -615,14 +616,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a82579ddb8673064eb3c14a590835f10, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerTransform: {fileID: 1565550976}
-  interactionRadius: 1.5
-  debugColor: {r: 0, g: 1, b: 0, a: 1}
-  soundEffectName: 
-  mPuzzle: {fileID: 582768247}
+  mPuzzle: {fileID: 582768249}
   activationOrder: 0
   indexOfActivation: -1
---- !u!135 &233314104
+--- !u!114 &233314104
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 233314098}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e366c1a400552d9409b8643d1bf8ec48, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerTransform: {fileID: 0}
+  interactionRadius: 2.5
+  debugColor: {r: 0, g: 1, b: 0, a: 1}
+  soundEffectName: 
+  piece: {fileID: 233314103}
+--- !u!135 &233314105
 SphereCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -641,7 +655,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 1.5
+  m_Radius: 2.5
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &269694607
 PrefabInstance:
@@ -1271,7 +1285,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 582768248}
-  - component: {fileID: 582768247}
+  - component: {fileID: 582768249}
   m_Layer: 0
   m_Name: TestPuzzle
   m_TagString: Puzzle
@@ -1279,26 +1293,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &582768247
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 582768246}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5fc0b1697c6823447a469cf3a3a9fd97, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  puzzleName: Test Puzzle
-  PuzzleSolved: 0
-  piecesNeeded:
-  - {fileID: 233314103}
-  - {fileID: 620885815}
-  - {fileID: 1117480490}
-  - {fileID: 2129362541}
-  piecesAdded: []
 --- !u!4 &582768248
 Transform:
   m_ObjectHideFlags: 0
@@ -1318,6 +1312,26 @@ Transform:
   - {fileID: 2129362545}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &582768249
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 582768246}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fc0b1697c6823447a469cf3a3a9fd97, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  puzzleName: 
+  PuzzleSolved: 0
+  piecesNeeded:
+  - {fileID: 233314103}
+  - {fileID: 620885820}
+  - {fileID: 1117480495}
+  - {fileID: 2129362546}
+  piecesAdded: []
 --- !u!1001 &596717273
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1459,8 +1473,9 @@ GameObject:
   - component: {fileID: 620885818}
   - component: {fileID: 620885817}
   - component: {fileID: 620885816}
-  - component: {fileID: 620885815}
   - component: {fileID: 620885820}
+  - component: {fileID: 620885822}
+  - component: {fileID: 620885821}
   m_Layer: 0
   m_Name: PuzzlePiece (1)
   m_TagString: Untagged
@@ -1468,25 +1483,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &620885815
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 620885814}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a82579ddb8673064eb3c14a590835f10, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  playerTransform: {fileID: 1565550976}
-  interactionRadius: 1.5
-  debugColor: {r: 0, g: 1, b: 0, a: 1}
-  soundEffectName: 
-  mPuzzle: {fileID: 582768247}
-  activationOrder: 1
-  indexOfActivation: -1
 --- !u!65 &620885816
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1576,7 +1572,39 @@ Transform:
   m_Children: []
   m_Father: {fileID: 582768248}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!135 &620885820
+--- !u!114 &620885820
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 620885814}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a82579ddb8673064eb3c14a590835f10, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mPuzzle: {fileID: 582768249}
+  activationOrder: 0
+  indexOfActivation: -1
+--- !u!114 &620885821
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 620885814}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e366c1a400552d9409b8643d1bf8ec48, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerTransform: {fileID: 0}
+  interactionRadius: 2.5
+  debugColor: {r: 0, g: 1, b: 0, a: 1}
+  soundEffectName: 
+  piece: {fileID: 620885820}
+--- !u!135 &620885822
 SphereCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1595,7 +1623,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 1.5
+  m_Radius: 2.5
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &682897308
 PrefabInstance:
@@ -2848,8 +2876,9 @@ GameObject:
   - component: {fileID: 1117480493}
   - component: {fileID: 1117480492}
   - component: {fileID: 1117480491}
-  - component: {fileID: 1117480490}
   - component: {fileID: 1117480495}
+  - component: {fileID: 1117480497}
+  - component: {fileID: 1117480496}
   m_Layer: 0
   m_Name: PuzzlePiece (2)
   m_TagString: Untagged
@@ -2857,25 +2886,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1117480490
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1117480489}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a82579ddb8673064eb3c14a590835f10, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  playerTransform: {fileID: 1565550976}
-  interactionRadius: 1.5
-  debugColor: {r: 0, g: 1, b: 0, a: 1}
-  soundEffectName: 
-  mPuzzle: {fileID: 582768247}
-  activationOrder: 2
-  indexOfActivation: -1
 --- !u!65 &1117480491
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2965,7 +2975,39 @@ Transform:
   m_Children: []
   m_Father: {fileID: 582768248}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!135 &1117480495
+--- !u!114 &1117480495
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1117480489}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a82579ddb8673064eb3c14a590835f10, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mPuzzle: {fileID: 582768249}
+  activationOrder: 0
+  indexOfActivation: -1
+--- !u!114 &1117480496
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1117480489}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e366c1a400552d9409b8643d1bf8ec48, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerTransform: {fileID: 0}
+  interactionRadius: 2.5
+  debugColor: {r: 0, g: 1, b: 0, a: 1}
+  soundEffectName: 
+  piece: {fileID: 1117480495}
+--- !u!135 &1117480497
 SphereCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2984,7 +3026,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 1.5
+  m_Radius: 2.5
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &1164517576 stripped
 MonoBehaviour:
@@ -3895,11 +3937,6 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 1.5
   m_Center: {x: 0, y: 0, z: 0}
---- !u!4 &1565550976 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 4156305913496355667, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
-  m_PrefabInstance: {fileID: 2707307337963519491}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1565550981 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7665071548547032006, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
@@ -4910,8 +4947,9 @@ GameObject:
   - component: {fileID: 2129362544}
   - component: {fileID: 2129362543}
   - component: {fileID: 2129362542}
-  - component: {fileID: 2129362541}
   - component: {fileID: 2129362546}
+  - component: {fileID: 2129362548}
+  - component: {fileID: 2129362547}
   m_Layer: 0
   m_Name: PuzzlePiece (3)
   m_TagString: Untagged
@@ -4919,25 +4957,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &2129362541
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2129362540}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a82579ddb8673064eb3c14a590835f10, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  playerTransform: {fileID: 1565550976}
-  interactionRadius: 1.5
-  debugColor: {r: 0, g: 1, b: 0, a: 1}
-  soundEffectName: 
-  mPuzzle: {fileID: 582768247}
-  activationOrder: 3
-  indexOfActivation: -1
 --- !u!65 &2129362542
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -5027,7 +5046,39 @@ Transform:
   m_Children: []
   m_Father: {fileID: 582768248}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!135 &2129362546
+--- !u!114 &2129362546
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2129362540}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a82579ddb8673064eb3c14a590835f10, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mPuzzle: {fileID: 582768249}
+  activationOrder: 0
+  indexOfActivation: -1
+--- !u!114 &2129362547
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2129362540}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e366c1a400552d9409b8643d1bf8ec48, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerTransform: {fileID: 0}
+  interactionRadius: 2.5
+  debugColor: {r: 0, g: 1, b: 0, a: 1}
+  soundEffectName: 
+  piece: {fileID: 2129362546}
+--- !u!135 &2129362548
 SphereCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -5046,7 +5097,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 1.5
+  m_Radius: 2.5
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &849933486164877009
 PrefabInstance:
@@ -6697,9 +6748,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 564239062359382121, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 25.95
+      objectReference: {fileID: 0}
+    - target: {fileID: 564239062359382121, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -6.7
+      objectReference: {fileID: 0}
     - target: {fileID: 779337121140673780, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
       propertyPath: gameMusic.Array.data[0].volume
       value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4245726503574880376, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 22.5
       objectReference: {fileID: 0}
     - target: {fileID: 4724218723602045554, guid: caafe7d4da2136f4c9ddae8ec41b862c, type: 3}
       propertyPath: m_LocalPosition.x

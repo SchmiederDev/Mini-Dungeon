@@ -35,6 +35,7 @@ public class Puzzle : MonoBehaviour
         else
         {
             pieceToAdd.indexOfActivation = piecesAdded.Count;
+            Debug.Log("Index of Activation: " + pieceToAdd.indexOfActivation);
             piecesAdded.Add(pieceToAdd);
             CheckPuzzleSolved();
         }
@@ -47,6 +48,7 @@ public class Puzzle : MonoBehaviour
             int numPiecesAddedCorrectly = 0;
             foreach (PuzzlePiece piece in piecesAdded) 
             {
+                //Debug.Log("Index of Activation: " + piece.indexOfActivation);
                 if (piece.ActivationOrder == piece.indexOfActivation)
                 {
                     numPiecesAddedCorrectly++;

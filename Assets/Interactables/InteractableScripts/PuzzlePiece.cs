@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class PuzzlePiece : InputInteractable
+public class PuzzlePiece : MonoBehaviour
 {
     [SerializeField]
     private Puzzle mPuzzle;
@@ -16,10 +16,8 @@ public class PuzzlePiece : InputInteractable
     [HideInInspector]
     public int indexOfActivation = -1;
 
-
-    protected override void Interact()
+    public void ActivatePiece()
     {
-        base.Interact();
         if (!hasBeenActivated && !mPuzzle.PuzzleSolved)
         {
             hasBeenActivated = true;

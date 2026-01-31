@@ -1,4 +1,3 @@
-using Unity.VisualScripting;
 using UnityEngine;
 
 [RequireComponent(typeof(Animator))]
@@ -25,6 +24,7 @@ public class AnimatedMechanism : Mechanism
     {
         if (base.Activate()) 
         {
+            //Debug.Log($"Activating animated object {gameObject.name}");
             PlayActivateAnimation();
             return true;
         }
@@ -36,6 +36,7 @@ public class AnimatedMechanism : Mechanism
     {
         if (base.Deactivate())
         {
+            //Debug.Log($"Activating animated object {gameObject.name}");
             PlayDeactivateAnimation();
             return true;
         }
@@ -47,6 +48,7 @@ public class AnimatedMechanism : Mechanism
     {
         if (!string.IsNullOrEmpty(activateAnimationName) && animator != null)
         {
+            Debug.Log($"Playing activation animation from {gameObject.name}");
             animator.Play(activateAnimationName);
         }
 
@@ -57,6 +59,7 @@ public class AnimatedMechanism : Mechanism
     {
         if (!string.IsNullOrEmpty(deactivateAnimationName) && animator != null)
         {
+            Debug.Log($"Playing activation animation from {gameObject.name}");
             animator.Play(deactivateAnimationName);
         }        
     }

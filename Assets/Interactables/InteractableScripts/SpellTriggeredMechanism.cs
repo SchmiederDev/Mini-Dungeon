@@ -27,7 +27,7 @@ public class SpellTriggeredMechanism : SourceTypeTriggeredObject
 
     protected virtual void ActivateMechanism()
     {
-        //Debug.Log("Activate mechanism");
+        Debug.Log("Activate mechanism");
         if (!mechanism.activeSelf)
         {
             mechanism.SetActive(true);
@@ -41,7 +41,7 @@ public class SpellTriggeredMechanism : SourceTypeTriggeredObject
 
     protected virtual void DeactivateMechanism()
     {
-        //Debug.Log("Dectivate mechanism");
+        Debug.Log("Dectivate mechanism");
         if (mechanism.activeSelf) 
         {
             mechanism.SetActive(false);

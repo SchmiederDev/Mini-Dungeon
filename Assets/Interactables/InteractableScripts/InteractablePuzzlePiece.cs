@@ -1,10 +1,10 @@
 using UnityEngine;
 
-[RequireComponent (typeof(PuzzlePiece))]
+[RequireComponent (typeof(OrderPuzzlePiece))]
 public class InteractablePuzzlePiece : InputInteractable
 {
     [SerializeField]
-    private PuzzlePiece piece;
+    private OrderPuzzlePiece piece;
 
     protected override void Awake()
     {
@@ -16,7 +16,7 @@ public class InteractablePuzzlePiece : InputInteractable
     {
         if (piece == null)
         {
-            piece = GetComponent<PuzzlePiece>();
+            piece = GetComponent<OrderPuzzlePiece>();
         }
     }
 

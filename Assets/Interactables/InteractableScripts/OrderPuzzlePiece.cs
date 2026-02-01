@@ -1,10 +1,10 @@
 using System;
 using UnityEngine;
 
-public class PuzzlePiece : MonoBehaviour
+public class OrderPuzzlePiece : MonoBehaviour
 {
     [SerializeField]
-    private Puzzle mPuzzle;
+    private OrderPuzzle mPuzzle;
 
     [SerializeField]
     private int activationOrder = 0;

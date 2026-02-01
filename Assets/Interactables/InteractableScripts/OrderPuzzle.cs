@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Puzzle : MonoBehaviour
+public class OrderPuzzle : MonoBehaviour
 {
     [SerializeField]
     private string puzzleName;
@@ -10,9 +10,9 @@ public class Puzzle : MonoBehaviour
     public bool PuzzleSolved = false;
 
     [SerializeField]
-    private PuzzlePiece[] piecesNeeded;
+    private OrderPuzzlePiece[] piecesNeeded;
 
-    public List<PuzzlePiece> piecesAdded;
+    public List<OrderPuzzlePiece> piecesAdded;
 
     private void Awake()
     {
@@ -22,10 +22,10 @@ public class Puzzle : MonoBehaviour
             Destroy(gameObject);
         }
 
-        piecesAdded = new List<PuzzlePiece>();
+        piecesAdded = new List<OrderPuzzlePiece>();
     }
 
-    public void AddPiece(PuzzlePiece pieceToAdd)
+    public void AddPiece(OrderPuzzlePiece pieceToAdd)
     {
         if (pieceToAdd == null)
         {
@@ -46,7 +46,7 @@ public class Puzzle : MonoBehaviour
         if (piecesNeeded.Length == piecesAdded.Count)
         {
             int numPiecesAddedCorrectly = 0;
-            foreach (PuzzlePiece piece in piecesAdded) 
+            foreach (OrderPuzzlePiece piece in piecesAdded) 
             {
                 //Debug.Log("Index of Activation: " + piece.indexOfActivation);
                 if (piece.ActivationOrder == piece.indexOfActivation)
@@ -76,7 +76,7 @@ public class Puzzle : MonoBehaviour
     protected virtual void ResetPuzzle()
     {
         //Debug.Log($"Puzzle {puzzleName} reset");
-        foreach (PuzzlePiece piece in piecesAdded)
+        foreach (OrderPuzzlePiece piece in piecesAdded)
         {
             piece.ResetPiece();
         }

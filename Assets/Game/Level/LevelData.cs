@@ -7,16 +7,16 @@ public class LevelData : MonoBehaviour
     public Transform CharacterSpawnPoint => characterSpawnPoint;
 
     private GameObject[] enemiesOnScene;
-    private Puzzle[] levelPuzzles;
+    private OrderPuzzle[] levelPuzzles;
 
     private void Awake()
     {
         enemiesOnScene = GameObject.FindGameObjectsWithTag("Enemy");
         GameObject[] levelPuzzleObjects = GameObject.FindGameObjectsWithTag("Puzzle");
-        levelPuzzles = new Puzzle[levelPuzzleObjects.Length];
+        levelPuzzles = new OrderPuzzle[levelPuzzleObjects.Length];
         for (int i = 0; i < levelPuzzleObjects.Length; i++) 
         {
-            levelPuzzles[i] = levelPuzzleObjects[i].GetComponent<Puzzle>();
+            levelPuzzles[i] = levelPuzzleObjects[i].GetComponent<OrderPuzzle>();
         }
     }
 }

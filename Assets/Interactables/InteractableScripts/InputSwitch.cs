@@ -44,7 +44,7 @@ public class InputSwitch : InputInteractable
         else
         {
             triggeredMechanism.Deactivate();
-            Debug.Log("Dectivating " + triggeredMechanism.gameObject.name);
+            //Debug.Log("Dectivating " + triggeredMechanism.gameObject.name);
         }
 
         if (!triggeredOnce)

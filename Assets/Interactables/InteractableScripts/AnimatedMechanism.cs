@@ -48,7 +48,7 @@ public class AnimatedMechanism : Mechanism
     {
         if (!string.IsNullOrEmpty(activateAnimationName) && animator != null)
         {
-            Debug.Log($"Playing activation animation from {gameObject.name}");
+            //Debug.Log($"Playing activation animation from {gameObject.name}");
             animator.Play(activateAnimationName);
         }
 
@@ -59,7 +59,7 @@ public class AnimatedMechanism : Mechanism
     {
         if (!string.IsNullOrEmpty(deactivateAnimationName) && animator != null)
         {
-            Debug.Log($"Playing activation animation from {gameObject.name}");
+            //Debug.Log($"Playing activation animation from {gameObject.name}");
             animator.Play(deactivateAnimationName);
         }        
     }

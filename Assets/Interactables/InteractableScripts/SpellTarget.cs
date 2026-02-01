@@ -20,7 +20,7 @@ public class SpellTarget : MonoBehaviour
 
     protected virtual void OnSpellTrigger()
     {
-        //Debug.Log($"Object {gameObject.name} was hit with spell {triggeringSpell.SpellName}");
+        Debug.Log($"Object {gameObject.name} was hit with spell {triggeringSpell.SpellName}");
         OnSpellTriggered?.Invoke();
     }
 }

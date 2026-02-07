@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 5627490034320467224}
   - component: {fileID: 8998783643272896614}
   - component: {fileID: 5096238136464383619}
+  - component: {fileID: 3804359934741115202}
   m_Layer: 0
   m_Name: Torch
   m_TagString: Untagged
@@ -150,7 +151,7 @@ MonoBehaviour:
   sourceType: 30
   triggeredSound: {fileID: 5096238136464383619}
   soundResetTime: 1
-  mechanism: {fileID: 4777504214439148958}
+  mechanism: {fileID: 3804359934741115202}
   activeForDuration: 1
   spellDuration: 0
   duration: 60
@@ -164,7 +165,7 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: a64d634e8a52ac948bfed726e1df923e, type: 3}
+  m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: a64d634e8a52ac948bfed726e1df923e, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
@@ -251,6 +252,25 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &3804359934741115202
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3530487434920885555}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63591dd473e75da47a3cf6f9f769e24d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isActive: 0
+  timeToUnlock: 0
+  activatedSound: {fileID: 0}
+  inactiveSound: {fileID: 0}
+  lockedSound: {fileID: 0}
+  unlockedSound: {fileID: 0}
+  OnOffObject: {fileID: 4777504214439148958}
 --- !u!1 &4777504214439148958
 GameObject:
   m_ObjectHideFlags: 0

@@ -31,7 +31,7 @@ public class SynchronousPuzzle : MonoBehaviour
         bool puzzleSolved = puzzlePieces.TrueForAll(pieceElement => pieceElement.IsPieceComplete == true);
         if (puzzleSolved) 
         {
-            //Debug.Log("PuzzleSolved");
+            Debug.Log("PuzzleSolved");
             PlaySolvedSound();
             TriggerMechanisms();
         }

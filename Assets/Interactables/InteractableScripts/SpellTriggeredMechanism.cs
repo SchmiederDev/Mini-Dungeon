@@ -5,7 +5,7 @@ using UnityEngine;
 public class SpellTriggeredMechanism : SourceTypeTriggeredObject
 {
     [SerializeField]
-    private GameObject mechanism;
+    protected Mechanism mechanism;
 
     [SerializeField]
     private bool activeForDuration;
@@ -19,35 +19,69 @@ public class SpellTriggeredMechanism : SourceTypeTriggeredObject
     public Action OnActivation;
     public Action OnDeactivation;
 
+    [SerializeField]
+    private bool triggerOnlyOnce = false;
+
+    private bool wasTriggeredOnce = false;
+
     protected override void OnSourceTrigger()
     {
         base.OnSourceTrigger();
-        ActivateMechanism();
-        Debug.Log("I am here in spell triggered");
+        if (triggerOnlyOnce)
+        {
+            if(!wasTriggeredOnce)
+            {
+                TriggerMechanism();
+                wasTriggeredOnce = true;
+            }
+        }
+
+        else
+        {
+            TriggerMechanism();
+            if (!wasTriggeredOnce)
+            {
+                wasTriggeredOnce = true;
+            }
+        }
+        AdditionalAction();
+    }
+
+    private void TriggerMechanism()
+    {
+        if (!mechanism.IsActive)
+        {
+            ActivateMechanism();
+        }
+
+        else
+        {
+            DeactivateMechanism();
+        }
     }
 
     protected virtual void ActivateMechanism()
     {
         //Debug.Log("Activate mechanism");
-        if (!mechanism.activeSelf)
+        mechanism.Activate();
+        OnActivation?.Invoke();
+        if (activeForDuration)
         {
-            mechanism.SetActive(true);
-            OnActivation?.Invoke();
-            if (activeForDuration) 
-            {
-                StartCoroutine(WaitDuration());
-            }
+            StartCoroutine(WaitDuration());
         }
+        
     }
 
     protected virtual void DeactivateMechanism()
     {
         //Debug.Log("Dectivate mechanism");
-        if (mechanism.activeSelf) 
-        {
-            mechanism.SetActive(false);
-            OnDeactivation?.Invoke();
-        }
+        mechanism.Deactivate();
+        OnDeactivation?.Invoke();
+    }
+
+    protected virtual void AdditionalAction()
+    {
+
     }
 
     private IEnumerator WaitDuration()

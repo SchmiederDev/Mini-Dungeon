@@ -162,6 +162,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4780093854959790445}
     m_Modifications:
+    - target: {fileID: 2092958229984986427, guid: 5625abbb9b09ca5419edd1ab9f0839d3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 5a87c8b978e24e649851403533367256, type: 2}
     - target: {fileID: 3787465495826125525, guid: 5625abbb9b09ca5419edd1ab9f0839d3, type: 3}
       propertyPath: m_Name
       value: NGF_Light_Torch_holder
